@@ -7,6 +7,8 @@
 
     <title>Add Project | {{ $settings?->site_name ?? 'Website' }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -15,18 +17,35 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --project-background: var(--site-background-color, #F3F5F8);
+            --project-header: var(--site-header-color, #07182E);
+            --project-footer: var(--site-footer-color, #04101F);
+            --project-primary: var(--site-primary-button-color, #C6A15B);
+            --project-secondary: var(--site-secondary-button-color, #07182E);
+            --project-text: var(--site-text-color, #10243C);
+            --project-hover: var(--site-hover-color, #D8B875);
+
+            --project-card: #FFFFFF;
+            --project-border: #DCE1E8;
+            --project-muted: #718096;
+            --project-toolbar: #F3F5F9;
+        }
+
         body {
-            background: #f3f5f9;
-            color: #17243a;
+            background: var(--project-background);
+            color: var(--project-text);
         }
 
         .header {
-            background: #101e35;
+            background: var(--project-header);
             color: white;
             padding: 22px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .header-brand {
@@ -45,7 +64,7 @@
         }
 
         .header-brand h2 {
-            color: #d6b66a;
+            color: var(--project-primary);
             font-size: 20px;
             overflow-wrap: anywhere;
         }
@@ -60,6 +79,11 @@
             color: white;
             text-decoration: none;
             white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .header a:hover {
+            color: var(--project-hover);
         }
 
         .container {
@@ -75,26 +99,28 @@
         .page-title h1 {
             font-size: 28px;
             margin-bottom: 8px;
+            color: var(--project-header);
         }
 
         .page-title p {
-            color: #777;
+            color: var(--project-muted);
         }
 
         .form-card {
-            background: white;
+            background: var(--project-card);
             padding: 30px;
             border-radius: 12px;
             margin-bottom: 25px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--project-border);
         }
 
         .form-card h2 {
-            color: #b18d42;
+            color: var(--project-primary);
             font-size: 20px;
             margin-bottom: 22px;
             padding-bottom: 12px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--project-border);
         }
 
         .form-grid {
@@ -116,19 +142,23 @@
             font-weight: bold;
             margin-bottom: 9px;
             font-size: 14px;
+            color: var(--project-header);
         }
 
         input, select, textarea {
             width: 100%;
             padding: 13px;
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 6px;
             font-size: 14px;
             outline: none;
+            color: var(--project-text);
+            background: var(--project-card);
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: #c5a45d;
+            border-color: var(--project-primary);
+            box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.12);
         }
 
         textarea {
@@ -138,23 +168,23 @@
 
         .help-text {
             font-size: 12px;
-            color: #888;
+            color: var(--project-muted);
             margin-top: 7px;
         }
 
         .image-input {
-            background: #f8f9fc;
+            background: var(--project-background);
             padding: 18px;
-            border: 1px dashed #c5a45d;
+            border: 1px dashed var(--project-primary);
             border-radius: 7px;
         }
 
         .editor-note {
-            background: #fff8e8;
+            background: var(--project-background);
             padding: 13px;
-            border-left: 4px solid #c5a45d;
+            border-left: 4px solid var(--project-primary);
             margin-bottom: 18px;
-            color: #70551e;
+            color: var(--project-text);
             font-size: 13px;
             line-height: 1.6;
         }
@@ -162,10 +192,10 @@
         /* CUSTOM EDITOR */
 
         .editor-wrapper {
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 7px;
             overflow: hidden;
-            background: white;
+            background: var(--project-card);
         }
 
         .editor-toolbar {
@@ -173,8 +203,8 @@
             flex-wrap: wrap;
             gap: 6px;
             padding: 12px;
-            background: #f3f5f9;
-            border-bottom: 1px solid #dce1e8;
+            background: var(--project-toolbar);
+            border-bottom: 1px solid var(--project-border);
             align-items: center;
         }
 
@@ -183,16 +213,18 @@
             width: auto;
             min-height: 35px;
             padding: 6px 10px;
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 5px;
-            background: white;
+            background: var(--project-card);
+            color: var(--project-text);
             cursor: pointer;
             font-size: 13px;
         }
 
         .editor-toolbar button:hover,
         .editor-toolbar select:hover {
-            background: #e9dfc7;
+            background: var(--project-hover);
+            color: var(--project-secondary);
         }
 
         .editor-toolbar input[type="color"] {
@@ -209,6 +241,7 @@
             line-height: 1.7;
             font-size: 15px;
             overflow-wrap: anywhere;
+            color: var(--project-text);
         }
 
         .editor-content:focus {
@@ -217,7 +250,7 @@
 
         .editor-content:empty::before {
             content: attr(data-placeholder);
-            color: #999;
+            color: var(--project-muted);
         }
 
         .editor-content img {
@@ -226,7 +259,7 @@
         }
 
         .editor-content a {
-            color: #1769aa;
+            color: var(--project-primary);
             text-decoration: underline;
         }
 
@@ -244,6 +277,7 @@
 
         .checkbox-item input {
             width: auto;
+            accent-color: var(--project-primary);
         }
 
         .checkbox-item label {
@@ -265,16 +299,26 @@
             text-decoration: none;
             font-weight: bold;
             font-size: 14px;
+            transition: 0.3s;
         }
 
         .btn-save {
-            background: #c5a45d;
-            color: #101e35;
+            background: var(--project-primary);
+            color: var(--project-secondary);
+        }
+
+        .btn-save:hover {
+            background: var(--project-hover);
         }
 
         .btn-cancel {
-            background: #e8ebf0;
-            color: #333;
+            background: var(--project-secondary);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: var(--project-header);
+            color: var(--project-hover);
         }
 
         .errors {
@@ -288,6 +332,12 @@
         .errors ul {
             padding-left: 20px;
             margin-top: 8px;
+        }
+
+        .field-error {
+            color: #c62828;
+            font-size: 12px;
+            margin-top: 6px;
         }
 
         @media(max-width: 700px) {
@@ -305,8 +355,6 @@
 
             .header {
                 padding: 18px;
-                flex-wrap: wrap;
-                gap: 15px;
             }
 
             .header-brand h2 {
@@ -368,9 +416,12 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.projects.store') }}"
-          method="POST"
-          enctype="multipart/form-data">
+    <form
+        action="{{ route('admin.projects.store') }}"
+        method="POST"
+        enctype="multipart/form-data"
+        id="projectForm"
+    >
 
         @csrf
 
@@ -384,77 +435,157 @@
 
                 <div class="form-group full-width">
                     <label>Project Title *</label>
-                    <input type="text" name="title"
-                           value="{{ old('title') }}"
-                           placeholder="Enter project title" required>
+                    <input
+                        type="text"
+                        name="title"
+                        value="{{ old('title') }}"
+                        placeholder="Enter project title"
+                        required
+                    >
+                    @error('title')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <div class="form-group">
-                    <label>Engineering Category *</label>
-                    <select name="category" required>
-                        <option value="">Select Category</option>
+                <!-- DYNAMIC ENGINEERING DIVISIONS -->
 
-                        @foreach(['Civil Engineering','Mechanical Engineering','Electrical Engineering','Technology'] as $category)
-                            <option value="{{ $category }}"
-                                {{ old('category') == $category ? 'selected' : '' }}>
-                                {{ $category }}
+                <div class="form-group">
+
+                    <label>Engineering Category *</label>
+
+                    <select name="category" required>
+
+                        <option value="">
+                            Select Engineering Category
+                        </option>
+
+                        @foreach($divisions as $division)
+
+                            <option
+                                value="{{ $division->name }}"
+                                {{ old('category') == $division->name ? 'selected' : '' }}
+                            >
+                                {{ $division->name }}
                             </option>
+
                         @endforeach
+
                     </select>
+
+                    @error('category')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+
                 </div>
 
                 <div class="form-group">
                     <label>Project Location</label>
-                    <input type="text" name="location"
-                           value="{{ old('location') }}"
-                           placeholder="Enter project location">
+                    <input
+                        type="text"
+                        name="location"
+                        value="{{ old('location') }}"
+                        placeholder="Enter project location"
+                    >
+                    @error('location')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label>Client / Company Name</label>
-                    <input type="text" name="client_name"
-                           value="{{ old('client_name') }}"
-                           placeholder="Enter client name">
+                    <input
+                        type="text"
+                        name="client_name"
+                        value="{{ old('client_name') }}"
+                        placeholder="Enter client name"
+                    >
+                    @error('client_name')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
+                <!-- OPTIONAL PROJECT STATUS -->
+
                 <div class="form-group">
-                    <label>Project Status *</label>
-                    <select name="status" required>
-                        <option value="ongoing"
-                            {{ old('status') == 'ongoing' ? 'selected' : '' }}>
+
+                    <label>Project Status</label>
+
+                    <select name="status">
+
+                        <option value="">
+                            Select Project Status
+                        </option>
+
+                        <option
+                            value="ongoing"
+                            {{ old('status') == 'ongoing' ? 'selected' : '' }}
+                        >
                             Ongoing
                         </option>
 
-                        <option value="completed"
-                            {{ old('status') == 'completed' ? 'selected' : '' }}>
+                        <option
+                            value="completed"
+                            {{ old('status') == 'completed' ? 'selected' : '' }}
+                        >
                             Completed
                         </option>
+
                     </select>
+
+                    @error('status')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+
                 </div>
 
                 <div class="form-group">
                     <label>Start Date</label>
-                    <input type="date" name="start_date"
-                           value="{{ old('start_date') }}">
+                    <input
+                        type="date"
+                        name="start_date"
+                        value="{{ old('start_date') }}"
+                    >
+                    @error('start_date')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label>Completion Date</label>
-                    <input type="date" name="completion_date"
-                           value="{{ old('completion_date') }}">
+                    <input
+                        type="date"
+                        name="completion_date"
+                        value="{{ old('completion_date') }}"
+                    >
+                    @error('completion_date')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
+
                     <label>Project Cover Image</label>
-                    <input type="file" name="cover_image"
-                           class="image-input" accept="image/*">
+
+                    <input
+                        type="file"
+                        name="cover_image"
+                        class="image-input"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
 
                     <p class="help-text">
                         Recommended: High-quality landscape project image.
+                        Maximum file size: 5MB.
                     </p>
+
+                    @error('cover_image')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+
                 </div>
 
             </div>
+
         </div>
 
         <!-- PROJECT DESCRIPTION -->
@@ -470,24 +601,21 @@
 
             <div class="form-group">
 
-                <label>Project Description *</label>
+                <label>Project Description</label>
 
                 <div class="editor-wrapper">
 
                     <div class="editor-toolbar">
 
-                        <button type="button"
-                            onclick="formatText('bold')">
+                        <button type="button" onclick="formatText('bold')">
                             <b>B</b>
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('italic')">
+                        <button type="button" onclick="formatText('italic')">
                             <i>I</i>
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('underline')">
+                        <button type="button" onclick="formatText('underline')">
                             <u>U</u>
                         </button>
 
@@ -507,36 +635,35 @@
                             <option value="5">Extra Large</option>
                         </select>
 
-                        <input type="color"
+                        <input
+                            type="color"
                             title="Text Colour"
-                            onchange="formatText('foreColor', this.value)">
+                            onchange="formatText('foreColor', this.value)"
+                        >
 
-                        <input type="color"
+                        <input
+                            type="color"
                             title="Highlight Colour"
-                            onchange="formatText('hiliteColor', this.value)">
+                            onchange="formatText('hiliteColor', this.value)"
+                        >
 
-                        <button type="button"
-                            onclick="formatText('justifyLeft')">
+                        <button type="button" onclick="formatText('justifyLeft')">
                             Left
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('justifyCenter')">
+                        <button type="button" onclick="formatText('justifyCenter')">
                             Center
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('justifyRight')">
+                        <button type="button" onclick="formatText('justifyRight')">
                             Right
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('insertUnorderedList')">
+                        <button type="button" onclick="formatText('insertUnorderedList')">
                             • List
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('insertOrderedList')">
+                        <button type="button" onclick="formatText('insertOrderedList')">
                             1. List
                         </button>
 
@@ -544,23 +671,30 @@
                             Link
                         </button>
 
-                        <button type="button"
-                            onclick="formatText('removeFormat')">
+                        <button type="button" onclick="formatText('removeFormat')">
                             Clear Format
                         </button>
 
                     </div>
 
-                    <div id="project_editor"
-                         class="editor-content"
-                         contenteditable="true"
-                         data-placeholder="Write your complete project description here...">{!! old('description') !!}</div>
+                    <div
+                        id="project_editor"
+                        class="editor-content"
+                        contenteditable="true"
+                        data-placeholder="Write your complete project description here..."
+                    >{!! old('description') !!}</div>
 
                 </div>
 
-                <textarea id="project_description"
-                          name="description"
-                          hidden>{{ old('description') }}</textarea>
+                <textarea
+                    id="project_description"
+                    name="description"
+                    hidden
+                >{{ old('description') }}</textarea>
+
+                @error('description')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
 
                 <p class="help-text">
                     Select text and use the toolbar to format your description.
@@ -580,41 +714,72 @@
 
                 <div class="form-group full-width">
                     <label>Project Objectives</label>
-                    <textarea name="objectives"
-                        placeholder="Explain the main objectives...">{{ old('objectives') }}</textarea>
+                    <textarea
+                        name="objectives"
+                        placeholder="Explain the main objectives..."
+                    >{{ old('objectives') }}</textarea>
+                    @error('objectives')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
                     <label>Scope of Work</label>
-                    <textarea name="scope_of_work"
-                        placeholder="Describe the scope of work...">{{ old('scope_of_work') }}</textarea>
+                    <textarea
+                        name="scope_of_work"
+                        placeholder="Describe the scope of work..."
+                    >{{ old('scope_of_work') }}</textarea>
+                    @error('scope_of_work')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
                     <label>Engineering Solutions</label>
-                    <textarea name="engineering_solutions"
-                        placeholder="Explain the engineering solutions...">{{ old('engineering_solutions') }}</textarea>
+                    <textarea
+                        name="engineering_solutions"
+                        placeholder="Explain the engineering solutions..."
+                    >{{ old('engineering_solutions') }}</textarea>
+                    @error('engineering_solutions')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
                     <label>Challenges & Solutions</label>
-                    <textarea name="challenges"
-                        placeholder="Describe challenges and how they were solved...">{{ old('challenges') }}</textarea>
+                    <textarea
+                        name="challenges"
+                        placeholder="Describe challenges and how they were solved..."
+                    >{{ old('challenges') }}</textarea>
+                    @error('challenges')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
                     <label>Project Outcomes</label>
-                    <textarea name="outcomes"
-                        placeholder="Describe the final results and outcomes...">{{ old('outcomes') }}</textarea>
+                    <textarea
+                        name="outcomes"
+                        placeholder="Describe the final results and outcomes..."
+                    >{{ old('outcomes') }}</textarea>
+                    @error('outcomes')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group full-width">
                     <label>Technologies / Materials Used</label>
-                    <textarea name="technologies"
-                        placeholder="Enter technologies, equipment or materials used...">{{ old('technologies') }}</textarea>
+                    <textarea
+                        name="technologies"
+                        placeholder="Enter technologies, equipment or materials used..."
+                    >{{ old('technologies') }}</textarea>
+                    @error('technologies')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
             </div>
+
         </div>
 
         <!-- PROJECT GALLERY -->
@@ -627,15 +792,26 @@
 
                 <label>Upload Additional Project Images</label>
 
-                <input type="file"
-                       name="gallery_images[]"
-                       class="image-input"
-                       accept="image/*"
-                       multiple>
+                <input
+                    type="file"
+                    name="gallery_images[]"
+                    class="image-input"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
 
                 <p class="help-text">
                     Select multiple images using Ctrl while choosing files.
+                    Maximum file size: 5MB per image.
                 </p>
+
+                @error('gallery_images')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+
+                @error('gallery_images.*')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
 
             </div>
 
@@ -650,15 +826,19 @@
             <div class="checkbox-group">
 
                 <div class="checkbox-item">
-                    <input type="checkbox"
-                           name="is_published"
-                           id="is_published"
-                           value="1"
-                           {{ old('is_published') ? 'checked' : '' }}>
+
+                    <input
+                        type="checkbox"
+                        name="is_published"
+                        id="is_published"
+                        value="1"
+                        {{ old('is_published') ? 'checked' : '' }}
+                    >
 
                     <label for="is_published">
                         Publish Project
                     </label>
+
                 </div>
 
             </div>
@@ -673,8 +853,10 @@
 
         <div class="buttons">
 
-            <a href="{{ route('admin.projects.index') }}"
-               class="btn btn-cancel">
+            <a
+                href="{{ route('admin.projects.index') }}"
+                class="btn btn-cancel"
+            >
                 Cancel
             </a>
 
@@ -693,41 +875,57 @@
 <script>
 
     const editor = document.getElementById('project_editor');
+
     const descriptionInput = document.getElementById('project_description');
 
     function formatText(command, value = null) {
+
         editor.focus();
+
         document.execCommand(command, false, value);
+
     }
 
     function formatBlock(tag) {
+
         if (!tag) return;
 
         editor.focus();
+
         document.execCommand('formatBlock', false, tag);
+
     }
 
     function changeFontSize(size) {
+
         if (!size) return;
 
         editor.focus();
+
         document.execCommand('fontSize', false, size);
+
     }
 
     function insertLink() {
+
         editor.focus();
 
         const url = prompt('Enter website URL:');
 
         if (url) {
+
             document.execCommand('createLink', false, url);
+
         }
+
     }
 
     // Copy editor HTML into the hidden textarea before saving.
 
-    document.querySelector('form').addEventListener('submit', function () {
+    document.getElementById('projectForm').addEventListener('submit', function () {
+
         descriptionInput.value = editor.innerHTML;
+
     });
 
 </script>

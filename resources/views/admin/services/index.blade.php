@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Manage Why Choose Us | LT ERA ENGINEERING GROUP</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
@@ -14,34 +17,54 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --admin-background: var(--site-background-color, #F3F5F8);
+            --admin-header: var(--site-header-color, #07182E);
+            --admin-footer: var(--site-footer-color, #04101F);
+            --admin-primary: var(--site-primary-button-color, #C6A15B);
+            --admin-secondary: var(--site-secondary-button-color, #07182E);
+            --admin-text: var(--site-text-color, #10243C);
+            --admin-hover: var(--site-hover-color, #D8B875);
+
+            --admin-muted: #64748B;
+            --admin-card: #FFFFFF;
+            --admin-border: #D9E0E8;
+        }
+
         body {
-            background: #f3f5f8;
-            color: #172b43;
+            background: var(--admin-background);
+            color: var(--admin-text);
         }
 
         .header {
-            background: #07182e;
+            background: var(--admin-header);
             padding: 22px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            border-bottom: 3px solid var(--admin-primary);
         }
 
         .header h2 {
-            color: #c6a15b;
+            color: var(--admin-primary);
             font-size: 21px;
         }
 
         .header a {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--admin-primary);
+            color: var(--admin-secondary);
             padding: 11px 18px;
             text-decoration: none;
             border-radius: 5px;
             font-size: 13px;
             font-weight: bold;
+            transition: .3s;
+        }
+
+        .header a:hover {
+            background: var(--admin-hover);
         }
 
         .container {
@@ -60,25 +83,30 @@
         }
 
         .page-heading h1 {
-            color: #07182e;
+            color: var(--admin-header);
             font-size: 27px;
             margin-bottom: 8px;
         }
 
         .page-heading p {
-            color: #64748b;
+            color: var(--admin-muted);
             font-size: 14px;
             line-height: 1.6;
         }
 
         .add-button {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--admin-primary);
+            color: var(--admin-secondary);
             padding: 13px 20px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
             font-size: 14px;
+            transition: .3s;
+        }
+
+        .add-button:hover {
+            background: var(--admin-hover);
         }
 
         .alert {
@@ -89,34 +117,34 @@
         }
 
         .success {
-            background: #e7f7ed;
-            color: #176b38;
-            border-left: 4px solid #28a745;
+            background: #E7F7ED;
+            color: #176B38;
+            border-left: 4px solid #28A745;
         }
 
         .error {
-            background: #fdecec;
-            color: #a12626;
-            border-left: 4px solid #dc3545;
+            background: #FDECEC;
+            color: #A12626;
+            border-left: 4px solid #DC3545;
         }
 
         .section-card {
-            background: white;
+            background: var(--admin-card);
             border-radius: 10px;
             padding: 25px;
             margin-bottom: 25px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
-            border-top: 4px solid #c6a15b;
+            border-top: 4px solid var(--admin-primary);
         }
 
         .section-card h2 {
-            color: #07182e;
+            color: var(--admin-header);
             font-size: 19px;
             margin-bottom: 8px;
         }
 
         .section-card > p {
-            color: #64748b;
+            color: var(--admin-muted);
             font-size: 13px;
             margin-bottom: 22px;
         }
@@ -127,7 +155,7 @@
 
         .form-group label {
             display: block;
-            color: #07182e;
+            color: var(--admin-header);
             font-size: 13px;
             font-weight: bold;
             margin-bottom: 8px;
@@ -137,9 +165,18 @@
         .form-group textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #d9e0e8;
+            border: 1px solid var(--admin-border);
             border-radius: 6px;
             font-size: 14px;
+            color: var(--admin-text);
+            background: #FFFFFF;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(198,161,91,.12);
         }
 
         .form-group textarea {
@@ -148,13 +185,18 @@
         }
 
         .heading-button {
-            background: #07182e;
-            color: white;
+            background: var(--admin-primary);
+            color: var(--admin-secondary);
             border: none;
             padding: 12px 20px;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
+            transition: .3s;
+        }
+
+        .heading-button:hover {
+            background: var(--admin-hover);
         }
 
         .table-wrapper {
@@ -168,8 +210,8 @@
         }
 
         th {
-            background: #07182e;
-            color: #c6a15b;
+            background: var(--admin-header);
+            color: var(--admin-primary);
             padding: 15px 12px;
             text-align: left;
             font-size: 12px;
@@ -177,15 +219,16 @@
 
         td {
             padding: 16px 12px;
-            border-bottom: 1px solid #e8edf2;
+            border-bottom: 1px solid #E8EDF2;
             font-size: 13px;
             vertical-align: middle;
+            color: var(--admin-text);
         }
 
         .icon-box {
             width: 42px;
             height: 42px;
-            background: #f2f4f7;
+            background: var(--admin-background);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -202,13 +245,13 @@
         }
 
         .active {
-            background: #e7f7ed;
-            color: #176b38;
+            background: #E7F7ED;
+            color: #176B38;
         }
 
         .inactive {
-            background: #fdecec;
-            color: #a12626;
+            background: #FDECEC;
+            color: #A12626;
         }
 
         .actions {
@@ -227,34 +270,48 @@
             font-weight: bold;
             cursor: pointer;
             text-decoration: none;
+            transition: .3s;
         }
 
         .edit-button {
-            background: #e8efff;
-            color: #214d9c;
+            background: #E8EFFF;
+            color: #214D9C;
+        }
+
+        .edit-button:hover {
+            background: #D5E2FF;
         }
 
         .toggle-button {
-            background: #fff4df;
-            color: #8a601c;
+            background: #FFF4DF;
+            color: #8A601C;
+        }
+
+        .toggle-button:hover {
+            background: #FFE8BB;
         }
 
         .delete-button {
-            background: #fdecec;
-            color: #a12626;
+            background: #FDECEC;
+            color: #A12626;
+        }
+
+        .delete-button:hover {
+            background: #FBD5D5;
         }
 
         .empty {
             text-align: center;
             padding: 35px;
-            color: #64748b;
+            color: var(--admin-muted);
         }
 
         .footer {
             text-align: center;
-            color: #8491a2;
+            color: #8491A2;
             font-size: 12px;
             padding: 30px 15px;
+            background: var(--admin-footer);
         }
 
         @media(max-width: 600px) {
@@ -281,7 +338,7 @@
 <body>
 
 <header class="header">
-    <h2>LT ERA ENGINEERING GROUP</h2>
+    <h2>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h2>
 
     <a href="{{ route('admin.dashboard') }}">
         ← Back to Dashboard
@@ -321,7 +378,6 @@
         </div>
     @endif
 
-
     <!-- MAIN HEADING SETTINGS -->
 
     <section class="section-card">
@@ -357,7 +413,6 @@
         </form>
 
     </section>
-
 
     <!-- FEATURE LIST -->
 

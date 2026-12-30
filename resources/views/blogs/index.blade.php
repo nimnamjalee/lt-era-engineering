@@ -11,6 +11,8 @@
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -18,10 +20,23 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --blogs-background: var(--site-background-color, #F3F5F8);
+            --blogs-header: var(--site-header-color, #07182E);
+            --blogs-footer: var(--site-footer-color, #04101F);
+            --blogs-primary: var(--site-primary-button-color, #C6A15B);
+            --blogs-secondary: var(--site-secondary-button-color, #07182E);
+            --blogs-text: var(--site-text-color, #10243C);
+            --blogs-hover: var(--site-hover-color, #D8B875);
+            --blogs-muted: #68758A;
+            --blogs-card: #FFFFFF;
+            --blogs-image-background: #E5E9EF;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #17243b;
+            background: var(--blogs-background);
+            color: var(--blogs-text);
         }
 
         a {
@@ -29,8 +44,9 @@
         }
 
         /* NAVBAR */
+
         .navbar {
-            background: #071a35;
+            background: var(--blogs-header);
             padding: 15px 7%;
             display: flex;
             align-items: center;
@@ -52,7 +68,7 @@
         }
 
         .brand h2 {
-            color: #d8b45a;
+            color: var(--blogs-primary);
             font-size: 20px;
         }
 
@@ -71,12 +87,17 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: #d8b45a;
+            color: var(--blogs-hover);
         }
 
         /* PAGE HERO */
+
         .page-hero {
-            background: linear-gradient(135deg, #071a35, #15365d);
+            background: linear-gradient(
+                135deg,
+                var(--blogs-header),
+                var(--blogs-secondary)
+            );
             padding: 75px 7%;
             text-align: center;
             color: white;
@@ -84,7 +105,7 @@
 
         .page-hero h1 {
             font-size: 42px;
-            color: #d8b45a;
+            color: var(--blogs-primary);
             margin-bottom: 15px;
         }
 
@@ -93,10 +114,11 @@
             line-height: 1.7;
             max-width: 700px;
             margin: auto;
-            color: #e0e7f0;
+            color: #E0E7F0;
         }
 
         /* BLOG SECTION */
+
         .blogs-section {
             padding: 65px 7%;
             min-height: 400px;
@@ -109,7 +131,7 @@
 
         .section-heading h2 {
             font-size: 32px;
-            color: #071a35;
+            color: var(--blogs-text);
             margin-bottom: 12px;
         }
 
@@ -117,7 +139,7 @@
             display: block;
             width: 65px;
             height: 4px;
-            background: #d8b45a;
+            background: var(--blogs-primary);
             margin: auto;
         }
 
@@ -128,7 +150,7 @@
         }
 
         .blog-card {
-            background: white;
+            background: var(--blogs-card);
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.07);
@@ -146,7 +168,7 @@
             width: 100%;
             height: 220px;
             object-fit: cover;
-            background: #e5e9ef;
+            background: var(--blogs-image-background);
         }
 
         .blog-content {
@@ -158,8 +180,8 @@
 
         .blog-category {
             display: inline-block;
-            background: #f8edcf;
-            color: #8b6a1d;
+            background: var(--blogs-primary);
+            color: var(--blogs-secondary);
             padding: 7px 13px;
             border-radius: 20px;
             font-size: 12px;
@@ -169,20 +191,20 @@
         }
 
         .blog-date {
-            color: #777;
+            color: var(--blogs-muted);
             font-size: 13px;
             margin-bottom: 12px;
         }
 
         .blog-content h3 {
-            color: #071a35;
+            color: var(--blogs-text);
             font-size: 21px;
             line-height: 1.4;
             margin-bottom: 12px;
         }
 
         .blog-description {
-            color: #606b7b;
+            color: var(--blogs-muted);
             font-size: 14px;
             line-height: 1.7;
             margin-bottom: 22px;
@@ -191,8 +213,8 @@
 
         .read-more {
             display: inline-block;
-            background: #071a35;
-            color: #d8b45a;
+            background: var(--blogs-primary);
+            color: var(--blogs-secondary);
             padding: 11px 19px;
             border-radius: 5px;
             font-size: 14px;
@@ -202,50 +224,54 @@
         }
 
         .read-more:hover {
-            background: #d8b45a;
-            color: #071a35;
+            background: var(--blogs-hover);
+            color: var(--blogs-header);
+            transform: translateY(-2px);
         }
 
         /* EMPTY STATE */
+
         .no-blogs {
             text-align: center;
             padding: 55px 20px;
-            background: white;
+            background: var(--blogs-card);
             border-radius: 12px;
             max-width: 700px;
             margin: auto;
         }
 
         .no-blogs h3 {
-            color: #071a35;
+            color: var(--blogs-text);
             font-size: 23px;
             margin-bottom: 12px;
         }
 
         .no-blogs p {
-            color: #687386;
+            color: var(--blogs-muted);
             line-height: 1.7;
         }
 
         /* FOOTER */
+
         .footer {
-            background: #071a35;
+            background: var(--blogs-footer);
             color: white;
             padding: 35px 7%;
             text-align: center;
         }
 
         .footer p {
-            color: #c5ccd7;
+            color: #C5CCD7;
             font-size: 14px;
             line-height: 1.8;
         }
 
         .footer a {
-            color: #d8b45a;
+            color: var(--blogs-primary);
         }
 
         /* RESPONSIVE */
+
         @media (max-width: 900px) {
             .blogs-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -280,15 +306,21 @@
 <body>
 
     <!-- NAVBAR -->
+
     <header class="navbar">
 
         <a href="{{ route('home') }}" class="brand">
 
             @if($settings?->logo)
-                <img src="{{ asset('storage/' . $settings->logo) }}" alt="Company Logo">
+                <img
+                    src="{{ asset('storage/' . $settings->logo) }}"
+                    alt="Company Logo"
+                >
             @endif
 
-            <h2>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h2>
+            <h2>
+                {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}
+            </h2>
 
         </a>
 
@@ -306,6 +338,7 @@
 
 
     <!-- PAGE HERO -->
+
     <section class="page-hero">
 
         <h1>Our Blogs & News</h1>
@@ -319,13 +352,13 @@
 
 
     <!-- BLOGS -->
+
     <section class="blogs-section">
 
         <div class="section-heading">
             <h2>Latest Articles</h2>
             <span></span>
         </div>
-
 
         @if($blogs->count() > 0)
 
@@ -336,15 +369,18 @@
                     <article class="blog-card">
 
                         @if($blog->image)
+
                             <img
                                 src="{{ asset('storage/' . $blog->image) }}"
                                 alt="{{ $blog->title }}"
                                 class="blog-image"
                             >
-                        @else
-                            <div class="blog-image"></div>
-                        @endif
 
+                        @else
+
+                            <div class="blog-image"></div>
+
+                        @endif
 
                         <div class="blog-content">
 
@@ -354,21 +390,17 @@
                                 </span>
                             @endif
 
-
                             <p class="blog-date">
                                 {{ $blog->published_at?->format('d M Y') }}
                             </p>
-
 
                             <h3>
                                 {{ $blog->title }}
                             </h3>
 
-
                             <p class="blog-description">
                                 {{ \Illuminate\Support\Str::limit(strip_tags($blog->content), 130) }}
                             </p>
-
 
                             <a
                                 href="{{ route('blogs.show', $blog->slug) }}"
@@ -404,6 +436,7 @@
 
 
     <!-- FOOTER -->
+
     <footer class="footer">
 
         <p>
@@ -413,7 +446,7 @@
         </p>
 
         <p>
-            Engineering Excellence | Innovation | Quality
+            {{ $settings?->tagline ?? 'Engineering Excellence | Innovation | Quality' }}
         </p>
 
     </footer>

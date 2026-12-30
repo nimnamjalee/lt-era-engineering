@@ -7,6 +7,8 @@
 
     <title>Manage Videos | LT ERA</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -15,13 +17,23 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --video-background: var(--site-background-color, #F3F5F8);
+            --video-header: var(--site-header-color, #07182E);
+            --video-footer: var(--site-footer-color, #04101F);
+            --video-primary: var(--site-primary-button-color, #C6A15B);
+            --video-secondary: var(--site-secondary-button-color, #07182E);
+            --video-text: var(--site-text-color, #10243C);
+            --video-hover: var(--site-hover-color, #D8B875);
+        }
+
         body {
-            background: #f4f6fa;
-            color: #333;
+            background: var(--video-background);
+            color: var(--video-text);
         }
 
         .header {
-            background: #101e35;
+            background: var(--video-header);
             color: white;
             padding: 22px 5%;
             display: flex;
@@ -29,10 +41,11 @@
             align-items: center;
             gap: 15px;
             flex-wrap: wrap;
+            border-bottom: 3px solid var(--video-primary);
         }
 
         .header h2 {
-            color: #d6b66a;
+            color: var(--video-primary);
         }
 
         .container {
@@ -51,7 +64,12 @@
         }
 
         .page-heading h1 {
-            color: #101e35;
+            color: var(--video-header);
+        }
+
+        .page-heading p {
+            color: var(--video-text);
+            margin-top: 6px;
         }
 
         .btn {
@@ -63,25 +81,40 @@
             font-weight: bold;
             cursor: pointer;
             font-size: 13px;
+            transition: .3s;
         }
 
         .btn-gold {
-            background: #c5a45d;
-            color: #101e35;
+            background: var(--video-primary);
+            color: var(--video-secondary);
+        }
+
+        .btn-gold:hover {
+            background: var(--video-hover);
         }
 
         .btn-dark {
-            background: #101e35;
+            background: var(--video-secondary);
             color: white;
+            border: 1px solid var(--video-primary);
+        }
+
+        .btn-dark:hover {
+            background: var(--video-primary);
+            color: var(--video-secondary);
         }
 
         .btn-delete {
-            background: #dc3545;
+            background: #DC3545;
             color: white;
         }
 
+        .btn-delete:hover {
+            background: #B02A37;
+        }
+
         .success-message {
-            background: #d4edda;
+            background: #D4EDDA;
             color: #155724;
             padding: 14px;
             border-radius: 5px;
@@ -99,12 +132,13 @@
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 4px 18px rgba(0,0,0,.07);
+            border: 1px solid rgba(0,0,0,.05);
         }
 
         .video-preview {
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: #101e35;
+            background: var(--video-header);
         }
 
         .video-preview video {
@@ -118,7 +152,7 @@
         }
 
         .video-details h3 {
-            color: #101e35;
+            color: var(--video-header);
             margin-bottom: 10px;
             font-size: 18px;
         }
@@ -131,7 +165,7 @@
         }
 
         .category {
-            color: #b18d42;
+            color: var(--video-primary);
             font-size: 11px;
             font-weight: bold;
             text-transform: uppercase;
@@ -147,12 +181,12 @@
         }
 
         .published {
-            background: #d4edda;
+            background: #D4EDDA;
             color: #155724;
         }
 
         .draft {
-            background: #fff3cd;
+            background: #FFF3CD;
             color: #856404;
         }
 
@@ -171,7 +205,7 @@
         }
 
         .empty-state h2 {
-            color: #101e35;
+            color: var(--video-header);
             margin-bottom: 12px;
         }
 
@@ -184,6 +218,11 @@
         @media(max-width: 600px) {
             .video-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
             }
         }
     </style>
@@ -202,7 +241,6 @@
     </a>
 </header>
 
-
 <div class="container">
 
     <div class="page-heading">
@@ -216,13 +254,11 @@
         </a>
     </div>
 
-
     @if(session('success'))
         <div class="success-message">
             {{ session('success') }}
         </div>
     @endif
-
 
     @if($videos->isNotEmpty())
 
@@ -249,7 +285,6 @@
 
                     </div>
 
-
                     <div class="video-details">
 
                         <span class="category">
@@ -267,7 +302,6 @@
                         @else
                             <span class="status draft">Draft</span>
                         @endif
-
 
                         <div class="video-actions">
 

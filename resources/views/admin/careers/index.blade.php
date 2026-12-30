@@ -12,19 +12,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Team & Careers | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         :root {
-            --navy: #071a35;
-            --navy-light: #102b50;
-            --gold: #d5ad55;
-            --gold-light: #f0d58e;
-            --white: #ffffff;
-            --background: #f3f5f9;
-            --text: #26344a;
+            --navy: var(--site-header-color, #07182E);
+            --navy-light: #102B50;
+            --gold: var(--site-primary-button-color, #C6A15B);
+            --gold-light: var(--site-hover-color, #D8B875);
+            --white: #FFFFFF;
+            --background: var(--site-background-color, #F3F5F8);
+            --text: var(--site-text-color, #10243C);
             --muted: #758198;
-            --border: #e5e9f0;
-            --green: #16865b;
-            --red: #c84444;
+            --border: #E5E9F0;
+            --footer: var(--site-footer-color, #04101F);
+            --green: #16865B;
+            --red: #C84444;
         }
 
         * {
@@ -39,6 +42,8 @@
             color: var(--text);
         }
 
+        /* SIDEBAR */
+
         .sidebar {
             position: fixed;
             left: 0;
@@ -49,6 +54,7 @@
             padding: 28px 18px;
             color: white;
             z-index: 10;
+            overflow-y: auto;
         }
 
         .brand {
@@ -75,13 +81,13 @@
 
         .brand p {
             font-size: 10px;
-            color: #c2cbd8;
+            color: #C2CBD8;
             margin-top: 3px;
         }
 
         .menu-title {
             font-size: 10px;
-            color: #91a2bb;
+            color: #91A2BB;
             margin: 30px 10px 12px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
@@ -90,7 +96,7 @@
         .menu a {
             display: block;
             text-decoration: none;
-            color: #dce4ef;
+            color: #DCE4EF;
             padding: 13px 14px;
             margin: 5px 0;
             border-radius: 7px;
@@ -100,9 +106,11 @@
 
         .menu a:hover,
         .menu a.active {
-            background: rgba(213,173,85,.16);
-            color: var(--gold-light);
+            background: var(--gold);
+            color: var(--navy);
         }
+
+        /* MAIN */
 
         .main {
             margin-left: 255px;
@@ -110,7 +118,7 @@
         }
 
         .topbar {
-            background: white;
+            background: var(--white);
             border-radius: 12px;
             padding: 19px 24px;
             display: flex;
@@ -139,7 +147,15 @@
             padding: 11px 17px;
             border-radius: 7px;
             font-size: 12px;
+            transition: .2s;
         }
+
+        .back-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* SECTION HEADINGS */
 
         .section-heading {
             margin: 27px 0 16px;
@@ -156,6 +172,8 @@
             margin-top: 6px;
         }
 
+        /* STATISTICS */
+
         .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -163,10 +181,11 @@
         }
 
         .stat-card {
-            background: white;
+            background: var(--white);
             padding: 21px;
             border-radius: 11px;
             border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
         }
 
         .stat-card p {
@@ -180,8 +199,10 @@
             margin-top: 12px;
         }
 
+        /* PANELS */
+
         .panel {
-            background: white;
+            background: var(--white);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 25px;
@@ -199,6 +220,8 @@
             font-size: 12px;
             margin-bottom: 22px;
         }
+
+        /* FORMS */
 
         .form-grid {
             display: grid;
@@ -231,18 +254,23 @@
             font-family: inherit;
             font-size: 13px;
             color: var(--text);
+            background: var(--white);
             outline: none;
+            transition: .2s;
         }
 
         input:focus,
         textarea:focus {
             border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(198,161,91,.12);
         }
 
         textarea {
             min-height: 110px;
             resize: vertical;
         }
+
+        /* BUTTONS */
 
         .btn {
             border: none;
@@ -253,6 +281,7 @@
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            transition: .2s;
         }
 
         .btn-gold {
@@ -260,19 +289,30 @@
             color: var(--navy);
         }
 
+        .btn-gold:hover {
+            background: var(--gold-light);
+        }
+
         .btn-navy {
             background: var(--navy);
             color: white;
         }
 
+        .btn-navy:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
         .btn-red {
-            background: #fff0f0;
+            background: #FFF0F0;
             color: var(--red);
         }
 
-        .btn:hover {
-            opacity: .85;
+        .btn-red:hover {
+            background: #FDE0E0;
         }
+
+        /* TABLE */
 
         .table-wrapper {
             overflow-x: auto;
@@ -288,8 +328,8 @@
             text-align: left;
             padding: 14px 12px;
             font-size: 11px;
-            color: var(--muted);
-            background: #f7f8fb;
+            color: var(--navy);
+            background: #F7F8FB;
             border-bottom: 1px solid var(--border);
         }
 
@@ -298,7 +338,14 @@
             font-size: 12px;
             border-bottom: 1px solid var(--border);
             vertical-align: middle;
+            color: var(--text);
         }
+
+        td strong {
+            color: var(--navy);
+        }
+
+        /* STATUS */
 
         .status {
             display: inline-block;
@@ -309,19 +356,21 @@
         }
 
         .status-active {
-            background: #e6f7ef;
+            background: #E6F7EF;
             color: var(--green);
         }
 
         .status-inactive {
-            background: #fff0f0;
+            background: #FFF0F0;
             color: var(--red);
         }
 
         .status-expired {
-            background: #fff3df;
-            color: #a86b14;
+            background: #FFF3DF;
+            color: #A86B14;
         }
+
+        /* ACTIONS */
 
         .actions {
             display: flex;
@@ -329,9 +378,15 @@
             align-items: center;
         }
 
+        .actions form {
+            display: inline;
+        }
+
         .actions .btn {
             padding: 8px 11px;
         }
+
+        /* ALERTS */
 
         .alert {
             padding: 14px 17px;
@@ -341,14 +396,16 @@
         }
 
         .alert-success {
-            background: #e7f7ee;
-            color: #176c43;
+            background: #E7F7EE;
+            color: #176C43;
         }
 
         .alert-error {
-            background: #fff0f0;
-            color: #a92e2e;
+            background: #FFF0F0;
+            color: #A92E2E;
         }
+
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
@@ -356,20 +413,16 @@
             padding: 35px;
         }
 
-        .checkbox-row {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 18px;
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
         }
 
-        .checkbox-row input {
-            width: auto;
-        }
-
-        .checkbox-row label {
-            margin: 0;
-        }
+        /* RESPONSIVE */
 
         @media(max-width: 1000px) {
             .stats {
@@ -411,6 +464,10 @@
             .panel {
                 padding: 17px;
             }
+
+            .actions {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
@@ -434,12 +491,15 @@
 
     <nav class="menu">
         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+
         <a href="{{ route('admin.careers.index') }}" class="active">
             Manage Team & Careers
         </a>
+
         <a href="{{ route('admin.careers.applications') }}">
             Job Applications
         </a>
+
         <a href="{{ route('careers') }}" target="_blank">
             View Careers Page ↗
         </a>
@@ -621,7 +681,7 @@
                             <td>
                                 <strong>{{ $vacancy->job_title }}</strong>
                                 <br>
-                                <small style="color:#758198;">
+                                <small style="color:var(--muted);">
                                     {{ $vacancy->employment_type ?: 'Not specified' }}
                                 </small>
                             </td>
@@ -715,7 +775,7 @@
 
     </section>
 
-    <footer style="text-align:center;padding:25px;color:#8791a2;font-size:11px;">
+    <footer class="page-footer">
         © {{ date('Y') }} {{ $siteName }}. All Rights Reserved.
     </footer>
 

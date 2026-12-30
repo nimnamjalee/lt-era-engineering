@@ -30,6 +30,18 @@ class WebsiteSettingController extends Controller
                 'text_color' => '#10243C',
                 'button_hover_color' => '#D8B875',
 
+                // Why Choose Us Card Colors
+                'why_card_background_color' => '#182B46',
+                'why_card_title_color' => '#FFFFFF',
+                'why_card_description_color' => '#C5CCD6',
+                'why_card_icon_color' => '#D6B66A',
+                'why_card_number_color' => '#C6A15B',
+                'why_card_border_color' => '#C6A15B',
+                'why_card_hover_background_color' => '#203653',
+
+                // Hero Background Settings
+                'hero_background_blur' => 0,
+
                 // Why Choose Us Defaults
                 'why_us_heading' => 'Why Choose Our Engineering Group?',
                 'why_us_description' => "We are committed to delivering reliable, practical and quality engineering solutions that meet our clients' needs.",
@@ -163,7 +175,6 @@ class WebsiteSettingController extends Controller
     // WHY CHOOSE US / SERVICES MANAGEMENT
     // ==========================================
 
-    // Display Services Management Page
     public function services()
     {
         $settings = $this->getSettings();
@@ -171,7 +182,6 @@ class WebsiteSettingController extends Controller
         return view('admin.services', compact('settings'));
     }
 
-    // Update Why Choose Us Section
     public function updateServices(Request $request)
     {
         $rules = [
@@ -209,7 +219,7 @@ class WebsiteSettingController extends Controller
     }
 
     // ==========================================
-    // WEBSITE COLOR SETTINGS
+    // WEBSITE COLOR SETTINGS + HERO SETTINGS
     // ==========================================
 
     public function edit()
@@ -221,19 +231,8 @@ class WebsiteSettingController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'background_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'header_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'footer_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'primary_button_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'secondary_button_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'text_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-            'button_hover_color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
-        ]);
-
-        $settings = $this->getSettings();
-
-        $settings->update($request->only([
+        // All website color fields
+        $colorFields = [
             'background_color',
             'header_color',
             'footer_color',
@@ -241,11 +240,67 @@ class WebsiteSettingController extends Controller
             'secondary_button_color',
             'text_color',
             'button_hover_color',
-        ]));
+
+            // Why Choose Us Card Colors
+            'why_card_background_color',
+            'why_card_title_color',
+            'why_card_description_color',
+            'why_card_icon_color',
+            'why_card_number_color',
+            'why_card_border_color',
+            'why_card_hover_background_color',
+        ];
+
+        // Validate color fields
+        $rules = [];
+
+        foreach ($colorFields as $field) {
+            $rules[$field] = [
+                'required',
+                'regex:/^#[0-9A-Fa-f]{6}$/',
+            ];
+        }
+
+        // Hero background image validation
+        $rules['hero_background_image'] =
+            'nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
+
+        // Hero background blur validation
+        $rules['hero_background_blur'] =
+            'required|integer|min:0|max:20';
+
+        $request->validate($rules);
+
+        $settings = $this->getSettings();
+
+        // Prepare data
+        $data = $request->only([
+            ...$colorFields,
+            'hero_background_blur',
+        ]);
+
+        // Upload Hero Background Image
+        if ($request->hasFile('hero_background_image')) {
+
+            $newImage = $request->file('hero_background_image')
+                ->store('hero-backgrounds', 'public');
+
+            // Delete old image after successful upload
+            if ($settings->hero_background_image) {
+                Storage::disk('public')->delete(
+                    $settings->hero_background_image
+                );
+            }
+
+            $data['hero_background_image'] = $newImage;
+        }
+
+        // Update settings
+        $settings->update($data);
 
         return back()->with(
             'success',
-            'Website colors updated successfully!'
+            'Website colors and Hero settings updated successfully!'
         );
     }
 }

@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\WhyChooseUsFeatureController;
 use App\Http\Controllers\Admin\CareerController;
+use App\Http\Controllers\Admin\AccountController;
 
 use App\Http\Controllers\CareerApplicationController;
 
@@ -189,6 +190,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/dashboard', [AuthController::class, 'dashboard'])
             ->name('dashboard');
+
+
+        // ==================================
+        // ADMIN ACCOUNT SETTINGS
+        // ==================================
+
+        Route::get('/account', [AccountController::class, 'edit'])
+            ->name('account.edit');
+
+        Route::put('/account', [AccountController::class, 'update'])
+            ->name('account.update');
 
 
         // ==================================

@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add New Feature | LT ERA ENGINEERING GROUP</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
@@ -14,34 +17,53 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --feature-background: var(--site-background-color, #F3F5F8);
+            --feature-header: var(--site-header-color, #07182E);
+            --feature-footer: var(--site-footer-color, #04101F);
+            --feature-primary: var(--site-primary-button-color, #C6A15B);
+            --feature-secondary: var(--site-secondary-button-color, #07182E);
+            --feature-text: var(--site-text-color, #10243C);
+            --feature-hover: var(--site-hover-color, #D8B875);
+            --feature-muted: #64748B;
+            --feature-card: #FFFFFF;
+            --feature-border: #D9E0E8;
+        }
+
         body {
-            background: #f3f5f8;
-            color: #172b43;
+            background: var(--feature-background);
+            color: var(--feature-text);
         }
 
         .header {
-            background: #07182e;
+            background: var(--feature-header);
             padding: 22px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            border-bottom: 3px solid var(--feature-primary);
         }
 
         .header h2 {
-            color: #c6a15b;
+            color: var(--feature-primary);
             font-size: 21px;
         }
 
         .header a {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--feature-primary);
+            color: var(--feature-secondary);
             padding: 11px 18px;
             text-decoration: none;
             border-radius: 5px;
             font-size: 13px;
             font-weight: bold;
+            transition: .3s;
+        }
+
+        .header a:hover {
+            background: var(--feature-hover);
         }
 
         .container {
@@ -55,22 +77,22 @@
         }
 
         .page-heading h1 {
-            color: #07182e;
+            color: var(--feature-header);
             font-size: 27px;
             margin-bottom: 9px;
         }
 
         .page-heading p {
-            color: #64748b;
+            color: var(--feature-muted);
             font-size: 14px;
             line-height: 1.6;
         }
 
         .card {
-            background: white;
+            background: var(--feature-card);
             border-radius: 10px;
             padding: 30px;
-            border-top: 4px solid #c6a15b;
+            border-top: 4px solid var(--feature-primary);
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
         }
 
@@ -80,24 +102,27 @@
 
         label {
             display: block;
-            color: #07182e;
+            color: var(--feature-header);
             font-size: 14px;
             font-weight: bold;
             margin-bottom: 9px;
         }
 
-        input, textarea {
+        input,
+        textarea {
             width: 100%;
             padding: 13px 14px;
-            border: 1px solid #d9e0e8;
+            border: 1px solid var(--feature-border);
             border-radius: 6px;
             outline: none;
             font-size: 14px;
-            color: #172b43;
+            color: var(--feature-text);
+            background: #FFFFFF;
         }
 
-        input:focus, textarea:focus {
-            border-color: #c6a15b;
+        input:focus,
+        textarea:focus {
+            border-color: var(--feature-primary);
             box-shadow: 0 0 0 3px rgba(198,161,91,0.12);
         }
 
@@ -123,7 +148,7 @@
         .checkbox-group input {
             width: 17px;
             height: 17px;
-            accent-color: #c6a15b;
+            accent-color: var(--feature-primary);
         }
 
         .checkbox-group label {
@@ -139,38 +164,52 @@
         }
 
         .save-button {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--feature-primary);
+            color: var(--feature-secondary);
             border: none;
             padding: 14px 25px;
             border-radius: 6px;
             font-weight: bold;
             cursor: pointer;
+            transition: .3s;
+        }
+
+        .save-button:hover {
+            background: var(--feature-hover);
         }
 
         .cancel-button {
-            background: #e8edf3;
-            color: #07182e;
+            background: var(--feature-secondary);
+            color: #FFFFFF;
             padding: 14px 25px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
             font-size: 13px;
+            border: 1px solid var(--feature-primary);
+            transition: .3s;
+        }
+
+        .cancel-button:hover {
+            background: var(--feature-primary);
+            color: var(--feature-secondary);
         }
 
         .errors {
-            background: #fdecec;
-            color: #a12626;
+            background: #FDECEC;
+            color: #A12626;
             padding: 15px 20px;
             border-radius: 7px;
             margin-bottom: 20px;
+            border-left: 4px solid #DC3545;
         }
 
         .footer {
             text-align: center;
-            color: #8491a2;
+            color: #8491A2;
             font-size: 12px;
             padding: 30px 15px;
+            background: var(--feature-footer);
         }
 
         @media(max-width: 600px) {
@@ -191,7 +230,8 @@
                 flex-direction: column;
             }
 
-            .save-button, .cancel-button {
+            .save-button,
+            .cancel-button {
                 width: 100%;
                 text-align: center;
             }
@@ -202,7 +242,7 @@
 <body>
 
 <header class="header">
-    <h2>LT ERA ENGINEERING GROUP</h2>
+    <h2>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h2>
 
     <a href="{{ route('admin.services') }}">
         ← Back to Services
@@ -244,6 +284,10 @@
                         name="icon"
                         value="{{ old('icon') }}"
                         placeholder="Example: ✦">
+
+                    @error('icon')
+                        <p class="errors">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="form-group">
@@ -256,6 +300,10 @@
                         value="{{ old('title') }}"
                         placeholder="Enter feature title"
                         required>
+
+                    @error('title')
+                        <p class="errors">{{ $message }}</p>
+                    @enderror
                 </div>
 
             </div>
@@ -268,6 +316,10 @@
                     name="description"
                     placeholder="Enter feature description"
                     required>{{ old('description') }}</textarea>
+
+                @error('description')
+                    <p class="errors">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="form-group">
@@ -279,6 +331,10 @@
                     name="sort_order"
                     min="0"
                     value="{{ old('sort_order', 6) }}">
+
+                @error('sort_order')
+                    <p class="errors">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="checkbox-group">
@@ -288,9 +344,11 @@
                     id="is_active"
                     name="is_active"
                     value="1"
-                    checked>
+                    {{ old('is_active', true) ? 'checked' : '' }}>
 
-                <label for="is_active">Display this feature on the website</label>
+                <label for="is_active">
+                    Display this feature on the website
+                </label>
 
             </div>
 

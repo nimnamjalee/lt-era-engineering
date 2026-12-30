@@ -7,6 +7,8 @@
 
     <title>About Us Settings | LT ERA</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             box-sizing: border-box;
@@ -15,9 +17,18 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --about-background: var(--site-background-color, #F3F5F8);
+            --about-header: var(--site-header-color, #07182E);
+            --about-primary: var(--site-primary-button-color, #C6A15B);
+            --about-secondary: var(--site-secondary-button-color, #07182E);
+            --about-text: var(--site-text-color, #10243C);
+            --about-hover: var(--site-hover-color, #D8B875);
+        }
+
         body {
-            background: #f3f5f8;
-            color: #10243c;
+            background: var(--about-background);
+            color: var(--about-text);
             padding: 30px;
         }
 
@@ -27,20 +38,21 @@
         }
 
         .header {
-            background: #07182e;
+            background: var(--about-header);
             color: white;
             padding: 25px 30px;
             border-radius: 12px;
             margin-bottom: 25px;
+            border-bottom: 3px solid var(--about-primary);
         }
 
         .header h1 {
-            color: #c6a15b;
+            color: var(--about-primary);
             margin-bottom: 8px;
         }
 
         .header p {
-            color: #dce3ed;
+            color: #DCE3ED;
         }
 
         .form-card {
@@ -58,7 +70,7 @@
             display: block;
             font-weight: bold;
             margin-bottom: 9px;
-            color: #07182e;
+            color: var(--about-header);
         }
 
         input[type="text"],
@@ -66,10 +78,11 @@
         input[type="file"] {
             width: 100%;
             padding: 13px;
-            border: 1px solid #d5dce5;
+            border: 1px solid #D5DCE5;
             border-radius: 7px;
             font-size: 14px;
             background: white;
+            color: var(--about-text);
         }
 
         textarea {
@@ -81,7 +94,7 @@
         input:focus,
         textarea:focus {
             outline: none;
-            border-color: #c6a15b;
+            border-color: var(--about-primary);
             box-shadow: 0 0 0 3px rgba(198,161,91,0.12);
         }
 
@@ -101,50 +114,63 @@
             height: 150px;
             object-fit: cover;
             border-radius: 8px;
-            border: 1px solid #ddd;
+            border: 1px solid #DDD;
         }
 
         .btn {
             display: inline-block;
             padding: 13px 25px;
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--about-primary);
+            color: var(--about-secondary);
             border: none;
             border-radius: 7px;
             font-weight: bold;
             font-size: 15px;
             cursor: pointer;
             text-decoration: none;
+            transition: .3s;
         }
 
         .btn:hover {
-            background: #d8b875;
+            background: var(--about-hover);
         }
 
         .back-btn {
             display: inline-block;
             margin-bottom: 20px;
-            color: #07182e;
+            color: var(--about-header);
             text-decoration: none;
             font-weight: bold;
         }
 
+        .back-btn:hover {
+            color: var(--about-primary);
+        }
+
         .success {
-            background: #d1fae5;
-            color: #065f46;
+            background: #D1FAE5;
+            color: #065F46;
             padding: 14px;
             border-radius: 7px;
             margin-bottom: 20px;
         }
 
         .error {
-            color: #dc2626;
+            color: #DC2626;
             font-size: 13px;
             margin-top: 6px;
         }
 
         .required {
-            color: #dc2626;
+            color: #DC2626;
+        }
+
+        .error-summary {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
         }
 
         @media(max-width: 600px) {
@@ -179,8 +205,14 @@
     @endif
 
     @if($errors->any())
-        <div class="success" style="background:#fee2e2;color:#991b1b;">
-            Please check the following errors.
+        <div class="error-summary">
+            <strong>Please check the following errors.</strong>
+
+            <ul style="margin: 8px 0 0 20px;">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
@@ -198,7 +230,7 @@
 
                 <input type="text"
                        name="about_heading"
-                       value="{{ old('about_heading', $settings->about_heading) }}"
+                       value="{{ old('about_heading', $settings?->about_heading ?? '') }}"
                        placeholder="Engineering a Better Tomorrow"
                        required>
 
@@ -207,58 +239,53 @@
                 @enderror
             </div>
 
-
             <!-- Company Introduction -->
             <div class="form-group">
                 <label>Company Introduction</label>
 
                 <textarea name="company_introduction"
-                          placeholder="Write your company introduction here...">{{ old('company_introduction', $settings->company_introduction) }}</textarea>
+                          placeholder="Write your company introduction here...">{{ old('company_introduction', $settings?->company_introduction ?? '') }}</textarea>
 
                 @error('company_introduction')
                     <div class="error">{{ $message }}</div>
                 @enderror
             </div>
 
-
             <!-- Vision -->
             <div class="form-group">
                 <label>Our Vision</label>
 
                 <textarea name="vision"
-                          placeholder="Write your company vision here...">{{ old('vision', $settings->vision) }}</textarea>
+                          placeholder="Write your company vision here...">{{ old('vision', $settings?->vision ?? '') }}</textarea>
 
                 @error('vision')
                     <div class="error">{{ $message }}</div>
                 @enderror
             </div>
 
-
             <!-- Mission -->
             <div class="form-group">
                 <label>Our Mission</label>
 
                 <textarea name="mission"
-                          placeholder="Write your company mission here...">{{ old('mission', $settings->mission) }}</textarea>
+                          placeholder="Write your company mission here...">{{ old('mission', $settings?->mission ?? '') }}</textarea>
 
                 @error('mission')
                     <div class="error">{{ $message }}</div>
                 @enderror
             </div>
 
-
             <!-- Core Values -->
             <div class="form-group">
                 <label>Our Core Values</label>
 
                 <textarea name="core_values"
-                          placeholder="Write your company's core values here...">{{ old('core_values', $settings->core_values) }}</textarea>
+                          placeholder="Write your company's core values here...">{{ old('core_values', $settings?->core_values ?? '') }}</textarea>
 
                 @error('core_values')
                     <div class="error">{{ $message }}</div>
                 @enderror
             </div>
-
 
             <!-- About Us Image -->
             <div class="form-group">
@@ -276,7 +303,7 @@
                     <div class="error">{{ $message }}</div>
                 @enderror
 
-                @if($settings->about_image)
+                @if($settings?->about_image)
                     <div class="image-preview">
                         <p style="margin-bottom:8px;font-weight:bold;">
                             Current About Us Image
@@ -287,7 +314,6 @@
                     </div>
                 @endif
             </div>
-
 
             <!-- Submit -->
             <button type="submit" class="btn">

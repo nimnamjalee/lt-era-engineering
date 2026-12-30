@@ -21,7 +21,26 @@
 
     <title>Contact Messages | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
+        :root {
+            --inbox-background: var(--site-background-color, #F3F5F8);
+            --inbox-header: var(--site-header-color, #07182E);
+            --inbox-footer: var(--site-footer-color, #04101F);
+            --inbox-primary: var(--site-primary-button-color, #C6A15B);
+            --inbox-secondary: var(--site-secondary-button-color, #07182E);
+            --inbox-text: var(--site-text-color, #10243C);
+            --inbox-hover: var(--site-hover-color, #D8B875);
+
+            --inbox-muted: #64748B;
+            --inbox-card: #FFFFFF;
+            --inbox-border: #E5E7EB;
+            --inbox-table-header: #F8FAFC;
+            --inbox-row-border: #EDF0F4;
+            --inbox-unread-row: #F0F5FC;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -30,15 +49,17 @@
         }
 
         body {
-            background: #f3f5f8;
-            color: #172b43;
+            background: var(--inbox-background);
+            color: var(--inbox-text);
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #07182e;
+            background: var(--inbox-header);
             padding: 30px 20px;
             color: white;
             overflow-y: auto;
@@ -47,7 +68,7 @@
         .brand {
             text-align: center;
             padding-bottom: 25px;
-            border-bottom: 1px solid #34465d;
+            border-bottom: 1px solid rgba(255,255,255,0.18);
         }
 
         .brand-logo {
@@ -61,8 +82,8 @@
         .brand-initials {
             width: 65px;
             height: 65px;
-            border: 2px solid #c6a15b;
-            color: #c6a15b;
+            border: 2px solid var(--inbox-primary);
+            color: var(--inbox-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -72,21 +93,21 @@
         }
 
         .brand h2 {
-            color: #c6a15b;
+            color: var(--inbox-primary);
             font-size: 17px;
             letter-spacing: 1px;
             overflow-wrap: anywhere;
         }
 
         .brand p {
-            color: #c6a15b;
+            color: var(--inbox-primary);
             font-size: 10px;
             letter-spacing: 2px;
             margin-top: 7px;
         }
 
         .menu-title {
-            color: #9caec2;
+            color: #9CAEC2;
             font-size: 11px;
             margin: 30px 0 15px;
             letter-spacing: 1px;
@@ -96,23 +117,24 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #d4dce7;
+            color: #D4DCE7;
             text-decoration: none;
             padding: 13px 14px;
             border-radius: 6px;
             margin-bottom: 7px;
             font-size: 14px;
             gap: 8px;
+            transition: 0.2s;
         }
 
         .menu a:hover,
         .menu a.active {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--inbox-primary);
+            color: var(--inbox-secondary);
         }
 
         .notification-badge {
-            background: #dc3545;
+            background: #DC3545;
             color: white;
             min-width: 22px;
             height: 22px;
@@ -124,6 +146,8 @@
             font-weight: bold;
             padding: 0 6px;
         }
+
+        /* MAIN CONTENT */
 
         .main {
             margin-left: 250px;
@@ -141,19 +165,21 @@
 
         .topbar h1 {
             font-size: 25px;
-            color: #07182e;
+            color: var(--inbox-header);
         }
 
         .admin-info {
-            color: #64748b;
+            color: var(--inbox-muted);
             font-size: 14px;
         }
 
         .page-description {
-            color: #64748b;
+            color: var(--inbox-muted);
             margin-top: 7px;
             font-size: 14px;
         }
+
+        /* STATISTICS */
 
         .stats {
             display: grid;
@@ -163,27 +189,29 @@
         }
 
         .stat-card {
-            background: white;
+            background: var(--inbox-card);
             padding: 23px;
             border-radius: 10px;
-            border-left: 4px solid #c6a15b;
+            border-left: 4px solid var(--inbox-primary);
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
         }
 
         .stat-card h3 {
-            color: #64748b;
+            color: var(--inbox-muted);
             font-size: 14px;
             margin-bottom: 12px;
         }
 
         .stat-card p {
-            color: #07182e;
+            color: var(--inbox-header);
             font-size: 28px;
             font-weight: bold;
         }
 
+        /* CONTENT CARD */
+
         .content-card {
-            background: white;
+            background: var(--inbox-card);
             border-radius: 10px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
             overflow: hidden;
@@ -191,7 +219,7 @@
 
         .card-header {
             padding: 22px;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--inbox-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -200,9 +228,11 @@
         }
 
         .card-header h2 {
-            color: #07182e;
+            color: var(--inbox-header);
             font-size: 18px;
         }
+
+        /* BUTTONS */
 
         .btn {
             display: inline-block;
@@ -213,47 +243,57 @@
             font-size: 13px;
             cursor: pointer;
             font-weight: bold;
+            transition: 0.2s;
         }
 
         .btn-gold {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--inbox-primary);
+            color: var(--inbox-secondary);
         }
 
         .btn-gold:hover {
-            background: #b18b45;
+            background: var(--inbox-hover);
         }
 
         .btn-blue {
-            background: #07182e;
+            background: var(--inbox-secondary);
             color: white;
+        }
+
+        .btn-blue:hover {
+            background: var(--inbox-hover);
+            color: var(--inbox-secondary);
         }
 
         .btn-outline {
             background: white;
-            color: #07182e;
-            border: 1px solid #cbd5e1;
+            color: var(--inbox-secondary);
+            border: 1px solid var(--inbox-border);
         }
+
+        /* STATUS COLORS */
 
         .btn-success {
             color: #198754;
-            background: #e8f5ed;
+            background: #E8F5ED;
         }
 
         .btn-warning {
             color: #856404;
-            background: #fff3cd;
+            background: #FFF3CD;
         }
 
         .btn-danger {
-            color: #dc3545;
-            background: #fdeaea;
+            color: #DC3545;
+            background: #FDEAEA;
         }
 
         .btn-secondary {
             color: #475569;
-            background: #e9edf2;
+            background: #E9EDF2;
         }
+
+        /* TABLE */
 
         .table-wrapper {
             overflow-x: auto;
@@ -266,8 +306,8 @@
         }
 
         th {
-            background: #f8fafc;
-            color: #475569;
+            background: var(--inbox-table-header);
+            color: var(--inbox-header);
             text-align: left;
             font-size: 12px;
             padding: 15px;
@@ -276,13 +316,13 @@
 
         td {
             padding: 15px;
-            border-bottom: 1px solid #edf0f4;
+            border-bottom: 1px solid var(--inbox-row-border);
             font-size: 13px;
-            color: #334155;
+            color: var(--inbox-text);
         }
 
         tr.unread {
-            background: #f0f5fc;
+            background: var(--inbox-unread-row);
             font-weight: 600;
         }
 
@@ -295,19 +335,26 @@
         }
 
         .status-new {
-            background: #fff0c2;
+            background: #FFF0C2;
             color: #856404;
         }
 
         .status-read {
-            background: #d9f2e2;
+            background: #D9F2E2;
             color: #198754;
         }
 
         .email-link {
-            color: #193b5d;
+            color: var(--inbox-primary);
             text-decoration: none;
         }
+
+        .email-link:hover {
+            color: var(--inbox-hover);
+            text-decoration: underline;
+        }
+
+        /* ACTIONS */
 
         .actions {
             display: flex;
@@ -319,20 +366,24 @@
             display: inline;
         }
 
+        /* EMPTY STATE */
+
         .empty-state {
             text-align: center;
             padding: 65px 20px;
         }
 
         .empty-state h3 {
-            color: #07182e;
+            color: var(--inbox-header);
             margin: 15px 0 8px;
         }
 
         .empty-state p {
-            color: #64748b;
+            color: var(--inbox-muted);
             font-size: 14px;
         }
+
+        /* ALERTS */
 
         .alert {
             padding: 14px 18px;
@@ -342,14 +393,16 @@
         }
 
         .alert-success {
-            background: #d9f2e2;
+            background: #D9F2E2;
             color: #155724;
         }
 
         .alert-danger {
-            background: #fdeaea;
+            background: #FDEAEA;
             color: #842029;
         }
+
+        /* PAGINATION */
 
         .pagination {
             padding: 20px;
@@ -360,12 +413,21 @@
             justify-content: center;
         }
 
+        .pagination a,
+        .pagination span {
+            color: var(--inbox-header);
+        }
+
+        /* FOOTER */
+
         .footer {
             margin-top: 40px;
             text-align: center;
-            color: #8491a2;
+            color: var(--inbox-muted);
             font-size: 12px;
         }
+
+        /* LOGOUT */
 
         .logout-form {
             margin-top: 25px;
@@ -374,17 +436,20 @@
         .logout-form button {
             width: 100%;
             padding: 12px;
-            border: 1px solid #c6a15b;
+            border: 1px solid var(--inbox-primary);
             background: transparent;
             color: white;
             border-radius: 6px;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .logout-form button:hover {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--inbox-primary);
+            color: var(--inbox-secondary);
         }
+
+        /* RESPONSIVE */
 
         @media(max-width: 1000px) {
             .sidebar {
@@ -491,7 +556,6 @@
 
 </aside>
 
-
 <main class="main">
 
     <header class="topbar">
@@ -519,7 +583,6 @@
         </div>
     @endif
 
-
     {{-- STATISTICS --}}
 
     <section class="stats">
@@ -540,7 +603,6 @@
         </div>
 
     </section>
-
 
     {{-- INBOX --}}
 
@@ -710,7 +772,6 @@
         @endif
 
     </section>
-
 
     <div class="footer">
         © {{ date('Y') }} {{ $siteName }}. All Rights Reserved.

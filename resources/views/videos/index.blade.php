@@ -6,25 +6,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Project Videos | {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</title>
-
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    @include('partials.website-colors')
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        :root {
+            --video-background: var(--site-background-color, #F3F5F8);
+            --video-header: var(--site-header-color, #07182E);
+            --video-footer: var(--site-footer-color, #04101F);
+            --video-primary: var(--site-primary-button-color, #C6A15B);
+            --video-secondary: var(--site-secondary-button-color, #102D50);
+            --video-text: var(--site-text-color, #10243C);
+            --video-hover: var(--site-hover-color, #D8B875);
+        }
+
         body {
             margin: 0;
-            background: #f4f6f9;
+            background: var(--video-background);
             font-family: Arial, sans-serif;
-            color: #101e35;
+            color: var(--video-text);
         }
 
         /* Header */
 
         .video-header {
-            background: #101e35;
+            background: var(--video-header);
             padding: 15px 7%;
             display: flex;
             justify-content: space-between;
@@ -32,8 +43,6 @@
             flex-wrap: wrap;
             gap: 15px;
         }
-
-        /* Logo and Website Name */
 
         .video-brand {
             display: flex;
@@ -43,26 +52,27 @@
         }
 
         .video-logo {
-    width: 75px;
-    height: 65px;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-    background: transparent;
-    padding: 0;
-    border-radius: 0;
-    flex-shrink: 0;
-}
+            width: 75px;
+            height: 65px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            flex-shrink: 0;
+        }
+
         .video-brand-name {
-            color: #d6b66a;
+            color: var(--video-primary);
             font-size: 21px;
             font-weight: bold;
             letter-spacing: 0.5px;
         }
 
         .video-header a.back-home {
-            color: #101e35;
-            background: #c5a45d;
+            color: var(--video-text);
+            background: var(--video-primary);
             padding: 11px 22px;
             text-decoration: none;
             border-radius: 5px;
@@ -71,21 +81,25 @@
         }
 
         .video-header a.back-home:hover {
-            background: white;
-            color: #101e35;
+            background: var(--video-hover);
+            color: var(--video-header);
         }
 
         /* Hero Section */
 
         .video-hero {
-            background: linear-gradient(135deg, #101e35, #1d3557);
+            background: linear-gradient(
+                135deg,
+                var(--video-header),
+                var(--video-secondary)
+            );
             text-align: center;
             padding: 75px 20px;
             color: white;
         }
 
         .video-hero span {
-            color: #d6b66a;
+            color: var(--video-primary);
             font-size: 13px;
             letter-spacing: 3px;
             font-weight: bold;
@@ -94,6 +108,7 @@
         .video-hero h1 {
             font-size: 38px;
             margin: 18px 0;
+            color: white;
         }
 
         .video-hero p {
@@ -116,11 +131,12 @@
 
         .video-heading h2 {
             font-size: 30px;
-            color: #101e35;
+            color: var(--video-text);
         }
 
         .video-heading p {
-            color: #777;
+            color: var(--video-text);
+            opacity: 0.7;
         }
 
         /* Video Grid */
@@ -148,7 +164,7 @@
             width: 100%;
             height: 230px;
             display: block;
-            background: #101e35;
+            background: var(--video-header);
             object-fit: contain;
         }
 
@@ -157,7 +173,7 @@
         }
 
         .video-category {
-            color: #b18d42;
+            color: var(--video-primary);
             font-size: 11px;
             font-weight: bold;
             text-transform: uppercase;
@@ -167,13 +183,14 @@
         .video-info h3 {
             font-size: 19px;
             margin: 12px 0;
-            color: #101e35;
+            color: var(--video-text);
             overflow-wrap: anywhere;
         }
 
         .video-info p {
             font-size: 13px;
-            color: #777;
+            color: var(--video-text);
+            opacity: 0.7;
             line-height: 1.7;
             overflow-wrap: anywhere;
         }
@@ -189,22 +206,23 @@
         }
 
         .empty-videos h3 {
-            color: #101e35;
+            color: var(--video-text);
             font-size: 22px;
         }
 
         .empty-videos p {
-            color: #777;
+            color: var(--video-text);
+            opacity: 0.7;
             line-height: 1.7;
         }
 
         /* Footer */
 
         .video-footer {
-            background: #101e35;
+            background: var(--video-footer);
             text-align: center;
             padding: 25px;
-            color: #d5dce6;
+            color: white;
             font-size: 13px;
         }
 
@@ -276,12 +294,10 @@
         <a href="{{ route('home') }}" class="video-brand">
 
             @if($settings?->logo)
-
                 <img
                     src="{{ asset('storage/' . $settings->logo) }}"
                     alt="{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }} Logo"
                     class="video-logo">
-
             @endif
 
             <span class="video-brand-name">
@@ -295,7 +311,6 @@
         </a>
 
     </header>
-
 
     <!-- Hero Section -->
 
@@ -312,7 +327,6 @@
 
     </section>
 
-
     <!-- Videos Section -->
 
     <section class="videos-container">
@@ -326,7 +340,6 @@
             </p>
 
         </div>
-
 
         @if($videos->isNotEmpty())
 
@@ -351,15 +364,12 @@
 
                         </video>
 
-
                         <div class="video-info">
 
                             @if($video->category)
-
                                 <span class="video-category">
                                     {{ $video->category }}
                                 </span>
-
                             @endif
 
                             <h3>
@@ -367,11 +377,9 @@
                             </h3>
 
                             @if($video->description)
-
                                 <p>
                                     {{ $video->description }}
                                 </p>
-
                             @endif
 
                         </div>
@@ -399,7 +407,6 @@
 
     </section>
 
-
     <!-- Footer -->
 
     <footer class="video-footer">
@@ -412,3 +419,4 @@
 
 </body>
 </html>
+```

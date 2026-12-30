@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Division;
+use App\Models\WebsiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -16,29 +17,44 @@ class ProjectController extends Controller
     {
         $projects = Project::latest()->get();
 
-        return view('admin.projects.index', compact('projects'));
+        $settings = WebsiteSetting::first();
+
+        return view('admin.projects.index', compact(
+            'projects',
+            'settings'
+        ));
     }
 
     // Show create project form
     public function create()
     {
-        $divisions = Division::orderBy('sort_order')->get();
+        $divisions = Division::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
 
-        return view('admin.projects.create', compact('divisions'));
+        $settings = WebsiteSetting::first();
+
+        return view('admin.projects.create', compact(
+            'divisions',
+            'settings'
+        ));
     }
 
     // Store new project
     public function store(Request $request)
     {
         $validated = $request->validate([
+
             'title' => 'required|string|max:255',
 
             'category' => [
                 'required',
-                Rule::exists('divisions', 'name'),
+                Rule::exists('divisions', 'name')
+                    ->where('is_active', true),
             ],
 
             'location' => 'nullable|string|max:255',
+
             'client_name' => 'nullable|string|max:255',
 
             'cover_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
@@ -46,21 +62,29 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
 
             'start_date' => 'nullable|date',
+
             'completion_date' => 'nullable|date|after_or_equal:start_date',
 
-            'status' => 'required|in:ongoing,completed',
+            'status' => 'nullable|in:ongoing,completed',
 
             'objectives' => 'nullable|string',
+
             'scope_of_work' => 'nullable|string',
+
             'engineering_solutions' => 'nullable|string',
+
             'challenges' => 'nullable|string',
+
             'outcomes' => 'nullable|string',
+
             'technologies' => 'nullable|string',
 
             'gallery_images' => 'nullable|array',
+
             'gallery_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
 
             'is_published' => 'nullable|boolean',
+
         ]);
 
         // Generate unique project slug
@@ -81,6 +105,10 @@ class ProjectController extends Controller
         ])->toArray();
 
         $data['slug'] = $slug;
+
+        // Default status when not selected
+        $data['status'] = $data['status'] ?? 'ongoing';
+
         $data['is_published'] = $request->boolean('is_published');
 
         // Upload cover image
@@ -94,7 +122,9 @@ class ProjectController extends Controller
 
         // Upload gallery images
         if ($request->hasFile('gallery_images')) {
+
             foreach ($request->file('gallery_images') as $index => $image) {
+
                 $imagePath = $image->store('project-gallery', 'public');
 
                 $project->images()->create([
@@ -116,7 +146,12 @@ class ProjectController extends Controller
 
         $project->load('images');
 
-        return view('projects.show', compact('project'));
+        $settings = WebsiteSetting::first();
+
+        return view('projects.show', compact(
+            'project',
+            'settings'
+        ));
     }
 
     // Show edit project form
@@ -124,23 +159,39 @@ class ProjectController extends Controller
     {
         $project->load('images');
 
-        $divisions = Division::orderBy('sort_order')->get();
+        // Show active divisions and retain the project's current category
+        $divisions = Division::where('is_active', true)
+            ->orWhere('name', $project->category)
+            ->orderBy('sort_order')
+            ->get();
 
-        return view('admin.projects.edit', compact('project', 'divisions'));
+        $settings = WebsiteSetting::first();
+
+        return view('admin.projects.edit', compact(
+            'project',
+            'divisions',
+            'settings'
+        ));
     }
 
     // Update existing project
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
+
             'title' => 'required|string|max:255',
 
             'category' => [
                 'required',
-                Rule::exists('divisions', 'name'),
+                Rule::exists('divisions', 'name')
+                    ->where(function ($query) use ($project) {
+                        $query->where('is_active', true)
+                            ->orWhere('name', $project->category);
+                    }),
             ],
 
             'location' => 'nullable|string|max:255',
+
             'client_name' => 'nullable|string|max:255',
 
             'cover_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
@@ -148,21 +199,29 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
 
             'start_date' => 'nullable|date',
+
             'completion_date' => 'nullable|date|after_or_equal:start_date',
 
-            'status' => 'required|in:ongoing,completed',
+            'status' => 'nullable|in:ongoing,completed',
 
             'objectives' => 'nullable|string',
+
             'scope_of_work' => 'nullable|string',
+
             'engineering_solutions' => 'nullable|string',
+
             'challenges' => 'nullable|string',
+
             'outcomes' => 'nullable|string',
+
             'technologies' => 'nullable|string',
 
             'gallery_images' => 'nullable|array',
+
             'gallery_images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
 
             'is_published' => 'nullable|boolean',
+
         ]);
 
         // Generate unique slug
@@ -187,10 +246,17 @@ class ProjectController extends Controller
         ])->toArray();
 
         $data['slug'] = $slug;
+
+        // Keep existing status if no new status is selected
+        $data['status'] = $data['status']
+            ?? $project->status
+            ?? 'ongoing';
+
         $data['is_published'] = $request->boolean('is_published');
 
         // Replace cover image
         if ($request->hasFile('cover_image')) {
+
             if ($project->cover_image) {
                 Storage::disk('public')->delete($project->cover_image);
             }
@@ -204,9 +270,11 @@ class ProjectController extends Controller
 
         // Add new gallery images
         if ($request->hasFile('gallery_images')) {
+
             $nextOrder = $project->images()->max('sort_order') ?? -1;
 
             foreach ($request->file('gallery_images') as $image) {
+
                 $nextOrder++;
 
                 $imagePath = $image->store('project-gallery', 'public');
@@ -248,7 +316,9 @@ class ProjectController extends Controller
         }
 
         foreach ($project->images as $image) {
+
             Storage::disk('public')->delete($image->image_path);
+
             $image->delete();
         }
 

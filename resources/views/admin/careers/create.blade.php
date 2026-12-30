@@ -1,7 +1,8 @@
 
 @php
-    $siteName = \App\Models\WebsiteSetting::first()?->site_name
-        ?: 'LT ERA ENGINEERING GROUP';
+    $settings = \App\Models\WebsiteSetting::first();
+
+    $siteName = $settings?->site_name ?: 'LT ERA ENGINEERING GROUP';
 @endphp
 
 <!DOCTYPE html>
@@ -9,9 +10,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add Job Vacancy | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
+        :root {
+            --vacancy-background: var(--site-background-color, #F3F5F8);
+            --vacancy-header: var(--site-header-color, #07182E);
+            --vacancy-footer: var(--site-footer-color, #04101F);
+            --vacancy-primary: var(--site-primary-button-color, #C6A15B);
+            --vacancy-secondary: var(--site-secondary-button-color, #07182E);
+            --vacancy-text: var(--site-text-color, #10243C);
+            --vacancy-hover: var(--site-hover-color, #D8B875);
+
+            --vacancy-card: #FFFFFF;
+            --vacancy-border: #DCE2EA;
+            --vacancy-muted: #758198;
+            --vacancy-light: #F8FAFC;
+            --vacancy-danger: #A92E2E;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -20,12 +40,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f5f9;
-            color: #26344a;
+            background: var(--vacancy-background);
+            color: var(--vacancy-text);
         }
 
         .header {
-            background: #071a35;
+            background: var(--vacancy-header);
             padding: 22px 35px;
             color: white;
             display: flex;
@@ -35,7 +55,7 @@
         }
 
         .header h2 {
-            color: #e5c477;
+            color: var(--vacancy-primary);
             font-size: 19px;
         }
 
@@ -47,11 +67,18 @@
 
         .back {
             color: white;
-            background: #19385e;
+            background: var(--vacancy-secondary);
+            border: 1px solid var(--vacancy-primary);
             padding: 11px 17px;
             border-radius: 7px;
             text-decoration: none;
             font-size: 12px;
+            transition: .2s;
+        }
+
+        .back:hover {
+            background: var(--vacancy-primary);
+            color: var(--vacancy-secondary);
         }
 
         .container {
@@ -65,33 +92,33 @@
         }
 
         .page-title h1 {
-            color: #071a35;
+            color: var(--vacancy-header);
             font-size: 25px;
         }
 
         .page-title p {
-            color: #758198;
+            color: var(--vacancy-muted);
             font-size: 13px;
             margin-top: 8px;
         }
 
         .card {
-            background: white;
+            background: var(--vacancy-card);
             padding: 30px;
             border-radius: 12px;
-            border: 1px solid #e5e9f0;
+            border: 1px solid var(--vacancy-border);
             box-shadow: 0 5px 20px rgba(0,0,0,.03);
         }
 
         .card h3 {
-            color: #071a35;
+            color: var(--vacancy-header);
             font-size: 17px;
             margin-bottom: 8px;
         }
 
         .description {
             font-size: 12px;
-            color: #758198;
+            color: var(--vacancy-muted);
             margin-bottom: 25px;
         }
 
@@ -113,23 +140,30 @@
             display: block;
             font-size: 12px;
             font-weight: bold;
-            color: #26344a;
+            color: var(--vacancy-text);
             margin-bottom: 9px;
         }
 
-        input, textarea, select {
+        input,
+        textarea,
+        select {
             width: 100%;
             padding: 13px;
-            border: 1px solid #dfe4ed;
+            border: 1px solid var(--vacancy-border);
             border-radius: 7px;
             outline: none;
             font-family: Arial, sans-serif;
             font-size: 13px;
-            background: white;
+            background: var(--vacancy-card);
+            color: var(--vacancy-text);
+            transition: .2s;
         }
 
-        input:focus, textarea:focus, select:focus {
-            border-color: #d5ad55;
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--vacancy-primary);
+            box-shadow: 0 0 0 3px rgba(198, 161, 91, .12);
         }
 
         textarea {
@@ -139,7 +173,7 @@
         }
 
         .hint {
-            color: #8791a2;
+            color: var(--vacancy-muted);
             font-size: 11px;
             margin-top: 6px;
         }
@@ -154,11 +188,13 @@
         .checkbox input {
             width: 17px;
             height: 17px;
-            accent-color: #d5ad55;
+            accent-color: var(--vacancy-primary);
+            cursor: pointer;
         }
 
         .checkbox label {
             margin: 0;
+            cursor: pointer;
         }
 
         .buttons {
@@ -176,21 +212,32 @@
             font-weight: bold;
             cursor: pointer;
             text-decoration: none;
+            transition: .2s;
         }
 
         .btn-primary {
-            background: #d5ad55;
-            color: #071a35;
+            background: var(--vacancy-primary);
+            color: var(--vacancy-secondary);
+        }
+
+        .btn-primary:hover {
+            background: var(--vacancy-hover);
         }
 
         .btn-secondary {
-            background: #edf0f5;
-            color: #26344a;
+            background: var(--vacancy-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--vacancy-hover);
+            color: var(--vacancy-secondary);
         }
 
         .errors {
             background: #fff0f0;
-            color: #a92e2e;
+            color: var(--vacancy-danger);
+            border: 1px solid #f3caca;
             border-radius: 8px;
             padding: 15px 20px;
             margin-bottom: 20px;
@@ -204,8 +251,9 @@
         footer {
             text-align: center;
             padding: 30px;
-            color: #8791a2;
+            color: var(--vacancy-muted);
             font-size: 11px;
+            background: var(--vacancy-footer);
         }
 
         @media(max-width: 650px) {

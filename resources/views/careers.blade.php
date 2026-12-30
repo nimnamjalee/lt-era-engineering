@@ -3,7 +3,6 @@
     $siteName = $settings?->site_name ?: 'Engineering Group';
     $siteTagline = $settings?->tagline ?: '';
     $siteLogo = $settings?->logo;
-    $siteEmail = $settings?->email;
 @endphp
 
 <!DOCTYPE html>
@@ -14,6 +13,10 @@
 
     <title>Careers | {{ $siteName }}</title>
 
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -22,12 +25,12 @@
         }
 
         :root {
-            --navy: #071b36;
+            --navy: var(--site-header-color, #07182E);
             --navy-light: #102b50;
-            --gold: #d6ad55;
+            --gold: var(--site-primary-button-color, #C6A15B);
             --white: #ffffff;
-            --background: #f5f7fb;
-            --text: #26354d;
+            --background: var(--site-background-color, #F3F5F8);
+            --text: var(--site-text-color, #10243C);
             --muted: #68758a;
         }
 
@@ -49,7 +52,7 @@
         /* NAVIGATION */
 
         .navbar {
-            background: var(--navy);
+            background: var(--site-header-color, #07182E);
             padding: 15px 7%;
             display: flex;
             justify-content: space-between;
@@ -107,14 +110,18 @@
 
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--gold);
+            color: var(--site-hover-color, #D8B875);
         }
 
         /* HERO */
 
         .hero {
             background:
-                linear-gradient(120deg, rgba(7,27,54,.97), rgba(16,43,80,.94));
+                linear-gradient(
+                    120deg,
+                    color-mix(in srgb, var(--site-header-color, #07182E) 97%, transparent),
+                    color-mix(in srgb, var(--site-header-color, #07182E) 80%, #ffffff 20%)
+                );
             padding: 100px 7%;
             text-align: center;
             color: white;
@@ -132,6 +139,7 @@
         .hero h1 {
             font-size: clamp(36px, 5vw, 58px);
             margin-bottom: 18px;
+            color: white;
         }
 
         .hero h1 span {
@@ -149,15 +157,15 @@
             display: inline-block;
             margin-top: 30px;
             padding: 13px 28px;
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--site-primary-button-color, #C6A15B);
+            color: var(--site-secondary-button-color, #07182E);
             font-weight: bold;
             border-radius: 5px;
             transition: .3s;
         }
 
         .hero-button:hover {
-            background: white;
+            background: var(--site-hover-color, #D8B875);
             transform: translateY(-3px);
         }
 
@@ -173,14 +181,14 @@
         }
 
         .section-heading small {
-            color: #ad842e;
+            color: var(--site-primary-button-color, #C6A15B);
             text-transform: uppercase;
             letter-spacing: 3px;
             font-weight: bold;
         }
 
         .section-heading h2 {
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             font-size: 34px;
             margin-top: 8px;
         }
@@ -194,21 +202,21 @@
         /* TEAM */
 
         .team-section {
-            background: white;
+            background: var(--site-background-color, #F3F5F8);
         }
 
         .team-card {
             max-width: 950px;
             margin: auto;
             padding: 35px;
-            background: #f8f9fc;
-            border-left: 5px solid var(--gold);
+            background: white;
+            border-left: 5px solid var(--site-primary-button-color, #C6A15B);
             border-radius: 8px;
             box-shadow: 0 8px 30px rgba(7,27,54,.06);
         }
 
         .team-card h3 {
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             font-size: 25px;
             margin-bottom: 12px;
         }
@@ -221,8 +229,8 @@
 
         .team-size {
             display: inline-block;
-            background: var(--navy);
-            color: var(--gold);
+            background: var(--site-header-color, #07182E);
+            color: var(--site-primary-button-color, #C6A15B);
             padding: 7px 17px;
             border-radius: 30px;
             font-weight: bold;
@@ -272,7 +280,7 @@
             padding: 30px;
             border-radius: 9px;
             border: 1px solid #e5e9f0;
-            border-top: 4px solid var(--gold);
+            border-top: 4px solid var(--site-primary-button-color, #C6A15B);
             box-shadow: 0 8px 25px rgba(7,27,54,.05);
             display: flex;
             flex-direction: column;
@@ -285,7 +293,7 @@
         }
 
         .vacancy-card h3 {
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             font-size: 22px;
             margin-bottom: 15px;
         }
@@ -306,7 +314,7 @@
         }
 
         .vacancy-card h4 {
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             margin: 18px 0 7px;
             font-size: 15px;
         }
@@ -336,7 +344,7 @@
             display: block;
             width: 100%;
             text-align: center;
-            background: var(--navy);
+            background: var(--site-secondary-button-color, #07182E);
             color: white;
             padding: 13px 20px;
             border: none;
@@ -348,8 +356,8 @@
         }
 
         .apply-button:hover {
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--site-primary-button-color, #C6A15B);
+            color: var(--site-secondary-button-color, #07182E);
         }
 
         .apply-unavailable {
@@ -375,7 +383,7 @@
         .application-form h4 {
             margin: 0 0 5px;
             font-size: 19px;
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
         }
 
         .application-form .form-description {
@@ -390,7 +398,7 @@
 
         .form-group label {
             display: block;
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             font-size: 13px;
             font-weight: bold;
             margin-bottom: 6px;
@@ -411,7 +419,7 @@
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--gold);
+            border-color: var(--site-primary-button-color, #C6A15B);
             box-shadow: 0 0 0 3px rgba(214,173,85,.15);
         }
 
@@ -444,8 +452,8 @@
             padding: 13px;
             border: none;
             border-radius: 5px;
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--site-primary-button-color, #C6A15B);
+            color: var(--site-secondary-button-color, #07182E);
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
@@ -453,8 +461,7 @@
         }
 
         .submit-application:hover {
-            background: var(--navy);
-            color: white;
+            background: var(--site-hover-color, #D8B875);
         }
 
         .form-note {
@@ -473,7 +480,7 @@
         }
 
         .no-vacancies h3 {
-            color: var(--navy);
+            color: var(--site-header-color, #07182E);
             margin-bottom: 10px;
         }
 
@@ -484,7 +491,7 @@
         /* FOOTER */
 
         footer {
-            background: var(--navy);
+            background: var(--site-footer-color, #04101F);
             color: #cbd5e1;
             text-align: center;
             padding: 30px 7%;
@@ -492,7 +499,7 @@
         }
 
         footer strong {
-            color: var(--gold);
+            color: var(--site-primary-button-color, #C6A15B);
         }
 
         /* RESPONSIVE */
@@ -770,12 +777,7 @@
                             @if(
                                 $vacancy->is_active &&
                                 $vacancy->application_deadline &&
-                                \Carbon\Carbon::parse($vacancy->application_deadline)->isToday() ||
-                                (
-                                    $vacancy->is_active &&
-                                    $vacancy->application_deadline &&
-                                    \Carbon\Carbon::parse($vacancy->application_deadline)->isFuture()
-                                )
+                                \Carbon\Carbon::parse($vacancy->application_deadline)->endOfDay()->isFuture()
                             )
 
                                 <details

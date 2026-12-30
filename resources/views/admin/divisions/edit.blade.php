@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Edit Engineering Division | LT ERA</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
@@ -15,28 +18,43 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --division-background: var(--site-background-color, #F3F5F8);
+            --division-header: var(--site-header-color, #07182E);
+            --division-footer: var(--site-footer-color, #04101F);
+            --division-primary: var(--site-primary-button-color, #C6A15B);
+            --division-secondary: var(--site-secondary-button-color, #07182E);
+            --division-text: var(--site-text-color, #10243C);
+            --division-hover: var(--site-hover-color, #D8B875);
+
+            --division-muted: #718096;
+            --division-card: #FFFFFF;
+            --division-border: #CCD3DF;
+        }
+
         body {
-            background: #f3f5f9;
+            background: var(--division-background);
             padding: 30px;
-            color: #17243b;
+            color: var(--division-text);
         }
 
         .container {
             max-width: 750px;
             margin: auto;
-            background: white;
+            background: var(--division-card);
             padding: 30px;
             border-radius: 10px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--division-border);
         }
 
         h1 {
-            color: #102747;
+            color: var(--division-header);
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #718096;
+            color: var(--division-muted);
             margin-bottom: 25px;
         }
 
@@ -44,19 +62,23 @@
             display: block;
             font-weight: bold;
             margin: 18px 0 8px;
+            color: var(--division-header);
         }
 
         input, textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #ccd3df;
+            border: 1px solid var(--division-border);
             border-radius: 6px;
             font-size: 15px;
+            color: var(--division-text);
+            background: #FFFFFF;
         }
 
         input:focus, textarea:focus {
             outline: none;
-            border-color: #c69b45;
+            border-color: var(--division-primary);
+            box-shadow: 0 0 0 2px rgba(198,161,91,0.12);
         }
 
         textarea {
@@ -65,7 +87,7 @@
         }
 
         input[type="file"] {
-            background: #f8fafc;
+            background: var(--division-background);
             cursor: pointer;
         }
 
@@ -79,14 +101,15 @@
             height: 200px;
             object-fit: cover;
             border-radius: 8px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--division-border);
             display: block;
         }
 
         .image-info {
-            color: #718096;
+            color: var(--division-muted);
             font-size: 13px;
             margin-top: 7px;
+            line-height: 1.5;
         }
 
         .check {
@@ -98,10 +121,12 @@
 
         .check input {
             width: auto;
+            accent-color: var(--division-primary);
         }
 
         .check label {
             margin: 0;
+            color: var(--division-text);
         }
 
         .buttons {
@@ -117,24 +142,30 @@
             cursor: pointer;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s ease;
         }
 
         button {
-            background: #c69b45;
-            color: white;
+            background: var(--division-primary);
+            color: var(--division-secondary);
         }
 
         button:hover {
-            background: #a77d2d;
+            background: var(--division-hover);
         }
 
         .back {
-            background: #e2e8f0;
-            color: #17243b;
+            background: var(--division-secondary);
+            color: #FFFFFF;
+        }
+
+        .back:hover {
+            background: var(--division-header);
         }
 
         .error {
-            color: #c0392b;
+            color: #C0392B;
             font-size: 13px;
             margin-top: 5px;
         }
@@ -178,7 +209,6 @@
         @csrf
         @method('PUT')
 
-
         <!-- Division Name -->
         <label>Division Name *</label>
 
@@ -193,7 +223,6 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-
         <!-- Description -->
         <label>Division Description</label>
 
@@ -205,7 +234,6 @@
         @error('description')
             <div class="error">{{ $message }}</div>
         @enderror
-
 
         <!-- Icon -->
         <label>Icon (Emoji or Symbol)</label>
@@ -221,23 +249,25 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-
         <!-- Current Cover Image -->
         <label>Current Cover Image</label>
 
         @if($division->cover_image)
+
             <div class="current-image">
                 <img
                     src="{{ asset('storage/' . $division->cover_image) }}"
                     alt="{{ $division->name }} Cover Image"
                 >
             </div>
+
         @else
+
             <p class="image-info">
                 No cover image has been uploaded yet.
             </p>
-        @endif
 
+        @endif
 
         <!-- Upload New Image -->
         <label>Upload New Cover Image</label>
@@ -257,7 +287,6 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
-
         <!-- Display Order -->
         <label>Display Order</label>
 
@@ -271,7 +300,6 @@
         @error('sort_order')
             <div class="error">{{ $message }}</div>
         @enderror
-
 
         <!-- Active Status -->
         <div class="check">
@@ -288,7 +316,6 @@
             </label>
 
         </div>
-
 
         <!-- Buttons -->
         <div class="buttons">

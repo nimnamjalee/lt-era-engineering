@@ -12,6 +12,10 @@
     <meta name="description"
           content="{{ $settings?->company_introduction ?? 'Learn more about LT ERA Engineering Group.' }}">
 
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -19,25 +23,32 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --navy: var(--site-header-color, #07182E);
+            --navy-light: #102d50;
+            --gold: var(--site-primary-button-color, #C6A15B);
+            --white: #ffffff;
+            --light: var(--site-background-color, #F3F5F8);
+            --text: var(--site-text-color, #10243C);
+            --footer: var(--site-footer-color, #04101F);
+            --hover: var(--site-hover-color, #D8B875);
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #263449;
+            background: var(--light);
+            color: var(--text);
             line-height: 1.7;
         }
 
-        :root {
-            --navy: #071b35;
-            --navy-light: #102d50;
-            --gold: #c9a44c;
-            --white: #ffffff;
-            --light: #f5f7fa;
+        a {
+            text-decoration: none;
         }
 
         /* HEADER */
 
         header {
-            background: var(--navy);
+            background: var(--site-header-color, #07182E);
             padding: 15px 7%;
             display: flex;
             justify-content: space-between;
@@ -53,9 +64,14 @@
         }
 
         .logo-area img {
-            width: 65px;
-            height: 65px;
+             width: 65px;
+            height: 55px;
+            max-width: 65px;
+            max-height: 55px;
             object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        
         }
 
         .logo-text h2 {
@@ -77,24 +93,24 @@
 
         nav a {
             color: var(--white);
-            text-decoration: none;
             font-size: 14px;
             transition: 0.3s;
         }
 
         nav a:hover,
         nav a.active {
-            color: var(--gold);
+            color: var(--hover);
         }
 
         /* PAGE HERO */
 
         .page-hero {
             background:
-                linear-gradient(rgba(7, 27, 53, 0.88),
-                                rgba(7, 27, 53, 0.92)),
-                linear-gradient(135deg, #102d50, #071b35);
-
+                linear-gradient(
+                    120deg,
+                    var(--site-header-color, #07182E),
+                    #102d50
+                );
             padding: 85px 7%;
             text-align: center;
             color: white;
@@ -103,6 +119,7 @@
         .page-hero h1 {
             font-size: 43px;
             margin-bottom: 12px;
+            color: white;
         }
 
         .page-hero h1 span {
@@ -121,7 +138,6 @@
 
         .breadcrumb a {
             color: var(--gold);
-            text-decoration: none;
         }
 
         /* COMMON SECTION */
@@ -177,7 +193,11 @@
         .image-placeholder {
             width: 100%;
             height: 420px;
-            background: linear-gradient(135deg, #102d50, #071b35);
+            background: linear-gradient(
+                135deg,
+                var(--site-header-color, #07182E),
+                #102d50
+            );
             border-radius: 12px;
             display: flex;
             justify-content: center;
@@ -200,7 +220,8 @@
         }
 
         .about-content p {
-            color: #596779;
+            color: var(--text);
+            opacity: 0.85;
             font-size: 15px;
             white-space: pre-line;
         }
@@ -208,7 +229,7 @@
         /* VISION MISSION */
 
         .vision-mission {
-            background: var(--navy);
+            background: var(--site-header-color, #07182E);
         }
 
         .vision-mission .section-heading h2 {
@@ -225,13 +246,14 @@
             background: #102d50;
             padding: 35px;
             border-radius: 12px;
-            border: 1px solid rgba(201,164,76,0.35);
+            border: 1px solid var(--gold);
             transition: 0.3s;
         }
 
         .info-card:hover {
             transform: translateY(-6px);
-            border-color: var(--gold);
+            border-color: var(--hover);
+            background: #183858;
         }
 
         .info-icon {
@@ -272,7 +294,8 @@
         }
 
         .values-card p {
-            color: #596779;
+            color: var(--text);
+            opacity: 0.85;
             font-size: 16px;
             white-space: pre-line;
             text-align: center;
@@ -281,7 +304,7 @@
         /* CTA */
 
         .cta {
-            background: #e9edf3;
+            background: var(--light);
             text-align: center;
             padding: 65px 8%;
         }
@@ -293,15 +316,15 @@
         }
 
         .cta p {
-            color: #596779;
+            color: var(--text);
+            opacity: 0.85;
             margin-bottom: 25px;
         }
 
         .cta a {
             display: inline-block;
-            background: var(--gold);
-            color: var(--navy);
-            text-decoration: none;
+            background: var(--site-primary-button-color, #C6A15B);
+            color: var(--site-secondary-button-color, #07182E);
             padding: 13px 30px;
             border-radius: 5px;
             font-weight: bold;
@@ -309,14 +332,13 @@
         }
 
         .cta a:hover {
-            background: var(--navy);
-            color: white;
+            background: var(--hover);
         }
 
         /* FOOTER */
 
         footer {
-            background: var(--navy);
+            background: var(--site-footer-color, #04101F);
             color: white;
             padding: 35px 7%;
             text-align: center;
@@ -406,14 +428,22 @@
         <div class="logo-area">
 
             @if($settings?->logo)
-                <img src="{{ asset('storage/' . $settings->logo) }}"
-                     alt="Company Logo">
+                <img
+                    src="{{ asset('storage/' . $settings->logo) }}"
+                    alt="Company Logo"
+                >
             @endif
 
             <div class="logo-text">
-                <h2>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h2>
 
-                <p>{{ $settings?->tagline ?? 'Engineering Excellence' }}</p>
+                <h2>
+                    {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}
+                </h2>
+
+                <p>
+                    {{ $settings?->tagline ?? 'Engineering Excellence' }}
+                </p>
+
             </div>
 
         </div>
@@ -432,6 +462,8 @@
             <a href="{{ route('blogs.index') }}">Blogs</a>
 
             <a href="{{ route('videos.index') }}">Videos</a>
+
+            <a href="{{ route('careers') }}">Careers</a>
 
             <a href="{{ route('home') }}#contact">Contact</a>
 
@@ -471,14 +503,14 @@
 
                     <img
                         src="{{ asset('storage/' . $settings->about_image) }}"
-                        alt="About LT ERA Engineering Group"
+                        alt="About {{ $settings?->site_name ?? 'LT ERA Engineering Group' }}"
                         class="about-image"
                     >
 
                 @else
 
                     <div class="image-placeholder">
-                        LT ERA ENGINEERING GROUP
+                        {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}
                     </div>
 
                 @endif
@@ -520,7 +552,6 @@
 
         <div class="info-grid">
 
-
             <!-- VISION -->
 
             <div class="info-card">
@@ -549,7 +580,6 @@
                 </p>
 
             </div>
-
 
         </div>
 
@@ -589,7 +619,8 @@
         <h2>Building the Future Together</h2>
 
         <p>
-            Contact LT ERA Engineering Group to discuss your next engineering project.
+            Contact {{ $settings?->site_name ?? 'LT ERA Engineering Group' }}
+            to discuss your next engineering project.
         </p>
 
         <a href="{{ route('home') }}#contact">
@@ -603,7 +634,9 @@
 
     <footer>
 
-        <h3>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h3>
+        <h3>
+            {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}
+        </h3>
 
         <p>
             {{ $settings?->tagline ?? 'Engineering Excellence' }}

@@ -4,19 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Feature | Admin</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --feature-background: var(--site-background-color, #F3F5F8);
+            --feature-header: var(--site-header-color, #07182E);
+            --feature-primary: var(--site-primary-button-color, #C6A15B);
+            --feature-secondary: var(--site-secondary-button-color, #07182E);
+            --feature-text: var(--site-text-color, #10243C);
+            --feature-hover: var(--site-hover-color, #D8B875);
+            --feature-card: #FFFFFF;
+            --feature-muted: #718096;
+            --feature-border: #D8DEE8;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #F3F5F8;
-            color: #10243C;
+            background: var(--feature-background);
+            color: var(--feature-text);
             padding: 35px 20px;
         }
 
@@ -26,19 +41,20 @@
         }
 
         .form-card {
-            background: #fff;
+            background: var(--feature-card);
             padding: 35px;
             border-radius: 14px;
             box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            border-top: 4px solid var(--feature-primary);
         }
 
         h1 {
-            color: #07182E;
+            color: var(--feature-header);
             margin-bottom: 10px;
         }
 
         .subtitle {
-            color: #718096;
+            color: var(--feature-muted);
             margin-bottom: 30px;
         }
 
@@ -47,19 +63,25 @@
             font-weight: 600;
             margin-bottom: 8px;
             margin-top: 20px;
+            color: var(--feature-header);
         }
 
-        input, textarea {
+        input,
+        textarea {
             width: 100%;
             padding: 13px;
-            border: 1px solid #d8dee8;
+            border: 1px solid var(--feature-border);
             border-radius: 7px;
             font-size: 15px;
             outline: none;
+            color: var(--feature-text);
+            background: #FFFFFF;
         }
 
-        input:focus, textarea:focus {
-            border-color: #C6A15B;
+        input:focus,
+        textarea:focus {
+            border-color: var(--feature-primary);
+            box-shadow: 0 0 0 3px rgba(198,161,91,.12);
         }
 
         textarea {
@@ -76,6 +98,7 @@
 
         .checkbox-row input {
             width: auto;
+            accent-color: var(--feature-primary);
         }
 
         .checkbox-row label {
@@ -97,27 +120,51 @@
             cursor: pointer;
             font-size: 15px;
             font-weight: 600;
+            transition: .3s;
         }
 
         .save {
-            background: #C6A15B;
-            color: #07182E;
+            background: var(--feature-primary);
+            color: var(--feature-secondary);
+        }
+
+        .save:hover {
+            background: var(--feature-hover);
         }
 
         .back {
-            background: #07182E;
-            color: #fff;
+            background: var(--feature-secondary);
+            color: #FFFFFF;
+            border: 1px solid var(--feature-primary);
+        }
+
+        .back:hover {
+            background: var(--feature-primary);
+            color: var(--feature-secondary);
         }
 
         .error {
-            color: #c0392b;
+            color: #C0392B;
             font-size: 13px;
             margin-top: 6px;
         }
 
         @media(max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
             .form-card {
                 padding: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
             }
         }
     </style>

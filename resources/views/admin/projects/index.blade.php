@@ -7,6 +7,8 @@
 
     <title>Manage Projects | {{ $settings?->site_name ?? 'Website' }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -15,13 +17,27 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --project-background: var(--site-background-color, #F3F5F8);
+            --project-header: var(--site-header-color, #07182E);
+            --project-footer: var(--site-footer-color, #04101F);
+            --project-primary: var(--site-primary-button-color, #C6A15B);
+            --project-secondary: var(--site-secondary-button-color, #07182E);
+            --project-text: var(--site-text-color, #10243C);
+            --project-hover: var(--site-hover-color, #D8B875);
+
+            --project-card: #FFFFFF;
+            --project-border: #E2E8F0;
+            --project-muted: #718096;
+        }
+
         body {
-            background: #f4f6fa;
-            color: #17243a;
+            background: var(--project-background);
+            color: var(--project-text);
         }
 
         .header {
-            background: #101e35;
+            background: var(--project-header);
             color: white;
             padding: 22px 35px;
             display: flex;
@@ -45,7 +61,7 @@
         }
 
         .header-brand h2 {
-            color: #d6b66a;
+            color: var(--project-primary);
             font-size: 20px;
             overflow-wrap: anywhere;
         }
@@ -60,6 +76,11 @@
             color: white;
             text-decoration: none;
             white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .header a:hover {
+            color: var(--project-hover);
         }
 
         .container {
@@ -79,28 +100,42 @@
 
         .top-bar h1 {
             font-size: 26px;
+            color: var(--project-header);
         }
 
         .add-btn {
-            background: #c5a45d;
-            color: #101e35;
+            background: var(--project-primary);
+            color: var(--project-secondary);
             padding: 12px 20px;
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--project-hover);
         }
 
         .search {
             width: 100%;
             max-width: 350px;
             padding: 12px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--project-border);
             border-radius: 6px;
             margin-bottom: 20px;
+            color: var(--project-text);
+            background: var(--project-card);
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: var(--project-primary);
+            box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
         }
 
         .table-box {
-            background: white;
+            background: var(--project-card);
             border-radius: 10px;
             padding: 20px;
             overflow-x: auto;
@@ -116,12 +151,20 @@
         th, td {
             padding: 15px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--project-border);
         }
 
         th {
-            background: #101e35;
-            color: #d6b66a;
+            background: var(--project-header);
+            color: var(--project-primary);
+        }
+
+        td {
+            color: var(--project-text);
+        }
+
+        tbody tr:hover {
+            background: var(--project-background);
         }
 
         .status {
@@ -147,7 +190,7 @@
         }
 
         .draft {
-            color: #888;
+            color: var(--project-muted);
             font-weight: bold;
         }
 
@@ -162,13 +205,21 @@
         }
 
         .edit {
-            background: #e5edf9;
-            color: #244c83;
+            background: var(--project-secondary);
+            color: white;
+        }
+
+        .edit:hover {
+            background: var(--project-header);
         }
 
         .delete {
             background: #ffe3e3;
             color: #b42318;
+        }
+
+        .delete:hover {
+            background: #fecaca;
         }
 
         .success {
@@ -182,7 +233,7 @@
         .empty {
             text-align: center;
             padding: 35px;
-            color: #777;
+            color: var(--project-muted);
         }
 
         @media(max-width: 600px) {

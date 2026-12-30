@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CareerSetting;
 use App\Models\JobVacancy;
 use App\Models\JobApplication;
+use App\Models\WebsiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,6 +17,8 @@ class CareerController extends Controller
      */
     public function index()
     {
+        $settings = WebsiteSetting::first();
+
         $careerSettings = CareerSetting::firstOrCreate(
             ['id' => 1],
             [
@@ -43,6 +46,7 @@ class CareerController extends Controller
         $totalApplications = JobApplication::count();
 
         return view('admin.careers.index', compact(
+            'settings',
             'careerSettings',
             'vacancies',
             'totalVacancies',
@@ -79,7 +83,9 @@ class CareerController extends Controller
      */
     public function create()
     {
-        return view('admin.careers.create');
+        $settings = WebsiteSetting::first();
+
+        return view('admin.careers.create', compact('settings'));
     }
 
     /**
@@ -113,7 +119,12 @@ class CareerController extends Controller
      */
     public function edit(JobVacancy $career)
     {
-        return view('admin.careers.edit', compact('career'));
+        $settings = WebsiteSetting::first();
+
+        return view(
+            'admin.careers.edit',
+            compact('career', 'settings')
+        );
     }
 
     /**
@@ -165,13 +176,15 @@ class CareerController extends Controller
      */
     public function applications()
     {
+        $settings = WebsiteSetting::first();
+
         $applications = JobApplication::with('vacancy')
             ->latest()
             ->paginate(15);
 
         return view(
             'admin.careers.applications',
-            compact('applications')
+            compact('applications', 'settings')
         );
     }
 

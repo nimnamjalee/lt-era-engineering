@@ -7,7 +7,8 @@
 
     <title>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</title>
 
-    <meta name="description" content="{{ $settings?->about_text ?? 'LT ERA Engineering Group - Civil, Mechanical, Electrical and Technology Engineering Solutions.' }}">
+    <meta name="description"
+          content="{{ $settings?->about_text ?? 'LT ERA Engineering Group - Civil, Mechanical, Electrical and Technology Engineering Solutions.' }}">
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
@@ -20,6 +21,16 @@
             --site-secondary-button-color: {{ $settings?->secondary_button_color ?? '#07182E' }};
             --site-text-color: {{ $settings?->text_color ?? '#10243C' }};
             --site-hover-color: {{ $settings?->button_hover_color ?? '#D8B875' }};
+
+            /* WHY CHOOSE US CARD COLORS */
+
+            --why-card-background: {{ $settings?->why_card_background_color ?? '#182B46' }};
+            --why-card-title: {{ $settings?->why_card_title_color ?? '#FFFFFF' }};
+            --why-card-description: {{ $settings?->why_card_description_color ?? '#C5CCD6' }};
+            --why-card-icon: {{ $settings?->why_card_icon_color ?? '#D6B66A' }};
+            --why-card-number: {{ $settings?->why_card_number_color ?? '#C6A15B' }};
+            --why-card-border: {{ $settings?->why_card_border_color ?? '#C6A15B' }};
+            --why-card-hover: {{ $settings?->why_card_hover_background_color ?? '#203653' }};
         }
 
         /* LOGOS */
@@ -87,30 +98,110 @@
             margin-top: 0;
         }
 
-        /* ENGINEERING DIVISION CARDS */
+        /* HERO SECTION */
 
-        .service-card {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .hero {
+            min-height: 650px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--site-header-color);
         }
 
-        .service-card:hover {
-            transform: translateY(-7px);
+        .hero-background {
+            position: absolute;
+            inset: -25px;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(var(--hero-background-blur, 0px));
+            transform: scale(1.05);
+            pointer-events: none;
         }
 
-        .service-card > a {
-            text-decoration: none;
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                90deg,
+                rgba(5, 20, 39, 0.45),
+                rgba(5, 20, 39, 0.80)
+            );
         }
 
-        .service-card .division-link {
-            display: inline-block;
-            margin-top: 15px;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: right;
+            color: #ffffff;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .hero-label {
             color: var(--site-primary-button-color);
-            font-weight: bold;
-            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-align: right;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            text-align: right;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--site-primary-button-color);
+        }
+
+        .hero-content > p {
+            max-width: 580px;
+            width: 100%;
+            text-align: right;
+            color: #D5DCE5;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .hero-bottom {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 25px;
+            padding-top: 22px;
+            color: var(--site-primary-button-color);
+            background: transparent;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: right;
         }
 
         /* PROJECT CATEGORY SECTIONS */
@@ -313,9 +404,11 @@
             margin-top: 45px;
         }
 
-        .feature {
-            background: #182b46;
-            border: 1px solid var(--site-primary-button-color);
+        /* DYNAMIC WHY CHOOSE US CARD BACKGROUND */
+
+        .why-us .feature {
+            background: var(--why-card-background);
+            border: 1px solid var(--why-card-border);
             border-radius: 12px;
             padding: 32px 25px;
             min-height: 260px;
@@ -323,49 +416,71 @@
             transition: all 0.3s ease;
         }
 
-        .feature:hover {
+        .why-us .feature:hover {
             transform: translateY(-8px);
-            border-color: var(--site-hover-color);
-            background: #203653;
+            border-color: var(--why-card-border);
+            background: var(--why-card-hover);
             box-shadow: 0 12px 30px rgba(0,0,0,0.2);
         }
 
-        .feature-icon {
+        .why-us .feature-icon {
             width: 55px;
             height: 55px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: rgba(197, 164, 93, 0.12);
-            border: 1px solid var(--site-primary-button-color);
+            background: color-mix(
+                in srgb,
+                var(--why-card-icon) 12%,
+                transparent
+            );
+            border: 1px solid var(--why-card-border);
             border-radius: 10px;
-            color: var(--site-primary-button-color);
+            color: var(--why-card-icon);
             font-size: 28px;
             margin-bottom: 22px;
         }
 
-        .feature-number {
+        .why-us .feature-number {
             position: absolute;
             top: 35px;
             right: 25px;
-            color: var(--site-primary-button-color);
+            color: var(--why-card-number);
             font-size: 14px;
             font-weight: bold;
             letter-spacing: 2px;
         }
 
-        .feature h3 {
-            color: #ffffff;
+        .why-us .feature h3 {
+            color: var(--why-card-title);
             font-size: 18px;
             margin-bottom: 14px;
             line-height: 1.5;
         }
 
-        .feature p {
-            color: #c5ccd6;
+        .why-us .feature p {
+            color: var(--why-card-description);
             font-size: 14px;
             line-height: 1.8;
             margin: 0;
+        }
+
+        /* CAREERS SECTION */
+
+        .careers-section {
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .careers-section .section-heading {
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .careers-section .section-heading p {
+            margin: 15px auto 25px;
+            line-height: 1.8;
         }
 
         /* CONTACT FORM */
@@ -501,6 +616,23 @@
 
         .service-card {
             background: #ffffff;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .service-card .division-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--site-primary-button-color);
+            font-weight: bold;
+            text-decoration: none;
         }
 
         .btn-primary,
@@ -546,6 +678,29 @@
             }
         }
 
+        @media(max-width: 768px) {
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero-content {
+                width: 90%;
+                margin-left: auto;
+                margin-right: 5%;
+                align-items: flex-end;
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-content > p {
+                font-size: 14px;
+            }
+        }
+
         @media(max-width: 600px) {
             .project-cards-grid,
             .features-grid {
@@ -588,6 +743,31 @@
 
             .contact-submit {
                 width: 100%;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-label {
+                font-size: 10px;
+            }
+
+            .hero-buttons {
+                gap: 10px;
+            }
+
+            .hero-buttons .btn {
+                padding: 12px 16px;
+                font-size: 10px;
+            }
+
+            .hero-bottom {
+                gap: 12px;
+                font-size: 8px;
+                letter-spacing: 1px;
             }
         }
     </style>
@@ -636,7 +816,16 @@
 
     <!-- HERO SECTION -->
 
-    <section class="hero" id="home">
+    <section
+        class="hero"
+        id="home"
+        style="--hero-background-blur: {{ (int) ($settings?->hero_background_blur ?? 0) }}px;"
+    >
+
+        <div
+            class="hero-background"
+            style="background-image: {{ $settings?->hero_background_image ? "url('" . asset('storage/' . $settings->hero_background_image) . "')" : 'none' }};"
+        ></div>
 
         <div class="hero-overlay"></div>
 
@@ -656,15 +845,20 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary">Explore Our Services</a>
-                <a href="#projects" class="btn btn-outline">View Our Projects</a>
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Services
+                </a>
+
+                <a href="#projects" class="btn btn-outline">
+                    View Our Projects
+                </a>
             </div>
 
-        </div>
+            <div class="hero-bottom">
+                <span>BUILDING OUR FUTURE</span>
+                <span>ENGINEERING GROUP</span>
+            </div>
 
-        <div class="hero-bottom">
-            <span>{{ $settings?->tagline ?? 'BUILDING THE FUTURE' }}</span>
-            <span>ENGINEERING GROUP</span>
         </div>
 
     </section>
@@ -947,6 +1141,10 @@
 
             <div class="blogs-button-wrapper">
 
+                <a href="{{ route('blogs.index') }}" class="blogs-view-button">
+                    View Our Blogs →
+                </a>
+
                 <a href="{{ route('videos.index') }}" class="project-videos-btn">
                     ▶ Our Project Videos
                 </a>
@@ -1007,6 +1205,37 @@
                     </p>
 
                 @endforelse
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOIN OUR TEAM SECTION -->
+
+    <section class="careers-section section-padding" id="careers">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-label">JOIN OUR TEAM</span>
+
+                <h2>
+                    Build Your Future With
+                    {{ $settings?->site_name ?? 'LT ERA Engineering Group' }}
+                </h2>
+
+                <p>
+                    Be part of a team working on innovative engineering
+                    solutions and meaningful projects.
+                </p>
+
+                <a href="{{ url('/careers') }}" class="btn btn-primary">
+                    Explore Career Opportunities →
+                </a>
 
             </div>
 
@@ -1090,7 +1319,8 @@
                     @endif
 
                     @if($errors->any())
-                        <div class="form-success" style="background:#fdecec; color:#a93226;">
+                        <div class="form-success"
+                             style="background:#fdecec; color:#a93226;">
                             Please check the form and correct the errors below.
                         </div>
                     @endif
@@ -1243,7 +1473,7 @@
 
                 <a href="{{ route('home') }}">Home</a>
                 <a href="{{ route('about') }}">About Us</a>
-                <a href="#why-us">Services</a>
+                <a href="#services">Services</a>
                 <a href="#projects">Projects</a>
                 <a href="{{ route('blogs.index') }}">Blogs</a>
                 <a href="{{ route('videos.index') }}">Project Videos</a>

@@ -5,9 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Blogs | LT ERA ENGINEERING GROUP</title>
+    @php
+        $settings = $settings ?? \App\Models\WebsiteSetting::first();
+        $siteName = $settings?->site_name ?: 'LT ERA ENGINEERING GROUP';
+    @endphp
+
+    <title>Manage Blogs | {{ $siteName }}</title>
+
+    @include('partials.website-colors')
 
     <style>
+        :root {
+            --blogs-background: var(--site-background-color, #F3F5F8);
+            --blogs-header: var(--site-header-color, #07182E);
+            --blogs-footer: var(--site-footer-color, #04101F);
+            --blogs-primary: var(--site-primary-button-color, #C6A15B);
+            --blogs-secondary: var(--site-secondary-button-color, #07182E);
+            --blogs-text: var(--site-text-color, #10243C);
+            --blogs-hover: var(--site-hover-color, #D8B875);
+
+            --blogs-card: #FFFFFF;
+            --blogs-muted: #64748B;
+            --blogs-border: #E5E7EB;
+            --blogs-table-header: #F8FAFC;
+
+            --blogs-success-bg: #D1FAE5;
+            --blogs-success-text: #065F46;
+            --blogs-draft-bg: #FEF3C7;
+            --blogs-draft-text: #92400E;
+            --blogs-danger: #DC2626;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,9 +44,10 @@
         }
 
         body {
-            background: #f3f5f8;
-            color: #172b43;
+            background: var(--blogs-background);
+            color: var(--blogs-text);
             padding: 35px;
+            min-height: 100vh;
         }
 
         .container {
@@ -36,12 +65,12 @@
         }
 
         h1 {
-            color: #07182e;
+            color: var(--blogs-header);
             font-size: 27px;
         }
 
         .topbar p {
-            color: #64748b;
+            color: var(--blogs-muted);
             margin-top: 8px;
             font-size: 14px;
         }
@@ -55,28 +84,39 @@
             font-weight: bold;
             border: none;
             cursor: pointer;
+            transition: 0.3s;
+            margin: 3px;
         }
 
         .btn-primary {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--blogs-primary);
+            color: var(--blogs-secondary);
+        }
+
+        .btn-primary:hover {
+            background: var(--blogs-hover);
         }
 
         .btn-secondary {
-            background: #07182e;
-            color: white;
+            background: var(--blogs-secondary);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: var(--blogs-header);
         }
 
         .success {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--blogs-success-bg);
+            color: var(--blogs-success-text);
             padding: 14px;
             border-radius: 6px;
             margin-bottom: 20px;
         }
 
         .table-wrapper {
-            background: white;
+            background: var(--blogs-card);
+            border: 1px solid var(--blogs-border);
             border-radius: 10px;
             padding: 20px;
             overflow-x: auto;
@@ -89,16 +129,18 @@
             min-width: 750px;
         }
 
-        th, td {
+        th,
+        td {
             padding: 16px 12px;
             text-align: left;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--blogs-border);
             font-size: 13px;
+            color: var(--blogs-text);
         }
 
         th {
-            color: #64748b;
-            background: #f8fafc;
+            color: var(--blogs-header);
+            background: var(--blogs-table-header);
         }
 
         .blog-image {
@@ -117,26 +159,32 @@
         }
 
         .published {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--blogs-success-bg);
+            color: var(--blogs-success-text);
         }
 
         .draft {
-            background: #fef3c7;
-            color: #92400e;
+            background: var(--blogs-draft-bg);
+            color: var(--blogs-draft-text);
         }
 
         .edit-btn {
-            background: #07182e;
-            color: white;
+            display: inline-block;
+            background: var(--blogs-secondary);
+            color: #FFFFFF;
             padding: 8px 12px;
             border-radius: 4px;
             text-decoration: none;
             font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: var(--blogs-header);
         }
 
         .delete-btn {
-            background: #dc2626;
+            background: var(--blogs-danger);
             color: white;
             padding: 8px 12px;
             border: none;
@@ -146,10 +194,18 @@
             margin-top: 7px;
         }
 
+        .delete-btn:hover {
+            background: #B91C1C;
+        }
+
         .empty {
             text-align: center;
             padding: 50px 20px;
-            color: #64748b;
+            color: var(--blogs-muted);
+        }
+
+        .empty h2 {
+            color: var(--blogs-header);
         }
 
         .actions {
@@ -163,6 +219,21 @@
 
             h1 {
                 font-size: 22px;
+            }
+
+            .topbar > div:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .btn {
+                font-size: 12px;
+                padding: 11px 14px;
+            }
+
+            .table-wrapper {
+                padding: 12px;
             }
         }
     </style>

@@ -13,6 +13,8 @@
 
     <title>Admin Dashboard | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -21,16 +23,31 @@
             font-family: Arial, sans-serif;
         }
 
-        body {
-            background: #f3f5f8;
-            color: #172b43;
+        :root {
+            --dashboard-background: var(--site-background-color, #F3F5F8);
+            --dashboard-header: var(--site-header-color, #07182E);
+            --dashboard-footer: var(--site-footer-color, #04101F);
+            --dashboard-primary: var(--site-primary-button-color, #C6A15B);
+            --dashboard-secondary: var(--site-secondary-button-color, #07182E);
+            --dashboard-text: var(--site-text-color, #10243C);
+            --dashboard-hover: var(--site-hover-color, #D8B875);
+            --dashboard-muted: #64748B;
+            --dashboard-card: #FFFFFF;
+            --dashboard-border: #E5E7EB;
         }
+
+        body {
+            background: var(--dashboard-background);
+            color: var(--dashboard-text);
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #07182e;
+            background: var(--dashboard-header);
             padding: 30px 20px;
             color: white;
             overflow-y: auto;
@@ -39,7 +56,7 @@
         .brand {
             text-align: center;
             padding-bottom: 25px;
-            border-bottom: 1px solid #34465d;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
         }
 
         .brand-logo {
@@ -54,8 +71,8 @@
         .brand-initials {
             width: 65px;
             height: 65px;
-            border: 2px solid #c6a15b;
-            color: #c6a15b;
+            border: 2px solid var(--dashboard-primary);
+            color: var(--dashboard-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -65,14 +82,14 @@
         }
 
         .brand h2 {
-            color: #c6a15b;
+            color: var(--dashboard-primary);
             font-size: 17px;
             letter-spacing: 1px;
             overflow-wrap: anywhere;
         }
 
         .brand p {
-            color: #c6a15b;
+            color: var(--dashboard-primary);
             font-size: 10px;
             letter-spacing: 2px;
             margin-top: 7px;
@@ -80,7 +97,7 @@
         }
 
         .menu-title {
-            color: #9caec2;
+            color: #9CAEC2;
             font-size: 11px;
             margin: 30px 0 15px;
             letter-spacing: 1px;
@@ -90,7 +107,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #d4dce7;
+            color: #D4DCE7;
             text-decoration: none;
             padding: 13px 14px;
             border-radius: 6px;
@@ -102,12 +119,12 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--dashboard-primary);
+            color: var(--dashboard-secondary);
         }
 
         .notification-badge {
-            background: #dc3545;
+            background: #DC3545;
             color: white;
             min-width: 22px;
             height: 22px;
@@ -122,9 +139,11 @@
 
         .menu a.active .notification-badge,
         .menu a:hover .notification-badge {
-            background: #07182e;
+            background: var(--dashboard-secondary);
             color: #fff;
         }
+
+        /* MAIN */
 
         .main {
             margin-left: 250px;
@@ -142,16 +161,22 @@
 
         .topbar h1 {
             font-size: 25px;
-            color: #07182e;
+            color: var(--dashboard-text);
         }
 
         .admin-info {
-            color: #64748b;
+            color: var(--dashboard-muted);
             font-size: 14px;
         }
 
+        /* WELCOME */
+
         .welcome {
-            background: linear-gradient(120deg, #07182e, #193b5d);
+            background: linear-gradient(
+                120deg,
+                var(--dashboard-header),
+                var(--dashboard-secondary)
+            );
             color: white;
             padding: 30px;
             border-radius: 12px;
@@ -159,18 +184,20 @@
         }
 
         .welcome h2 {
-            color: #c6a15b;
+            color: var(--dashboard-primary);
             margin-bottom: 10px;
         }
 
         .welcome p {
-            color: #d3dce7;
+            color: #D3DCE7;
             font-size: 14px;
         }
 
+        /* NOTIFICATION */
+
         .notification-alert {
-            background: #fff;
-            border-left: 5px solid #c6a15b;
+            background: var(--dashboard-card);
+            border-left: 5px solid var(--dashboard-primary);
             padding: 18px 22px;
             margin-bottom: 25px;
             border-radius: 8px;
@@ -183,34 +210,40 @@
         }
 
         .notification-alert h3 {
-            color: #07182e;
+            color: var(--dashboard-text);
             font-size: 16px;
             margin-bottom: 5px;
         }
 
         .notification-alert p {
-            color: #64748b;
+            color: var(--dashboard-muted);
             font-size: 13px;
         }
 
         .notification-alert a {
-            background: #07182e;
+            background: var(--dashboard-secondary);
             color: white;
             padding: 11px 18px;
             border-radius: 5px;
             text-decoration: none;
             font-size: 13px;
+            transition: 0.3s;
         }
 
         .notification-alert a:hover {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--dashboard-hover);
+            color: var(--dashboard-header);
         }
+
+        /* SECTION TITLES */
 
         .section-title {
             margin-bottom: 20px;
             font-size: 19px;
+            color: var(--dashboard-text);
         }
+
+        /* STATISTIC CARDS */
 
         .cards {
             display: grid;
@@ -220,23 +253,23 @@
 
         .card {
             display: block;
-            background: white;
+            background: var(--dashboard-card);
             padding: 25px;
             border-radius: 10px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
-            border-left: 4px solid #c6a15b;
+            border-left: 4px solid var(--dashboard-primary);
             text-decoration: none;
             transition: 0.3s;
         }
 
         .card h3 {
             font-size: 15px;
-            color: #64748b;
+            color: var(--dashboard-muted);
             margin-bottom: 15px;
         }
 
         .card p {
-            color: #07182e;
+            color: var(--dashboard-text);
             font-size: 16px;
             font-weight: bold;
         }
@@ -247,14 +280,16 @@
         }
 
         .message-card {
-            border-left-color: #193b5d;
+            border-left-color: var(--dashboard-secondary);
         }
 
         .message-number {
             font-size: 28px !important;
-            color: #07182e !important;
+            color: var(--dashboard-text) !important;
             margin-bottom: 5px;
         }
+
+        /* QUICK ACTIONS */
 
         .quick-actions {
             margin-top: 35px;
@@ -268,11 +303,11 @@
 
         .action {
             display: block;
-            background: white;
+            background: var(--dashboard-card);
             padding: 20px;
             border-radius: 8px;
-            color: #07182e;
-            border: 1px solid #e5e7eb;
+            color: var(--dashboard-text);
+            border: 1px solid var(--dashboard-border);
             font-size: 14px;
             font-weight: bold;
             text-decoration: none;
@@ -281,14 +316,14 @@
 
         .action span {
             display: block;
-            color: #b18b45;
+            color: var(--dashboard-primary);
             margin-bottom: 10px;
             font-size: 23px;
         }
 
         .action:hover {
             transform: translateY(-4px);
-            border-color: #c6a15b;
+            border-color: var(--dashboard-primary);
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         }
 
@@ -297,6 +332,8 @@
             cursor: not-allowed;
         }
 
+        /* LOGOUT */
+
         .logout-form {
             margin-top: 25px;
         }
@@ -304,25 +341,33 @@
         .logout-form button {
             width: 100%;
             padding: 12px;
-            border: 1px solid #c6a15b;
+            border: 1px solid var(--dashboard-primary);
             background: transparent;
             color: #fff;
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+            transition: 0.3s;
         }
 
         .logout-form button:hover {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--dashboard-primary);
+            color: var(--dashboard-secondary);
         }
+
+        /* FOOTER */
 
         .footer {
             margin-top: 40px;
             text-align: center;
-            color: #8491a2;
+            background: var(--dashboard-footer);
+            color: #FFFFFF;
             font-size: 12px;
+            padding: 18px;
+            border-radius: 8px;
         }
+
+        /* RESPONSIVE */
 
         @media(max-width: 900px) {
             .sidebar {
@@ -401,6 +446,11 @@
             Engineering Divisions
         </a>
 
+        <a href="{{ route('admin.account.edit') }}">
+            <span>My Account</span>
+            <span>⚙</span>
+        </a>
+
         <a href="{{ route('admin.services') }}">
             Services
         </a>
@@ -409,7 +459,6 @@
             Projects
         </a>
 
-        {{-- EMPLOYEES CONNECTED TO CAREERS --}}
         <a href="{{ route('admin.careers.index') }}">
             Employees
         </a>
@@ -452,7 +501,6 @@
 
 </aside>
 
-
 <main class="main">
 
     <header class="topbar">
@@ -465,7 +513,6 @@
 
     </header>
 
-
     <section class="welcome">
 
         <h2>Welcome to {{ $siteName }} Admin Panel</h2>
@@ -477,7 +524,6 @@
         </p>
 
     </section>
-
 
     {{-- NEW MESSAGE NOTIFICATION --}}
 
@@ -502,7 +548,6 @@
         </div>
 
     @endif
-
 
     {{-- CONTACT MESSAGE STATISTICS --}}
 
@@ -553,7 +598,6 @@
 
     </section>
 
-
     {{-- WEBSITE MANAGEMENT --}}
 
     <h2 class="section-title" style="margin-top:35px;">
@@ -576,8 +620,6 @@
             <h3>Why Choose Us Section</h3>
             <p>Manage Services →</p>
         </a>
-
-        {{-- EMPLOYEES / CAREERS CARD --}}
 
         <a href="{{ route('admin.careers.index') }}" class="card">
             <h3>Our Employees</h3>
@@ -609,8 +651,12 @@
             <p>Manage Website Colors →</p>
         </a>
 
-    </section>
+        <a href="{{ route('admin.account.edit') }}" class="card">
+            <h3>Admin Account Settings</h3>
+            <p>Change Username & Password →</p>
+        </a>
 
+    </section>
 
     {{-- QUICK ACTIONS --}}
 
@@ -647,8 +693,6 @@
                 Edit Why Choose Us Section
             </a>
 
-            {{-- EMPLOYEE MANAGEMENT CONNECTED TO CAREERS --}}
-
             <a href="{{ route('admin.careers.index') }}" class="action">
                 <span>＋</span>
                 Manage Employees & Careers
@@ -679,10 +723,14 @@
                 View Archived Messages
             </a>
 
+            <a href="{{ route('admin.account.edit') }}" class="action">
+                <span>⚙</span>
+                Change Username & Password
+            </a>
+
         </div>
 
     </section>
-
 
     <div class="footer">
         © {{ date('Y') }} {{ $siteName }}.

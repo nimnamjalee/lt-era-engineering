@@ -13,15 +13,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Applications | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         :root {
-            --navy: #071a35;
-            --gold: #d5ad55;
-            --gold-light: #f0d58e;
-            --background: #f3f5f9;
-            --text: #26344a;
-            --muted: #758198;
-            --border: #e5e9f0;
+            --application-background: var(--site-background-color, #F3F5F8);
+            --application-header: var(--site-header-color, #07182E);
+            --application-footer: var(--site-footer-color, #04101F);
+            --application-primary: var(--site-primary-button-color, #C6A15B);
+            --application-secondary: var(--site-secondary-button-color, #07182E);
+            --application-text: var(--site-text-color, #10243C);
+            --application-hover: var(--site-hover-color, #D8B875);
+
+            --application-muted: #758198;
+            --application-border: #E5E9F0;
+            --application-card: #FFFFFF;
+            --application-table-header: #F7F8FB;
+
             --green: #16865b;
             --red: #c84444;
         }
@@ -34,8 +42,8 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: var(--background);
-            color: var(--text);
+            background: var(--application-background);
+            color: var(--application-text);
         }
 
         .sidebar {
@@ -44,7 +52,7 @@
             top: 0;
             width: 255px;
             height: 100vh;
-            background: var(--navy);
+            background: var(--application-header);
             padding: 28px 18px;
             color: white;
         }
@@ -68,7 +76,7 @@
         .brand h2 {
             font-size: 13px;
             line-height: 1.5;
-            color: var(--gold-light);
+            color: var(--application-primary);
         }
 
         .brand p {
@@ -92,12 +100,13 @@
             margin: 5px 0;
             border-radius: 7px;
             font-size: 13px;
+            transition: .2s;
         }
 
         .menu a:hover,
         .menu a.active {
-            background: rgba(213,173,85,.16);
-            color: var(--gold-light);
+            background: var(--application-primary);
+            color: var(--application-secondary);
         }
 
         .main {
@@ -106,7 +115,8 @@
         }
 
         .topbar {
-            background: white;
+            background: var(--application-card);
+            border: 1px solid var(--application-border);
             border-radius: 12px;
             padding: 19px 24px;
             display: flex;
@@ -118,40 +128,47 @@
         }
 
         .topbar h1 {
-            color: var(--navy);
+            color: var(--application-header);
             font-size: 21px;
         }
 
         .topbar p {
             font-size: 12px;
-            color: var(--muted);
+            color: var(--application-muted);
             margin-top: 5px;
         }
 
         .back-btn {
             text-decoration: none;
-            background: var(--navy);
+            background: var(--application-secondary);
             color: white;
             padding: 11px 17px;
+            border: 1px solid var(--application-primary);
             border-radius: 7px;
             font-size: 12px;
+            transition: .2s;
+        }
+
+        .back-btn:hover {
+            background: var(--application-primary);
+            color: var(--application-secondary);
         }
 
         .panel {
-            background: white;
-            border: 1px solid var(--border);
+            background: var(--application-card);
+            border: 1px solid var(--application-border);
             border-radius: 12px;
             padding: 25px;
         }
 
         .panel h3 {
-            color: var(--navy);
+            color: var(--application-header);
             font-size: 16px;
             margin-bottom: 7px;
         }
 
         .description {
-            color: var(--muted);
+            color: var(--application-muted);
             font-size: 12px;
             margin-bottom: 22px;
         }
@@ -182,16 +199,17 @@
             text-align: left;
             padding: 14px 12px;
             font-size: 11px;
-            color: var(--muted);
-            background: #f7f8fb;
-            border-bottom: 1px solid var(--border);
+            color: var(--application-header);
+            background: var(--application-table-header);
+            border-bottom: 1px solid var(--application-border);
         }
 
         td {
             padding: 15px 12px;
             font-size: 12px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--application-border);
             vertical-align: top;
+            color: var(--application-text);
         }
 
         .status {
@@ -231,16 +249,26 @@
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            transition: .2s;
         }
 
         .btn-navy {
-            background: var(--navy);
+            background: var(--application-secondary);
             color: white;
         }
 
+        .btn-navy:hover {
+            background: var(--application-primary);
+            color: var(--application-secondary);
+        }
+
         .btn-gold {
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--application-primary);
+            color: var(--application-secondary);
+        }
+
+        .btn-gold:hover {
+            background: var(--application-hover);
         }
 
         .btn-red {
@@ -248,11 +276,22 @@
             color: var(--red);
         }
 
+        .btn-red:hover {
+            background: #ffe0e0;
+        }
+
         select {
-            border: 1px solid var(--border);
+            border: 1px solid var(--application-border);
             padding: 8px;
             border-radius: 6px;
             font-size: 11px;
+            color: var(--application-text);
+            background: var(--application-card);
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--application-primary);
         }
 
         .actions {
@@ -262,9 +301,15 @@
             min-width: 125px;
         }
 
+        .actions form {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
         .empty {
             text-align: center;
-            color: var(--muted);
+            color: var(--application-muted);
             padding: 35px;
         }
 
@@ -282,6 +327,25 @@
             border-radius: 5px;
             font-size: 12px;
             text-decoration: none;
+        }
+
+        .pagination a {
+            color: var(--application-header);
+        }
+
+        .pagination span[aria-current="page"] span {
+            background: var(--application-primary);
+            color: var(--application-secondary);
+        }
+
+        .page-footer {
+            text-align: center;
+            padding: 25px;
+            color: #c2cbd8;
+            font-size: 11px;
+            background: var(--application-footer);
+            margin-top: 25px;
+            border-radius: 8px;
         }
 
         @media(max-width: 700px) {
@@ -508,7 +572,7 @@
 
     </section>
 
-    <footer style="text-align:center;padding:25px;color:#8791a2;font-size:11px;">
+    <footer class="page-footer">
         © {{ date('Y') }} {{ $siteName }}. All Rights Reserved.
     </footer>
 

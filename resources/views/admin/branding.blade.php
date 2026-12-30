@@ -1,4 +1,4 @@
-```blade
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,28 +7,40 @@
 
     <title>Website Branding | LT ERA</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             box-sizing: border-box;
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --branding-background: var(--site-background-color, #F3F5F8);
+            --branding-header: var(--site-header-color, #07182E);
+            --branding-footer: var(--site-footer-color, #04101F);
+            --branding-primary: var(--site-primary-button-color, #C6A15B);
+            --branding-secondary: var(--site-secondary-button-color, #07182E);
+            --branding-text: var(--site-text-color, #10243C);
+            --branding-hover: var(--site-hover-color, #D8B875);
+        }
+
         body {
             margin: 0;
-            background: #f3f5f8;
-            color: #10243c;
+            background: var(--branding-background);
+            color: var(--branding-text);
         }
 
         .header {
-            background: #07182e;
+            background: var(--branding-header);
             color: white;
             padding: 22px 35px;
-            border-bottom: 3px solid #c6a15b;
+            border-bottom: 3px solid var(--branding-primary);
         }
 
         .header h2 {
             margin: 0;
-            color: #c6a15b;
+            color: var(--branding-primary);
         }
 
         .header p {
@@ -51,7 +63,7 @@
         h3 {
             margin-top: 0;
             margin-bottom: 25px;
-            color: #07182e;
+            color: var(--branding-header);
         }
 
         label {
@@ -65,7 +77,7 @@
         textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #d5dce5;
+            border: 1px solid #D5DCE5;
             border-radius: 5px;
             font-size: 14px;
         }
@@ -73,7 +85,7 @@
         input:focus,
         textarea:focus {
             outline: none;
-            border-color: #c6a15b;
+            border-color: var(--branding-primary);
             box-shadow: 0 0 0 2px rgba(198,161,91,.15);
         }
 
@@ -84,8 +96,8 @@
 
         button {
             margin-top: 25px;
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--branding-primary);
+            color: var(--branding-secondary);
             border: none;
             padding: 13px 25px;
             border-radius: 5px;
@@ -95,27 +107,27 @@
         }
 
         button:hover {
-            background: #d8b875;
+            background: var(--branding-hover);
         }
 
         .success {
             padding: 12px;
-            background: #e5f7eb;
-            color: #176b35;
+            background: #E5F7EB;
+            color: #176B35;
             margin-bottom: 20px;
             border-radius: 5px;
         }
 
         .error-box {
             padding: 12px;
-            background: #fdecea;
-            color: #c0392b;
+            background: #FDECEA;
+            color: #C0392B;
             margin-bottom: 20px;
             border-radius: 5px;
         }
 
         .error {
-            color: #c0392b;
+            color: #C0392B;
             font-size: 13px;
             margin-top: 5px;
         }
@@ -127,12 +139,12 @@
             display: block;
             margin-top: 12px;
             padding: 8px;
-            border: 1px solid #e5e9ef;
+            border: 1px solid #E5E9EF;
             border-radius: 5px;
         }
 
         .back {
-            color: #a47d36;
+            color: var(--branding-primary);
             text-decoration: none;
             display: inline-block;
             margin-bottom: 20px;
@@ -140,6 +152,7 @@
         }
 
         .back:hover {
+            color: var(--branding-hover);
             text-decoration: underline;
         }
 
@@ -155,14 +168,14 @@
         .about-settings-box {
             margin-top: 25px;
             padding: 22px;
-            background: #f8f9fb;
-            border: 1px solid #e2e7ee;
-            border-left: 4px solid #c6a15b;
+            background: var(--branding-background);
+            border: 1px solid #E2E7EE;
+            border-left: 4px solid var(--branding-primary);
             border-radius: 8px;
         }
 
         .about-settings-box h4 {
-            color: #07182e;
+            color: var(--branding-header);
             font-size: 17px;
             margin: 0 0 8px;
         }
@@ -177,8 +190,8 @@
         .about-settings-btn {
             display: inline-block;
             padding: 12px 20px;
-            background: #07182e;
-            color: #c6a15b;
+            background: var(--branding-secondary);
+            color: var(--branding-primary);
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
@@ -187,8 +200,8 @@
         }
 
         .about-settings-btn:hover {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--branding-primary);
+            color: var(--branding-secondary);
         }
 
         @media (max-width: 600px) {
@@ -216,7 +229,7 @@
 <body>
 
 <header class="header">
-    <h2>LT ERA ENGINEERING GROUP</h2>
+    <h2>{{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</h2>
     <p>Website Administration</p>
 </header>
 
@@ -263,7 +276,7 @@
             <input
                 type="text"
                 name="site_name"
-                value="{{ old('site_name', $settings->site_name) }}"
+                value="{{ old('site_name', $settings?->site_name ?? '') }}"
                 required
             >
 
@@ -274,7 +287,7 @@
             <input
                 type="text"
                 name="tagline"
-                value="{{ old('tagline', $settings->tagline) }}"
+                value="{{ old('tagline', $settings?->tagline ?? '') }}"
             >
 
             <!-- Website Logo -->
@@ -287,7 +300,7 @@
                 accept="image/jpeg,image/png,image/webp"
             >
 
-            @if($settings->logo)
+            @if($settings?->logo)
                 <img
                     class="logo-preview"
                     src="{{ asset('storage/' . $settings->logo) }}"
@@ -302,7 +315,7 @@
             <input
                 type="email"
                 name="email"
-                value="{{ old('email', $settings->email) }}"
+                value="{{ old('email', $settings?->email ?? '') }}"
             >
 
             <!-- Phone Number -->
@@ -312,7 +325,7 @@
             <input
                 type="text"
                 name="phone"
-                value="{{ old('phone', $settings->phone) }}"
+                value="{{ old('phone', $settings?->phone ?? '') }}"
             >
 
             <!-- Company Address -->
@@ -322,7 +335,7 @@
             <input
                 type="text"
                 name="address"
-                value="{{ old('address', $settings->address) }}"
+                value="{{ old('address', $settings?->address ?? '') }}"
             >
 
             <button type="submit">
@@ -355,4 +368,3 @@
 
 </body>
 </html>
-```

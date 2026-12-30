@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Services | LT ERA ENGINEERING GROUP</title>
+    <title>Manage Services | {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
@@ -15,13 +17,29 @@
             font-family: Arial, sans-serif;
         }
 
-        body {
-            background: #f3f5f8;
-            color: #172b43;
+        :root {
+            --admin-background: var(--site-background-color, #F3F5F8);
+            --admin-header: var(--site-header-color, #07182E);
+            --admin-footer: var(--site-footer-color, #04101F);
+            --admin-primary: var(--site-primary-button-color, #C6A15B);
+            --admin-secondary: var(--site-secondary-button-color, #07182E);
+            --admin-text: var(--site-text-color, #10243C);
+            --admin-hover: var(--site-hover-color, #D8B875);
+
+            --admin-muted: #64748B;
+            --admin-card: #FFFFFF;
+            --admin-border: #D9E0E8;
         }
 
+        body {
+            background: var(--admin-background);
+            color: var(--admin-text);
+        }
+
+        /* HEADER */
+
         .header {
-            background: #07182e;
+            background: var(--admin-header);
             padding: 22px 35px;
             display: flex;
             justify-content: space-between;
@@ -31,19 +49,27 @@
         }
 
         .header h2 {
-            color: #c6a15b;
+            color: var(--admin-primary);
             font-size: 21px;
         }
 
         .header a {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--admin-primary);
+            color: var(--admin-secondary);
             padding: 11px 18px;
             text-decoration: none;
             border-radius: 5px;
             font-size: 13px;
             font-weight: bold;
+            transition: 0.3s;
         }
+
+        .header a:hover {
+            background: var(--admin-hover);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
 
         .container {
             max-width: 1050px;
@@ -56,16 +82,18 @@
         }
 
         .page-heading h1 {
-            color: #07182e;
+            color: var(--admin-text);
             font-size: 27px;
             margin-bottom: 9px;
         }
 
         .page-heading p {
-            color: #64748b;
+            color: var(--admin-muted);
             font-size: 14px;
             line-height: 1.6;
         }
+
+        /* ALERTS */
 
         .alert {
             padding: 15px 18px;
@@ -75,38 +103,42 @@
         }
 
         .success {
-            background: #e7f7ed;
-            color: #176b38;
-            border-left: 4px solid #28a745;
+            background: #E7F7ED;
+            color: #176B38;
+            border-left: 4px solid #28A745;
         }
 
         .error {
-            background: #fdecec;
-            color: #a12626;
-            border-left: 4px solid #dc3545;
+            background: #FDECEC;
+            color: #A12626;
+            border-left: 4px solid #DC3545;
         }
 
+        /* SECTION CARDS */
+
         .section-card {
-            background: white;
+            background: var(--admin-card);
             border-radius: 10px;
             padding: 28px;
             margin-bottom: 25px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
-            border-top: 4px solid #c6a15b;
+            border-top: 4px solid var(--admin-primary);
         }
 
         .section-card h2 {
-            color: #07182e;
+            color: var(--admin-text);
             font-size: 19px;
             margin-bottom: 8px;
         }
 
         .section-description {
-            color: #64748b;
+            color: var(--admin-muted);
             font-size: 13px;
             margin-bottom: 25px;
             line-height: 1.6;
         }
+
+        /* FORM FIELDS */
 
         .form-group {
             margin-bottom: 22px;
@@ -114,7 +146,7 @@
 
         .form-group label {
             display: block;
-            color: #07182e;
+            color: var(--admin-text);
             font-size: 14px;
             font-weight: bold;
             margin-bottom: 9px;
@@ -124,18 +156,19 @@
         .form-group textarea {
             width: 100%;
             padding: 13px 14px;
-            border: 1px solid #d9e0e8;
+            border: 1px solid var(--admin-border);
             border-radius: 6px;
             outline: none;
             font-size: 14px;
-            color: #172b43;
-            background: #fff;
+            color: var(--admin-text);
+            background: var(--admin-card);
+            transition: 0.3s;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
-            border-color: #c6a15b;
-            box-shadow: 0 0 0 3px rgba(198,161,91,0.12);
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(198,161,91,0.15);
         }
 
         .form-group textarea {
@@ -144,21 +177,23 @@
             line-height: 1.6;
         }
 
+        /* FEATURE HEADING */
+
         .feature-heading {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--admin-border);
         }
 
         .feature-number {
             width: 42px;
             height: 42px;
             border-radius: 7px;
-            background: #07182e;
-            color: #c6a15b;
+            background: var(--admin-header);
+            color: var(--admin-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -169,6 +204,7 @@
         .feature-heading h2 {
             margin: 0;
             font-size: 18px;
+            color: var(--admin-text);
         }
 
         .feature-grid {
@@ -177,8 +213,10 @@
             gap: 20px;
         }
 
+        /* SAVE AREA */
+
         .save-area {
-            background: white;
+            background: var(--admin-card);
             padding: 22px;
             border-radius: 10px;
             display: flex;
@@ -187,16 +225,17 @@
             gap: 15px;
             flex-wrap: wrap;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border-top: 3px solid var(--admin-primary);
         }
 
         .save-area p {
-            color: #64748b;
+            color: var(--admin-muted);
             font-size: 13px;
         }
 
         .save-button {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--admin-primary);
+            color: var(--admin-secondary);
             border: none;
             padding: 14px 28px;
             border-radius: 6px;
@@ -207,16 +246,23 @@
         }
 
         .save-button:hover {
-            background: #07182e;
-            color: white;
+            background: var(--admin-hover);
+            color: var(--admin-header);
+            transform: translateY(-2px);
         }
 
+        /* FOOTER */
+
         .footer {
+            background: var(--admin-footer);
             text-align: center;
-            color: #8491a2;
+            color: #FFFFFF;
             font-size: 12px;
             padding: 30px 15px;
+            margin-top: 30px;
         }
+
+        /* RESPONSIVE */
 
         @media(max-width: 600px) {
             .header {
@@ -251,45 +297,55 @@
 <body>
 
 <header class="header">
-    <h2>LT ERA ENGINEERING GROUP</h2>
+
+    <h2>
+        {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}
+    </h2>
 
     <a href="{{ route('admin.dashboard') }}">
         ← Back to Dashboard
     </a>
-</header>
 
+</header>
 
 <main class="container">
 
     <div class="page-heading">
+
         <h1>Manage Why Choose Us Section</h1>
 
         <p>
             Edit the main heading, description and five feature cards
             displayed on your website's home page.
         </p>
+
     </div>
 
-
     @if(session('success'))
+
         <div class="alert success">
             {{ session('success') }}
         </div>
+
     @endif
 
-
     @if($errors->any())
+
         <div class="alert error">
+
             <strong>Please correct the following errors:</strong>
 
             <ul style="margin:10px 0 0 20px;">
+
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
-            </ul>
-        </div>
-    @endif
 
+            </ul>
+
+        </div>
+
+    @endif
 
     <form method="POST" action="{{ route('admin.services.update') }}">
 
@@ -307,27 +363,36 @@
             </p>
 
             <div class="form-group">
-                <label for="why_us_heading">Main Heading</label>
+
+                <label for="why_us_heading">
+                    Main Heading
+                </label>
 
                 <input
                     type="text"
                     id="why_us_heading"
                     name="why_us_heading"
-                    value="{{ old('why_us_heading', $settings->why_us_heading) }}"
-                    required>
+                    value="{{ old('why_us_heading', $settings?->why_us_heading) }}"
+                    required
+                >
+
             </div>
 
             <div class="form-group">
-                <label for="why_us_description">Section Description</label>
+
+                <label for="why_us_description">
+                    Section Description
+                </label>
 
                 <textarea
                     id="why_us_description"
                     name="why_us_description"
-                    required>{{ old('why_us_description', $settings->why_us_description) }}</textarea>
+                    required
+                >{{ old('why_us_description', $settings?->why_us_description) }}</textarea>
+
             </div>
 
         </section>
-
 
         <!-- FEATURE CARDS -->
 
@@ -341,10 +406,11 @@
                         {{ sprintf('%02d', $i) }}
                     </div>
 
-                    <h2>Feature {{ sprintf('%02d', $i) }}</h2>
+                    <h2>
+                        Feature {{ sprintf('%02d', $i) }}
+                    </h2>
 
                 </div>
-
 
                 <div class="feature-grid">
 
@@ -358,10 +424,11 @@
                             type="text"
                             id="feature_{{ $i }}_icon"
                             name="feature_{{ $i }}_icon"
-                            value="{{ old('feature_'.$i.'_icon', $settings->{'feature_'.$i.'_icon'}) }}"
-                            placeholder="Example: ⭐">
-                    </div>
+                            value="{{ old('feature_'.$i.'_icon', $settings?->{'feature_'.$i.'_icon'}) }}"
+                            placeholder="Example: ⭐"
+                        >
 
+                    </div>
 
                     <div class="form-group">
 
@@ -373,12 +440,13 @@
                             type="text"
                             id="feature_{{ $i }}_title"
                             name="feature_{{ $i }}_title"
-                            value="{{ old('feature_'.$i.'_title', $settings->{'feature_'.$i.'_title'}) }}"
-                            required>
+                            value="{{ old('feature_'.$i.'_title', $settings?->{'feature_'.$i.'_title'}) }}"
+                            required
+                        >
+
                     </div>
 
                 </div>
-
 
                 <div class="form-group">
 
@@ -389,14 +457,14 @@
                     <textarea
                         id="feature_{{ $i }}_description"
                         name="feature_{{ $i }}_description"
-                        required>{{ old('feature_'.$i.'_description', $settings->{'feature_'.$i.'_description'}) }}</textarea>
+                        required
+                    >{{ old('feature_'.$i.'_description', $settings?->{'feature_'.$i.'_description'}) }}</textarea>
 
                 </div>
 
             </section>
 
         @endfor
-
 
         <!-- SAVE BUTTON -->
 
@@ -416,10 +484,12 @@
 
 </main>
 
-
 <footer class="footer">
-    © {{ date('Y') }} LT ERA ENGINEERING GROUP.
+
+    © {{ date('Y') }}
+    {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}.
     All Rights Reserved.
+
 </footer>
 
 </body>

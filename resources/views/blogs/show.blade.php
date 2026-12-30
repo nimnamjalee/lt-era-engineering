@@ -11,6 +11,8 @@
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -18,10 +20,23 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --blog-background: var(--site-background-color, #F3F5F8);
+            --blog-header: var(--site-header-color, #07182E);
+            --blog-footer: var(--site-footer-color, #04101F);
+            --blog-primary: var(--site-primary-button-color, #C6A15B);
+            --blog-secondary: var(--site-secondary-button-color, #07182E);
+            --blog-text: var(--site-text-color, #10243C);
+            --blog-hover: var(--site-hover-color, #D8B875);
+            --blog-muted: #68758A;
+            --blog-card: #FFFFFF;
+            --blog-border: #E5E8ED;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #17243b;
+            background: var(--blog-background);
+            color: var(--blog-text);
         }
 
         a {
@@ -29,8 +44,9 @@
         }
 
         /* NAVBAR */
+
         .navbar {
-            background: #071a35;
+            background: var(--blog-header);
             padding: 15px 7%;
             display: flex;
             align-items: center;
@@ -52,7 +68,7 @@
         }
 
         .brand h2 {
-            color: #d8b45a;
+            color: var(--blog-primary);
             font-size: 20px;
         }
 
@@ -70,10 +86,11 @@
         }
 
         .nav-links a:hover {
-            color: #d8b45a;
+            color: var(--blog-hover);
         }
 
         /* BLOG DETAILS */
+
         .blog-container {
             max-width: 1000px;
             margin: 55px auto;
@@ -82,18 +99,18 @@
 
         .back-link {
             display: inline-block;
-            color: #8b6a1d;
+            color: var(--blog-primary);
             font-weight: bold;
             margin-bottom: 25px;
             font-size: 14px;
         }
 
         .back-link:hover {
-            color: #071a35;
+            color: var(--blog-hover);
         }
 
         .blog-article {
-            background: white;
+            background: var(--blog-card);
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 5px 25px rgba(0,0,0,0.07);
@@ -112,8 +129,8 @@
 
         .blog-category {
             display: inline-block;
-            background: #f8edcf;
-            color: #8b6a1d;
+            background: var(--blog-primary);
+            color: var(--blog-secondary);
             padding: 8px 15px;
             border-radius: 20px;
             font-size: 13px;
@@ -124,18 +141,18 @@
         .blog-title {
             font-size: 36px;
             line-height: 1.35;
-            color: #071a35;
+            color: var(--blog-text);
             margin-bottom: 18px;
         }
 
         .blog-date {
-            color: #777;
+            color: var(--blog-muted);
             font-size: 14px;
             margin-bottom: 30px;
         }
 
         .blog-content {
-            color: #39465a;
+            color: var(--blog-text);
             font-size: 16px;
             line-height: 1.9;
             overflow-wrap: anywhere;
@@ -148,7 +165,7 @@
         .blog-content h1,
         .blog-content h2,
         .blog-content h3 {
-            color: #071a35;
+            color: var(--blog-text);
             margin: 25px 0 15px;
         }
 
@@ -164,27 +181,31 @@
         }
 
         .blog-content a {
-            color: #98751e;
+            color: var(--blog-primary);
             text-decoration: underline;
         }
 
+        .blog-content a:hover {
+            color: var(--blog-hover);
+        }
+
         .blog-content blockquote {
-            border-left: 4px solid #d8b45a;
+            border-left: 4px solid var(--blog-primary);
             padding: 12px 20px;
             margin: 20px 0;
-            background: #f8f7f2;
+            background: var(--blog-background);
         }
 
         .blog-footer {
-            border-top: 1px solid #e5e8ed;
+            border-top: 1px solid var(--blog-border);
             margin-top: 35px;
             padding-top: 25px;
         }
 
         .back-button {
             display: inline-block;
-            background: #071a35;
-            color: #d8b45a;
+            background: var(--blog-primary);
+            color: var(--blog-secondary);
             padding: 13px 22px;
             border-radius: 5px;
             font-weight: bold;
@@ -193,13 +214,15 @@
         }
 
         .back-button:hover {
-            background: #d8b45a;
-            color: #071a35;
+            background: var(--blog-hover);
+            color: var(--blog-header);
+            transform: translateY(-2px);
         }
 
         /* FOOTER */
+
         .footer {
-            background: #071a35;
+            background: var(--blog-footer);
             color: white;
             padding: 35px 7%;
             text-align: center;
@@ -207,12 +230,13 @@
         }
 
         .footer p {
-            color: #c5ccd7;
+            color: #C5CCD7;
             font-size: 14px;
             line-height: 1.8;
         }
 
         /* RESPONSIVE */
+
         @media (max-width: 600px) {
             .navbar {
                 justify-content: center;
@@ -246,6 +270,7 @@
 <body>
 
     <!-- NAVBAR -->
+
     <header class="navbar">
 
         <a href="{{ route('home') }}" class="brand">
@@ -277,12 +302,12 @@
 
 
     <!-- BLOG DETAILS -->
+
     <main class="blog-container">
 
         <a href="{{ route('blogs.index') }}" class="back-link">
             ← Back to All Blogs
         </a>
-
 
         <article class="blog-article">
 
@@ -294,7 +319,6 @@
                 >
             @endif
 
-
             <div class="blog-body">
 
                 @if($blog->category)
@@ -303,22 +327,18 @@
                     </span>
                 @endif
 
-
                 <h1 class="blog-title">
                     {{ $blog->title }}
                 </h1>
-
 
                 <p class="blog-date">
                     Published on
                     {{ $blog->published_at?->format('d F Y') }}
                 </p>
 
-
                 <div class="blog-content">
                     {!! $blog->content !!}
                 </div>
-
 
                 <div class="blog-footer">
 
@@ -336,6 +356,7 @@
 
 
     <!-- FOOTER -->
+
     <footer class="footer">
 
         <p>
@@ -345,7 +366,7 @@
         </p>
 
         <p>
-            Engineering Excellence | Innovation | Quality
+            {{ $settings?->tagline ?? 'Engineering Excellence | Innovation | Quality' }}
         </p>
 
     </footer>

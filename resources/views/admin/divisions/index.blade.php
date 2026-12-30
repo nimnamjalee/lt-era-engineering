@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Engineering Divisions | LT ERA</title>
+
+    @include('partials.website-colors')
 
     <style>
         * {
@@ -15,9 +18,23 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --division-background: var(--site-background-color, #F3F5F8);
+            --division-header: var(--site-header-color, #07182E);
+            --division-footer: var(--site-footer-color, #04101F);
+            --division-primary: var(--site-primary-button-color, #C6A15B);
+            --division-secondary: var(--site-secondary-button-color, #07182E);
+            --division-text: var(--site-text-color, #10243C);
+            --division-hover: var(--site-hover-color, #D8B875);
+
+            --division-muted: #718096;
+            --division-card: #FFFFFF;
+            --division-border: #E2E8F0;
+        }
+
         body {
-            background: #f3f5f9;
-            color: #17243b;
+            background: var(--division-background);
+            color: var(--division-text);
             padding: 30px;
         }
 
@@ -36,12 +53,12 @@
         }
 
         h1 {
-            color: #102747;
+            color: var(--division-header);
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #718096;
+            color: var(--division-muted);
         }
 
         .btn {
@@ -53,49 +70,67 @@
             cursor: pointer;
             font-size: 14px;
             font-weight: bold;
+            transition: 0.3s ease;
         }
 
         .add {
-            background: #c69b45;
-            color: white;
+            background: var(--division-primary);
+            color: var(--division-secondary);
+        }
+
+        .add:hover {
+            background: var(--division-hover);
         }
 
         .edit {
-            background: #102747;
-            color: white;
+            background: var(--division-secondary);
+            color: #FFFFFF;
+        }
+
+        .edit:hover {
+            background: var(--division-header);
         }
 
         .delete {
-            background: #c0392b;
-            color: white;
+            background: #C0392B;
+            color: #FFFFFF;
+        }
+
+        .delete:hover {
+            background: #962D22;
         }
 
         .back {
-            background: #e2e8f0;
-            color: #17243b;
+            background: var(--division-secondary);
+            color: #FFFFFF;
+        }
+
+        .back:hover {
+            background: var(--division-header);
         }
 
         .message {
             padding: 14px;
             margin-bottom: 15px;
             border-radius: 6px;
-            background: #d1fae5;
-            color: #065f46;
+            background: #D1FAE5;
+            color: #065F46;
         }
 
         .error {
             padding: 14px;
             margin-bottom: 15px;
             border-radius: 6px;
-            background: #fee2e2;
-            color: #991b1b;
+            background: #FEE2E2;
+            color: #991B1B;
         }
 
         .table-wrapper {
-            background: white;
+            background: var(--division-card);
             border-radius: 10px;
             overflow-x: auto;
             box-shadow: 0 4px 18px rgba(0,0,0,.05);
+            border: 1px solid var(--division-border);
         }
 
         table {
@@ -107,27 +142,27 @@
         th, td {
             padding: 16px;
             text-align: left;
-            border-bottom: 1px solid #edf0f5;
+            border-bottom: 1px solid var(--division-border);
             vertical-align: middle;
         }
 
         th {
-            background: #102747;
-            color: white;
+            background: var(--division-header);
+            color: #FFFFFF;
             font-size: 13px;
         }
 
         td {
             font-size: 14px;
+            color: var(--division-text);
         }
 
-        /* DIVISION IMAGE */
         .division-image {
             width: 100px;
             height: 70px;
             object-fit: cover;
             border-radius: 7px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--division-border);
             display: block;
             transition: transform 0.3s ease;
         }
@@ -139,8 +174,8 @@
         .no-image {
             width: 100px;
             height: 70px;
-            background: #102747;
-            color: #c69b45;
+            background: var(--division-header);
+            color: var(--division-primary);
             border-radius: 7px;
             display: flex;
             justify-content: center;
@@ -160,13 +195,13 @@
         }
 
         .active {
-            background: #d1fae5;
-            color: #065f46;
+            background: #D1FAE5;
+            color: #065F46;
         }
 
         .inactive {
-            background: #fee2e2;
-            color: #991b1b;
+            background: #FEE2E2;
+            color: #991B1B;
         }
 
         .actions {
@@ -176,13 +211,13 @@
         }
 
         .division-name {
-            color: #102747;
+            color: var(--division-header);
             font-weight: bold;
         }
 
         .description {
             max-width: 250px;
-            color: #718096;
+            color: var(--division-muted);
             line-height: 1.5;
         }
 
@@ -202,7 +237,6 @@
 
 <div class="container">
 
-    <!-- PAGE HEADER -->
     <div class="top">
 
         <div>
@@ -224,24 +258,18 @@
 
     </div>
 
-
-    <!-- SUCCESS MESSAGE -->
     @if(session('success'))
         <div class="message">
             {{ session('success') }}
         </div>
     @endif
 
-
-    <!-- ERROR MESSAGE -->
     @if(session('error'))
         <div class="error">
             {{ session('error') }}
         </div>
     @endif
 
-
-    <!-- VALIDATION ERRORS -->
     @if($errors->any())
         <div class="error">
             @foreach($errors->all() as $error)
@@ -250,8 +278,6 @@
         </div>
     @endif
 
-
-    <!-- DIVISIONS TABLE -->
     <div class="table-wrapper">
 
         <table>
@@ -268,16 +294,13 @@
                 </tr>
             </thead>
 
-
             <tbody>
 
                 @forelse($divisions as $division)
 
                     <tr>
 
-                        <!-- COVER IMAGE -->
                         <td>
-
                             @if($division->cover_image)
 
                                 <a href="{{ asset('storage/' . $division->cover_image) }}"
@@ -297,39 +320,27 @@
                                 </div>
 
                             @endif
-
                         </td>
 
-
-                        <!-- ICON -->
                         <td class="icon">
                             {{ $division->icon ?? '⚙️' }}
                         </td>
 
-
-                        <!-- NAME -->
                         <td>
                             <span class="division-name">
                                 {{ $division->name }}
                             </span>
                         </td>
 
-
-                        <!-- DESCRIPTION -->
                         <td class="description">
                             {{ \Illuminate\Support\Str::limit($division->description ?? 'No description added.', 70) }}
                         </td>
 
-
-                        <!-- ORDER -->
                         <td>
                             {{ $division->sort_order }}
                         </td>
 
-
-                        <!-- STATUS -->
                         <td>
-
                             @if($division->is_active)
 
                                 <span class="status active">
@@ -343,20 +354,15 @@
                                 </span>
 
                             @endif
-
                         </td>
 
-
-                        <!-- ACTIONS -->
                         <td>
-
                             <div class="actions">
 
                                 <a href="{{ route('admin.divisions.edit', $division) }}"
                                    class="btn edit">
                                     Edit
                                 </a>
-
 
                                 <form
                                     action="{{ route('admin.divisions.destroy', $division) }}"
@@ -373,7 +379,6 @@
                                 </form>
 
                             </div>
-
                         </td>
 
                     </tr>

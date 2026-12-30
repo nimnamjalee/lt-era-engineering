@@ -16,7 +16,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
+
+            // Admin pages are excluded
+            if (str_starts_with($view->getName(), 'admin.')) {
+                return;
+            }
+
+            // Share website settings with all public views
             $view->with('settings', WebsiteSetting::first());
+
         });
     }
 }

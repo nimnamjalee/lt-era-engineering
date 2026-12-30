@@ -7,6 +7,8 @@
 
     <title>Edit Project | {{ $settings?->site_name ?? 'Website' }}</title>
 
+    @include('partials.website-colors')
+
     <style>
         * {
             margin: 0;
@@ -15,13 +17,28 @@
             font-family: Arial, sans-serif;
         }
 
+        :root {
+            --project-background: var(--site-background-color, #F3F5F8);
+            --project-header: var(--site-header-color, #07182E);
+            --project-footer: var(--site-footer-color, #04101F);
+            --project-primary: var(--site-primary-button-color, #C6A15B);
+            --project-secondary: var(--site-secondary-button-color, #07182E);
+            --project-text: var(--site-text-color, #10243C);
+            --project-hover: var(--site-hover-color, #D8B875);
+
+            --project-card: #FFFFFF;
+            --project-border: #DCE1E8;
+            --project-muted: #718096;
+            --project-toolbar: #F3F5F9;
+        }
+
         body {
-            background: #f3f5f9;
-            color: #17243a;
+            background: var(--project-background);
+            color: var(--project-text);
         }
 
         .header {
-            background: #101e35;
+            background: var(--project-header);
             color: white;
             padding: 22px 35px;
             display: flex;
@@ -47,7 +64,7 @@
         }
 
         .header-brand h2 {
-            color: #d6b66a;
+            color: var(--project-primary);
             font-size: 20px;
             overflow-wrap: anywhere;
         }
@@ -62,6 +79,11 @@
             color: white;
             text-decoration: none;
             white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .header a:hover {
+            color: var(--project-hover);
         }
 
         .container {
@@ -77,26 +99,28 @@
         .page-title h1 {
             font-size: 28px;
             margin-bottom: 8px;
+            color: var(--project-header);
         }
 
         .page-title p {
-            color: #777;
+            color: var(--project-muted);
         }
 
         .form-card {
-            background: white;
+            background: var(--project-card);
             padding: 30px;
             border-radius: 12px;
             margin-bottom: 25px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--project-border);
         }
 
         .form-card h2 {
-            color: #b18d42;
+            color: var(--project-primary);
             font-size: 20px;
             margin-bottom: 22px;
             padding-bottom: 12px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--project-border);
         }
 
         .form-grid {
@@ -118,19 +142,23 @@
             font-weight: bold;
             margin-bottom: 9px;
             font-size: 14px;
+            color: var(--project-header);
         }
 
         input, select, textarea {
             width: 100%;
             padding: 13px;
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 6px;
             font-size: 14px;
             outline: none;
+            color: var(--project-text);
+            background: var(--project-card);
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: #c5a45d;
+            border-color: var(--project-primary);
+            box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.12);
         }
 
         textarea {
@@ -140,23 +168,23 @@
 
         .help-text {
             font-size: 12px;
-            color: #888;
+            color: var(--project-muted);
             margin-top: 7px;
         }
 
         .image-input {
-            background: #f8f9fc;
+            background: var(--project-background);
             padding: 18px;
-            border: 1px dashed #c5a45d;
+            border: 1px dashed var(--project-primary);
             border-radius: 7px;
         }
 
         .editor-note {
-            background: #fff8e8;
+            background: var(--project-background);
             padding: 13px;
-            border-left: 4px solid #c5a45d;
+            border-left: 4px solid var(--project-primary);
             margin-bottom: 18px;
-            color: #70551e;
+            color: var(--project-text);
             font-size: 13px;
             line-height: 1.6;
         }
@@ -164,10 +192,10 @@
         /* CUSTOM EDITOR */
 
         .editor-wrapper {
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 7px;
             overflow: hidden;
-            background: white;
+            background: var(--project-card);
         }
 
         .editor-toolbar {
@@ -175,8 +203,8 @@
             flex-wrap: wrap;
             gap: 6px;
             padding: 12px;
-            background: #f3f5f9;
-            border-bottom: 1px solid #dce1e8;
+            background: var(--project-toolbar);
+            border-bottom: 1px solid var(--project-border);
             align-items: center;
         }
 
@@ -185,16 +213,18 @@
             width: auto;
             min-height: 35px;
             padding: 6px 10px;
-            border: 1px solid #dce1e8;
+            border: 1px solid var(--project-border);
             border-radius: 5px;
-            background: white;
+            background: var(--project-card);
+            color: var(--project-text);
             cursor: pointer;
             font-size: 13px;
         }
 
         .editor-toolbar button:hover,
         .editor-toolbar select:hover {
-            background: #e9dfc7;
+            background: var(--project-hover);
+            color: var(--project-secondary);
         }
 
         .editor-toolbar input[type="color"] {
@@ -211,6 +241,7 @@
             line-height: 1.7;
             font-size: 15px;
             overflow-wrap: anywhere;
+            color: var(--project-text);
         }
 
         .editor-content:focus {
@@ -219,7 +250,7 @@
 
         .editor-content:empty::before {
             content: attr(data-placeholder);
-            color: #999;
+            color: var(--project-muted);
         }
 
         .editor-content img {
@@ -228,7 +259,7 @@
         }
 
         .editor-content a {
-            color: #1769aa;
+            color: var(--project-primary);
             text-decoration: underline;
         }
 
@@ -243,7 +274,7 @@
             height: 155px;
             object-fit: cover;
             border-radius: 7px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--project-border);
         }
 
         .gallery-grid {
@@ -254,8 +285,8 @@
         }
 
         .gallery-item {
-            background: #f8f9fc;
-            border: 1px solid #e1e5ed;
+            background: var(--project-background);
+            border: 1px solid var(--project-border);
             border-radius: 7px;
             padding: 8px;
         }
@@ -269,7 +300,7 @@
 
         .gallery-item p {
             font-size: 12px;
-            color: #777;
+            color: var(--project-muted);
             margin-top: 7px;
         }
 
@@ -287,6 +318,7 @@
 
         .checkbox-item input {
             width: auto;
+            accent-color: var(--project-primary);
         }
 
         .checkbox-item label {
@@ -308,16 +340,26 @@
             text-decoration: none;
             font-weight: bold;
             font-size: 14px;
+            transition: 0.3s;
         }
 
         .btn-save {
-            background: #c5a45d;
-            color: #101e35;
+            background: var(--project-primary);
+            color: var(--project-secondary);
+        }
+
+        .btn-save:hover {
+            background: var(--project-hover);
         }
 
         .btn-cancel {
-            background: #e8ebf0;
-            color: #333;
+            background: var(--project-secondary);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: var(--project-header);
+            color: var(--project-hover);
         }
 
         .errors {
@@ -465,18 +507,13 @@
 
                         <option value="">Select Category</option>
 
-                        @foreach([
-                            'Civil Engineering',
-                            'Mechanical Engineering',
-                            'Electrical Engineering',
-                            'Technology'
-                        ] as $category)
+                        @foreach($divisions as $division)
 
                             <option
-                                value="{{ $category }}"
-                                {{ old('category', $project->category) == $category ? 'selected' : '' }}
+                                value="{{ $division->name }}"
+                                {{ old('category', $project->category) == $division->name ? 'selected' : '' }}
                             >
-                                {{ $category }}
+                                {{ $division->name }}
                             </option>
 
                         @endforeach
@@ -583,7 +620,6 @@
                     @enderror
 
                 </div>
-
 
             </div>
 

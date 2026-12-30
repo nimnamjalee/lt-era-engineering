@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Contact Us | {{ $settings?->site_name ?? 'LT ERA ENGINEERING GROUP' }}</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
+    @include('partials.website-colors')
     <style>
         * {
             margin: 0;

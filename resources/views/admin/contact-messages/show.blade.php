@@ -19,7 +19,24 @@
 
     <title>View Message | {{ $siteName }}</title>
 
+    @include('partials.website-colors')
+
     <style>
+        :root {
+            --message-background: var(--site-background-color, #F3F5F8);
+            --message-header: var(--site-header-color, #07182E);
+            --message-footer: var(--site-footer-color, #04101F);
+            --message-primary: var(--site-primary-button-color, #C6A15B);
+            --message-secondary: var(--site-secondary-button-color, #07182E);
+            --message-text: var(--site-text-color, #10243C);
+            --message-hover: var(--site-hover-color, #D8B875);
+
+            --message-muted: #64748B;
+            --message-card: #FFFFFF;
+            --message-border: #E5E7EB;
+            --message-detail-background: #F8FAFC;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -28,15 +45,17 @@
         }
 
         body {
-            background: #f3f5f8;
-            color: #172b43;
+            background: var(--message-background);
+            color: var(--message-text);
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #07182e;
+            background: var(--message-header);
             padding: 30px 20px;
             color: white;
             overflow-y: auto;
@@ -45,7 +64,7 @@
         .brand {
             text-align: center;
             padding-bottom: 25px;
-            border-bottom: 1px solid #34465d;
+            border-bottom: 1px solid rgba(255,255,255,0.18);
         }
 
         .brand-logo,
@@ -60,8 +79,8 @@
         }
 
         .brand-initials {
-            border: 2px solid #c6a15b;
-            color: #c6a15b;
+            border: 2px solid var(--message-primary);
+            color: var(--message-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -70,21 +89,21 @@
         }
 
         .brand h2 {
-            color: #c6a15b;
+            color: var(--message-primary);
             font-size: 17px;
             letter-spacing: 1px;
             overflow-wrap: anywhere;
         }
 
         .brand p {
-            color: #c6a15b;
+            color: var(--message-primary);
             font-size: 10px;
             letter-spacing: 2px;
             margin-top: 7px;
         }
 
         .menu-title {
-            color: #9caec2;
+            color: #9CAEC2;
             font-size: 11px;
             margin: 30px 0 15px;
             letter-spacing: 1px;
@@ -94,22 +113,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #d4dce7;
+            color: #D4DCE7;
             text-decoration: none;
             padding: 13px 14px;
             border-radius: 6px;
             margin-bottom: 7px;
             font-size: 14px;
+            transition: 0.2s;
         }
 
         .menu a:hover,
         .menu a.active {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--message-primary);
+            color: var(--message-secondary);
         }
 
         .notification-badge {
-            background: #dc3545;
+            background: #DC3545;
             color: white;
             min-width: 22px;
             height: 22px;
@@ -121,6 +141,8 @@
             font-weight: bold;
             padding: 0 6px;
         }
+
+        /* MAIN CONTENT */
 
         .main {
             margin-left: 250px;
@@ -137,17 +159,19 @@
         }
 
         .topbar h1 {
-            color: #07182e;
+            color: var(--message-header);
             font-size: 25px;
         }
 
         .admin-info {
-            color: #64748b;
+            color: var(--message-muted);
             font-size: 14px;
         }
 
+        /* CONTENT CARD */
+
         .content-card {
-            background: white;
+            background: var(--message-card);
             border-radius: 10px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.04);
             overflow: hidden;
@@ -155,7 +179,7 @@
 
         .card-header {
             padding: 22px;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--message-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -164,13 +188,15 @@
         }
 
         .card-header h2 {
-            color: #07182e;
+            color: var(--message-header);
             font-size: 19px;
         }
 
         .message-body {
             padding: 30px;
         }
+
+        /* MESSAGE DETAILS */
 
         .details-grid {
             display: grid;
@@ -181,14 +207,14 @@
 
         .detail {
             padding: 18px;
-            background: #f8fafc;
-            border-left: 3px solid #c6a15b;
+            background: var(--message-detail-background);
+            border-left: 3px solid var(--message-primary);
             border-radius: 5px;
         }
 
         .detail label {
             display: block;
-            color: #64748b;
+            color: var(--message-muted);
             font-size: 12px;
             margin-bottom: 9px;
             font-weight: bold;
@@ -196,14 +222,27 @@
         }
 
         .detail p {
-            color: #07182e;
+            color: var(--message-text);
             font-size: 15px;
             overflow-wrap: anywhere;
         }
 
+        .detail a {
+            color: var(--message-primary);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .detail a:hover {
+            color: var(--message-hover);
+            text-decoration: underline;
+        }
+
+        /* MESSAGE CONTENT */
+
         .message-content {
-            background: #f8fafc;
-            border: 1px solid #e5e7eb;
+            background: var(--message-detail-background);
+            border: 1px solid var(--message-border);
             padding: 25px;
             border-radius: 8px;
             margin-top: 12px;
@@ -213,15 +252,17 @@
             white-space: pre-wrap;
             overflow-wrap: anywhere;
             line-height: 1.8;
-            color: #334155;
+            color: var(--message-text);
             font-size: 15px;
         }
 
         .section-heading {
-            color: #07182e;
+            color: var(--message-header);
             font-size: 17px;
             margin-bottom: 12px;
         }
+
+        /* STATUS */
 
         .status {
             display: inline-block;
@@ -232,20 +273,26 @@
         }
 
         .read {
-            background: #d9f2e2;
+            background: #D9F2E2;
             color: #198754;
         }
 
         .unread {
-            background: #fff0c2;
+            background: #FFF0C2;
             color: #856404;
         }
+
+        /* ACTION BUTTONS */
 
         .buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             margin-top: 28px;
+        }
+
+        .buttons form {
+            display: inline;
         }
 
         .btn {
@@ -257,32 +304,46 @@
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .btn-blue {
-            background: #07182e;
+            background: var(--message-secondary);
             color: white;
         }
 
-        .btn-gold {
-            background: #c6a15b;
-            color: #07182e;
+        .btn-blue:hover {
+            background: var(--message-hover);
+            color: var(--message-secondary);
         }
 
+        .btn-gold {
+            background: var(--message-primary);
+            color: var(--message-secondary);
+        }
+
+        .btn-gold:hover {
+            background: var(--message-hover);
+        }
+
+        /* STATUS BUTTONS */
+
         .btn-success {
-            background: #d9f2e2;
+            background: #D9F2E2;
             color: #198754;
         }
 
         .btn-warning {
-            background: #fff0c2;
+            background: #FFF0C2;
             color: #856404;
         }
 
         .btn-danger {
-            background: #fdeaea;
-            color: #dc3545;
+            background: #FDEAEA;
+            color: #DC3545;
         }
+
+        /* LOGOUT */
 
         .logout-form {
             margin-top: 25px;
@@ -291,24 +352,29 @@
         .logout-form button {
             width: 100%;
             padding: 12px;
-            border: 1px solid #c6a15b;
+            border: 1px solid var(--message-primary);
             background: transparent;
             color: white;
             border-radius: 6px;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .logout-form button:hover {
-            background: #c6a15b;
-            color: #07182e;
+            background: var(--message-primary);
+            color: var(--message-secondary);
         }
+
+        /* FOOTER */
 
         .footer {
             margin-top: 40px;
             text-align: center;
-            color: #8491a2;
+            color: var(--message-muted);
             font-size: 12px;
         }
+
+        /* RESPONSIVE */
 
         @media(max-width: 700px) {
             .sidebar {
@@ -391,7 +457,6 @@
 
 </aside>
 
-
 <main class="main">
 
     <header class="topbar">
@@ -404,7 +469,6 @@
 
     </header>
 
-
     <section class="content-card">
 
         <div class="card-header">
@@ -416,7 +480,6 @@
             </span>
 
         </div>
-
 
         <div class="message-body">
 
@@ -460,13 +523,11 @@
 
             </div>
 
-
             <h3 class="section-heading">Message Content</h3>
 
             <div class="message-content">
                 <p>{{ $contactMessage->message }}</p>
             </div>
-
 
             <div class="buttons">
 
@@ -506,7 +567,6 @@
 
                 @endif
 
-
                 @if(!$contactMessage->is_archived)
 
                     <form action="{{ route('admin.contact-messages.archive', $contactMessage->id) }}"
@@ -534,7 +594,6 @@
 
                 @endif
 
-
                 <form action="{{ route('admin.contact-messages.destroy', $contactMessage->id) }}"
                       method="POST"
                       onsubmit="return confirm('Permanently delete this message?');">
@@ -551,7 +610,6 @@
         </div>
 
     </section>
-
 
     <div class="footer">
         © {{ date('Y') }} {{ $siteName }}. All Rights Reserved.

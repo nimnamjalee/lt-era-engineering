@@ -9,24 +9,38 @@
 
     <meta name="description" content="{{ $division->description }}">
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @include('partials.website-colors')
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        :root {
+            --division-background: var(--site-background-color, #F3F5F8);
+            --division-header: var(--site-header-color, #07182E);
+            --division-footer: var(--site-footer-color, #04101F);
+            --division-primary: var(--site-primary-button-color, #C6A15B);
+            --division-secondary: var(--site-secondary-button-color, #07182E);
+            --division-text: var(--site-text-color, #10243C);
+            --division-hover: var(--site-hover-color, #D8B875);
+            --division-muted: #68758A;
+            --division-section: #EEF2F7;
+            --division-card: #FFFFFF;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #17243b;
+            background: var(--division-background);
+            color: var(--division-text);
         }
 
         /* Division Hero */
+
         .division-hero {
             position: relative;
-            background-color: #071b35;
+            background-color: var(--division-header);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -46,8 +60,13 @@
         }
 
         .breadcrumb a {
-            color: #d4b36b;
+            color: var(--division-primary);
             text-decoration: none;
+            font-weight: bold;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--division-hover);
         }
 
         .hero-content {
@@ -76,11 +95,12 @@
         .gold-line {
             width: 75px;
             height: 4px;
-            background: #c69b45;
+            background: var(--division-primary);
             margin: 20px 0;
         }
 
         /* Back Button */
+
         .back-button {
             position: relative;
             z-index: 2;
@@ -88,8 +108,8 @@
             align-self: flex-start;
             margin-top: 30px;
             padding: 13px 25px;
-            background: #c69b45;
-            color: white;
+            background: var(--division-primary);
+            color: var(--division-secondary);
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
@@ -97,11 +117,13 @@
         }
 
         .back-button:hover {
-            background: #ffffff;
-            color: #071b35;
+            background: var(--division-hover);
+            color: var(--division-header);
+            transform: translateY(-2px);
         }
 
         /* Description */
+
         .description-section {
             max-width: 1100px;
             margin: 55px auto;
@@ -109,21 +131,22 @@
         }
 
         .section-title {
-            color: #102747;
+            color: var(--division-text);
             font-size: 32px;
             margin-bottom: 15px;
         }
 
         .description-text {
-            color: #596579;
+            color: var(--division-muted);
             line-height: 1.9;
             font-size: 16px;
             white-space: pre-line;
         }
 
         /* Projects */
+
         .projects-section {
-            background: #eef2f7;
+            background: var(--division-section);
             padding: 65px 25px;
         }
 
@@ -138,13 +161,13 @@
         }
 
         .projects-heading h2 {
-            color: #102747;
+            color: var(--division-text);
             font-size: 34px;
             margin-bottom: 12px;
         }
 
         .projects-heading p {
-            color: #718096;
+            color: var(--division-muted);
         }
 
         .project-grid {
@@ -154,7 +177,7 @@
         }
 
         .project-card {
-            background: white;
+            background: var(--division-card);
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.06);
@@ -177,7 +200,7 @@
 
         .project-no-image {
             height: 220px;
-            background: #dce3ed;
+            background: #DCE3ED;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -189,34 +212,44 @@
         }
 
         .project-info h3 {
-            color: #102747;
+            color: var(--division-text);
             margin: 0 0 12px;
             font-size: 21px;
         }
 
         .project-info p {
-            color: #718096;
+            color: var(--division-muted);
             line-height: 1.6;
             margin-bottom: 15px;
         }
 
         .project-link {
-            color: #b78a35;
+            color: var(--division-primary);
             font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .project-card:hover .project-link {
+            color: var(--division-hover);
         }
 
         .empty-projects {
-            background: white;
+            background: var(--division-card);
             padding: 45px 20px;
             text-align: center;
             border-radius: 12px;
-            color: #718096;
+            color: var(--division-muted);
+        }
+
+        .empty-projects h3 {
+            color: var(--division-text);
         }
 
         /* Footer */
+
         footer {
-            background: #071b35;
-            color: #dce3ed;
+            background: var(--division-footer);
+            color: #DCE3ED;
             padding: 30px 20px;
             text-align: center;
         }
@@ -226,6 +259,7 @@
         }
 
         /* Responsive */
+
         @media(max-width: 768px) {
             .division-hero {
                 padding: 55px 7%;

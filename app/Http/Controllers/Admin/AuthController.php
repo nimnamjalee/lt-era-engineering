@@ -4,22 +4,30 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Models\WebsiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Show Admin Login Page
+    /**
+     * Show Admin Login Page
+     */
     public function showLogin()
     {
         if (Auth::check() && Auth::user()->is_admin) {
             return redirect()->route('admin.dashboard');
         }
 
-        return view('admin.auth.login');
+        // Get website settings for admin login page
+        $settings = WebsiteSetting::first();
+
+        return view('admin.auth.login', compact('settings'));
     }
 
-    // Admin Login
+    /**
+     * Admin Login
+     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -47,12 +55,17 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // Admin Dashboard
+    /**
+     * Admin Dashboard
+     */
     public function dashboard()
     {
         if (!Auth::check() || !Auth::user()->is_admin) {
             return redirect()->route('admin.login');
         }
+
+        // Website Settings
+        $settings = WebsiteSetting::first();
 
         // Unread Contact Messages
         $unreadMessages = ContactMessage::where('is_read', false)
@@ -68,13 +81,16 @@ class AuthController extends Controller
             ->count();
 
         return view('admin.dashboard', compact(
+            'settings',
             'unreadMessages',
             'totalMessages',
             'archivedMessages'
         ));
     }
 
-    // Admin Logout
+    /**
+     * Admin Logout
+     */
     public function logout(Request $request)
     {
         Auth::logout();

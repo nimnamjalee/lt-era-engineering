@@ -34,6 +34,19 @@ class WebsiteSetting extends Model
         'text_color',
         'button_hover_color',
 
+        // Why Choose Us Card Colors
+        'why_card_background_color',
+        'why_card_title_color',
+        'why_card_description_color',
+        'why_card_icon_color',
+        'why_card_number_color',
+        'why_card_border_color',
+        'why_card_hover_background_color',
+
+        // Hero Background Settings
+        'hero_background_image',
+        'hero_background_blur',
+
         // Why Choose Us Section
         'why_us_heading',
         'why_us_description',

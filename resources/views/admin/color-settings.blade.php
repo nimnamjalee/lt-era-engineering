@@ -22,7 +22,7 @@
         }
 
         .container {
-            max-width: 1150px;
+            max-width: 1250px;
             margin: auto;
         }
 
@@ -81,11 +81,21 @@
             line-height: 1.6;
         }
 
+        .color-section-title {
+            color: #07182E;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 28px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E1E5EB;
+        }
+
         .color-field {
             margin-bottom: 22px;
         }
 
-        .color-field label {
+        .color-field label,
+        .hero-field label {
             display: block;
             font-weight: 600;
             font-size: 14px;
@@ -121,9 +131,62 @@
             text-transform: uppercase;
         }
 
-        .hex-input:focus {
+        .hex-input:focus,
+        .hero-file:focus {
             border-color: #C6A15B;
             box-shadow: 0 0 0 3px rgba(198,161,91,0.12);
+        }
+
+        .hero-field {
+            margin-bottom: 24px;
+        }
+
+        .hero-file {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D9DEE7;
+            border-radius: 7px;
+            background: #F9FAFC;
+        }
+
+        .hero-help {
+            display: block;
+            color: #778397;
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .hero-current-image {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #E1E5EB;
+        }
+
+        .blur-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .blur-control input[type="range"] {
+            flex: 1;
+            accent-color: #C6A15B;
+            cursor: pointer;
+        }
+
+        .blur-value {
+            min-width: 55px;
+            text-align: center;
+            background: #07182E;
+            color: white;
+            padding: 9px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .save-btn {
@@ -136,7 +199,7 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 8px;
+            margin-top: 15px;
             transition: 0.3s;
         }
 
@@ -226,6 +289,67 @@
             line-height: 1.6;
         }
 
+        /* WHY CHOOSE US CARD PREVIEW */
+
+        .why-preview {
+            margin-top: 30px;
+            padding: 22px;
+            background: #07182E;
+            border-radius: 10px;
+        }
+
+        .why-preview h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .why-preview-card {
+            background: #182B46;
+            border: 1px solid #C6A15B;
+            border-radius: 12px;
+            padding: 25px 20px;
+            position: relative;
+            min-height: 190px;
+            transition: 0.3s;
+        }
+
+        .why-preview-card:hover {
+            background: #203653;
+        }
+
+        .why-preview-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(198,161,91,0.12);
+            border-radius: 9px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .why-preview-number {
+            position: absolute;
+            top: 27px;
+            right: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .why-preview-card h4 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .why-preview-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
         @media (max-width: 850px) {
             body {
                 padding: 15px;
@@ -249,7 +373,7 @@
     <div class="page-header">
         <div>
             <h1>Website Color Settings</h1>
-            <p>Customize the colors of your LT ERA Engineering Group website.</p>
+            <p>Customize the colors and hero background of your LT ERA Engineering Group website.</p>
         </div>
 
         <a href="{{ route('admin.dashboard') }}" class="back-btn">
@@ -276,52 +400,239 @@
 
     <div class="content">
 
+        <!-- SETTINGS FORM -->
+
         <div class="card">
 
-            <h2>Customize Website Colors</h2>
+            <h2>Customize Website Appearance</h2>
 
             <p class="card-description">
-                Select a color using the color picker or enter a HEX color code.
-                Changes can be previewed before saving.
+                Change website colors, upload a Hero background photo
+                and adjust its blur effect.
             </p>
 
-            <form action="{{ route('admin.settings.update') }}" method="POST">
+            <form
+                action="{{ route('admin.settings.update') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
                 @csrf
 
                 @php
                     $colors = [
+
                         'background_color' => [
                             'label' => 'Website Background Color',
                             'default' => '#F3F5F8'
                         ],
+
                         'header_color' => [
                             'label' => 'Header / Navigation Color',
                             'default' => '#07182E'
                         ],
+
                         'footer_color' => [
                             'label' => 'Footer Background Color',
-                            'default' => '#04101F'
+                            'default' => '#07182E'
                         ],
+
                         'primary_button_color' => [
                             'label' => 'Primary Button Color',
                             'default' => '#C6A15B'
                         ],
+
                         'secondary_button_color' => [
                             'label' => 'Secondary Button Color',
                             'default' => '#07182E'
                         ],
+
                         'text_color' => [
                             'label' => 'Main Text Color',
                             'default' => '#10243C'
                         ],
+
                         'button_hover_color' => [
                             'label' => 'Button Hover Color',
                             'default' => '#D8B875'
                         ],
+
+                        'why_card_background_color' => [
+                            'label' => 'Card Background Color',
+                            'default' => '#182B46'
+                        ],
+
+                        'why_card_title_color' => [
+                            'label' => 'Card Title Color',
+                            'default' => '#FFFFFF'
+                        ],
+
+                        'why_card_description_color' => [
+                            'label' => 'Card Description Color',
+                            'default' => '#C5CCD6'
+                        ],
+
+                        'why_card_icon_color' => [
+                            'label' => 'Card Icon Color',
+                            'default' => '#D6B66A'
+                        ],
+
+                        'why_card_number_color' => [
+                            'label' => 'Card Number Color',
+                            'default' => '#C6A15B'
+                        ],
+
+                        'why_card_border_color' => [
+                            'label' => 'Card Border Color',
+                            'default' => '#C6A15B'
+                        ],
+
+                        'why_card_hover_background_color' => [
+                            'label' => 'Card Hover Background Color',
+                            'default' => '#203653'
+                        ],
+
                     ];
                 @endphp
 
+                <!-- HERO BACKGROUND SETTINGS -->
+
+                <h3 class="color-section-title">
+                    Hero Section Background Settings
+                </h3>
+
+                <div class="hero-field">
+
+                    <label for="hero_background_image">
+                        Hero Background Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="hero_background_image"
+                        name="hero_background_image"
+                        class="hero-file"
+                        accept=".jpg,.jpeg,.png,.webp"
+                    >
+
+                    <small class="hero-help">
+                        Upload JPG, JPEG, PNG or WEBP image.
+                        Maximum file size: 5 MB.
+                    </small>
+
+                    @if($settings?->hero_background_image)
+                        <p style="margin-top: 15px; font-size: 13px; font-weight: bold;">
+                            Current Hero Background Image:
+                        </p>
+
+                        <img
+                            src="{{ asset('storage/' . $settings->hero_background_image) }}"
+                            alt="Current Hero Background"
+                            class="hero-current-image"
+                        >
+                    @else
+                        <p class="hero-help">
+                            No Hero background photo uploaded yet.
+                        </p>
+                    @endif
+
+                </div>
+
+                <div class="hero-field">
+
+                    <label for="hero_background_blur">
+                        Hero Background Blur
+                    </label>
+
+                    <div class="blur-control">
+
+                        <input
+                            type="range"
+                            id="hero_background_blur"
+                            name="hero_background_blur"
+                            min="0"
+                            max="20"
+                            step="1"
+                            value="{{ old('hero_background_blur', $settings?->hero_background_blur ?? 0) }}"
+                        >
+
+                        <span class="blur-value" id="heroBlurValue">
+                            {{ old('hero_background_blur', $settings?->hero_background_blur ?? 0) }}px
+                        </span>
+
+                    </div>
+
+                    <small class="hero-help">
+                        0px = No blur. 20px = Maximum blur.
+                        Only the Hero background photo will be blurred.
+                    </small>
+
+                </div>
+
+                <!-- MAIN WEBSITE COLORS -->
+
+                <h3 class="color-section-title">
+                    Main Website Colors
+                </h3>
+
                 @foreach($colors as $name => $color)
+
+                    @if(str_starts_with($name, 'why_card_'))
+                        @continue
+                    @endif
+
+                    @php
+                        $value = old($name, $settings?->{$name} ?: $color['default']);
+
+                        if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $value)) {
+                            $value = $color['default'];
+                        }
+                    @endphp
+
+                    <div class="color-field">
+
+                        <label for="{{ $name }}">
+                            {{ $color['label'] }}
+                        </label>
+
+                        <div class="color-input-group">
+
+                            <input
+                                type="color"
+                                id="{{ $name }}_picker"
+                                class="color-picker"
+                                value="{{ $value }}"
+                                oninput="updateText('{{ $name }}', this.value)"
+                            >
+
+                            <input
+                                type="text"
+                                id="{{ $name }}"
+                                name="{{ $name }}"
+                                class="hex-input"
+                                value="{{ $value }}"
+                                maxlength="7"
+                                pattern="^#[0-9A-Fa-f]{6}$"
+                                required
+                                oninput="updatePicker('{{ $name }}_picker', this.value)"
+                            >
+
+                        </div>
+
+                    </div>
+
+                @endforeach
+
+                <!-- WHY CHOOSE US COLORS -->
+
+                <h3 class="color-section-title">
+                    Why Choose Us Card Colors
+                </h3>
+
+                @foreach($colors as $name => $color)
+
+                    @if(!str_starts_with($name, 'why_card_'))
+                        @continue
+                    @endif
 
                     @php
                         $value = old($name, $settings?->{$name} ?: $color['default']);
@@ -366,19 +677,21 @@
                 @endforeach
 
                 <button type="submit" class="save-btn">
-                    Save Website Colors
+                    Save All Website Settings
                 </button>
 
             </form>
 
         </div>
 
+        <!-- LIVE PREVIEW -->
+
         <div class="card">
 
             <h2>Live Website Preview</h2>
 
             <p class="card-description">
-                Preview how your selected colors will look on the website.
+                Preview the main website colors and Why Choose Us card colors.
             </p>
 
             <div class="preview-box">
@@ -427,10 +740,38 @@
 
             </div>
 
+            <!-- WHY CHOOSE US PREVIEW -->
+
+            <div class="why-preview">
+
+                <h3>Why Choose Us Card Preview</h3>
+
+                <div class="why-preview-card" id="why_preview_card">
+
+                    <div class="why-preview-icon" id="why_preview_icon">
+                        ⭐
+                    </div>
+
+                    <span class="why-preview-number" id="why_preview_number">
+                        01
+                    </span>
+
+                    <h4 id="why_preview_title">
+                        Quality-Focused Solutions
+                    </h4>
+
+                    <p id="why_preview_description">
+                        We maintain high standards of quality and attention
+                        to detail in every engineering project.
+                    </p>
+
+                </div>
+
+            </div>
+
             <p class="preview-note">
-                Note: This is a sample preview. Save your settings to apply
-                the colors to the website. All public pages must load the
-                saved color variables for these settings to appear everywhere.
+                This is a sample preview. Save your settings to apply
+                the selected colors and Hero settings to the website.
             </p>
 
         </div>
@@ -440,6 +781,7 @@
 </div>
 
 <script>
+
     const colorFields = [
         'background_color',
         'header_color',
@@ -447,7 +789,15 @@
         'primary_button_color',
         'secondary_button_color',
         'text_color',
-        'button_hover_color'
+        'button_hover_color',
+
+        'why_card_background_color',
+        'why_card_title_color',
+        'why_card_description_color',
+        'why_card_icon_color',
+        'why_card_number_color',
+        'why_card_border_color',
+        'why_card_hover_background_color'
     ];
 
     function isValidHex(value) {
@@ -456,6 +806,9 @@
 
     function getColor(id, fallback) {
         const input = document.getElementById(id);
+
+        if (!input) return fallback;
+
         const value = input.value.trim();
 
         return isValidHex(value) ? value : fallback;
@@ -478,9 +831,11 @@
 
     function updatePreview() {
 
+        // Main website colors
+
         const background = getColor('background_color', '#F3F5F8');
         const header = getColor('header_color', '#07182E');
-        const footer = getColor('footer_color', '#04101F');
+        const footer = getColor('footer_color', '#07182E');
         const primary = getColor('primary_button_color', '#C6A15B');
         const secondary = getColor('secondary_button_color', '#07182E');
         const text = getColor('text_color', '#10243C');
@@ -526,7 +881,54 @@
         secondaryButton.onmouseleave = function () {
             this.style.backgroundColor = secondary;
         };
+
+        // Why Choose Us card colors
+
+        const cardBackground = getColor('why_card_background_color', '#182B46');
+        const cardTitle = getColor('why_card_title_color', '#FFFFFF');
+        const cardDescription = getColor('why_card_description_color', '#C5CCD6');
+        const cardIcon = getColor('why_card_icon_color', '#D6B66A');
+        const cardNumber = getColor('why_card_number_color', '#C6A15B');
+        const cardBorder = getColor('why_card_border_color', '#C6A15B');
+        const cardHover = getColor('why_card_hover_background_color', '#203653');
+
+        const previewCard = document.getElementById('why_preview_card');
+
+        previewCard.style.backgroundColor = cardBackground;
+        previewCard.style.borderColor = cardBorder;
+
+        document.getElementById('why_preview_title')
+            .style.color = cardTitle;
+
+        document.getElementById('why_preview_description')
+            .style.color = cardDescription;
+
+        document.getElementById('why_preview_icon')
+            .style.color = cardIcon;
+
+        document.getElementById('why_preview_icon')
+            .style.border = '1px solid ' + cardBorder;
+
+        document.getElementById('why_preview_number')
+            .style.color = cardNumber;
+
+        previewCard.onmouseenter = function () {
+            this.style.backgroundColor = cardHover;
+        };
+
+        previewCard.onmouseleave = function () {
+            this.style.backgroundColor = cardBackground;
+        };
     }
+
+    // Hero blur slider live value
+
+    const blurSlider = document.getElementById('hero_background_blur');
+    const blurValue = document.getElementById('heroBlurValue');
+
+    blurSlider.addEventListener('input', function () {
+        blurValue.textContent = this.value + 'px';
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -542,6 +944,7 @@
 
         updatePreview();
     });
+
 </script>
 
 </body>

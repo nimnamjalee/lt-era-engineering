@@ -17,17 +17,23 @@
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
+    @include('partials.website-colors')
+
     <style>
         :root {
-            --navy: #101e35;
-            --gold: #c5a45d;
-            --light-gold: #dfc783;
-            --light-bg: #f5f7fa;
-            --text: #333;
-            --muted: #777;
+            --navy: var(--site-header-color, #07182E);
+            --gold: var(--site-primary-button-color, #C6A15B);
+            --light-gold: var(--site-secondary-button-color, #D8B875);
+            --light-bg: var(--site-background-color, #F3F5F8);
+            --text: var(--site-text-color, #10243C);
+            --muted: var(--site-text-color, #68758A);
+            --footer: var(--site-footer-color, #04101F);
+            --hover: var(--site-hover-color, #D8B875);
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -37,7 +43,9 @@
             line-height: 1.7;
         }
 
-        a { text-decoration: none; }
+        a {
+            text-decoration: none;
+        }
 
         .container {
             width: 90%;
@@ -71,15 +79,16 @@
         }
 
         .brand-logo {
-    width: 45px;
-    height: 45px;
-    object-fit: cover;
-    border-radius: 4px;
-    background: transparent;
-    padding: 0;
-    flex-shrink: 0;
-    display: block;
-}
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: transparent;
+            padding: 0;
+            flex-shrink: 0;
+            display: block;
+        }
+
         .brand-initials {
             width: 45px;
             height: 45px;
@@ -106,14 +115,18 @@
         }
 
         .back-button:hover {
-            background: var(--gold);
+            background: var(--hover);
             color: var(--navy);
         }
 
         /* Hero */
 
         .project-hero {
-            background: var(--navy);
+            background: linear-gradient(
+                135deg,
+                var(--navy),
+                var(--site-secondary-button-color, #102D50)
+            );
             color: white;
             padding: 65px 0 85px;
         }
@@ -130,6 +143,7 @@
             font-size: 42px;
             line-height: 1.3;
             margin: 18px 0;
+            color: white;
         }
 
         .project-hero p {
@@ -147,13 +161,16 @@
         }
 
         .meta-item {
-            border: 1px solid rgba(197,164,93,0.5);
+            border: 1px solid var(--gold);
             padding: 10px 18px;
             border-radius: 5px;
             font-size: 13px;
+            color: white;
         }
 
-        .meta-item strong { color: var(--light-gold); }
+        .meta-item strong {
+            color: var(--light-gold);
+        }
 
         .status-badge {
             display: inline-block;
@@ -207,7 +224,9 @@
 
         /* Main Content */
 
-        .project-content { padding: 65px 0; }
+        .project-content {
+            padding: 65px 0;
+        }
 
         .content-grid {
             display: grid;
@@ -233,10 +252,12 @@
             border-bottom: 2px solid var(--gold);
         }
 
-        .details-card h3 { color: var(--navy); }
+        .details-card h3 {
+            color: var(--navy);
+        }
 
         .details-card p {
-            color: #555;
+            color: var(--text);
             white-space: pre-line;
             overflow-wrap: anywhere;
         }
@@ -244,7 +265,7 @@
         /* Rich Project Description */
 
         .project-description {
-            color: #555;
+            color: var(--text);
             font-size: 15px;
             line-height: 1.85;
             overflow-wrap: anywhere;
@@ -259,13 +280,24 @@
             margin: 22px 0 12px;
         }
 
-        .project-description h1 { font-size: 28px; }
-        .project-description h2 { font-size: 24px; }
-        .project-description h3 { font-size: 20px; }
-        .project-description h4 { font-size: 17px; }
+        .project-description h1 {
+            font-size: 28px;
+        }
+
+        .project-description h2 {
+            font-size: 24px;
+        }
+
+        .project-description h3 {
+            font-size: 20px;
+        }
+
+        .project-description h4 {
+            font-size: 17px;
+        }
 
         .project-description p {
-            color: #555;
+            color: var(--text);
             margin: 0 0 16px;
             line-height: 1.85;
         }
@@ -282,7 +314,7 @@
         }
 
         .project-description a {
-            color: #1769aa;
+            color: var(--gold);
             text-decoration: underline;
             overflow-wrap: anywhere;
         }
@@ -291,7 +323,7 @@
             margin: 18px 0;
             padding: 12px 18px;
             border-left: 4px solid var(--gold);
-            background: #f8f6f0;
+            background: var(--light-bg);
         }
 
         .project-description img {
@@ -311,6 +343,7 @@
             border: 1px solid #dce1e8;
             padding: 9px 12px;
             text-align: left;
+            color: var(--text);
         }
 
         /* Sidebar */
@@ -334,7 +367,9 @@
             border-bottom: 1px solid rgba(255,255,255,0.12);
         }
 
-        .sidebar-item:last-child { border-bottom: none; }
+        .sidebar-item:last-child {
+            border-bottom: none;
+        }
 
         .sidebar-item small {
             display: block;
@@ -350,7 +385,9 @@
 
         /* Gallery */
 
-        .gallery-section { padding: 20px 0 70px; }
+        .gallery-section {
+            padding: 20px 0 70px;
+        }
 
         .section-heading {
             text-align: center;
@@ -369,6 +406,10 @@
             font-size: 32px;
         }
 
+        .section-heading p {
+            color: var(--text);
+        }
+
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -376,44 +417,78 @@
         }
 
         .gallery-image {
-    width: 100%;
-    height: 260px;
-    object-fit: contain;
-    object-position: center;
-    background: #ffffff;
-    border-radius: 8px;
-    display: block;
-    transition: transform 0.3s;
-}
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            object-position: center;
+            background: white;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.3s;
+        }
 
-        .gallery-image:hover { transform: scale(1.03); }
+        .gallery-image:hover {
+            transform: scale(1.03);
+        }
 
         /* Footer */
 
         .project-footer {
-            background: var(--navy);
+            background: var(--footer);
             color: #cbd2dc;
             text-align: center;
             padding: 25px 15px;
             font-size: 13px;
         }
 
-        .project-footer strong { color: var(--gold); }
+        .project-footer strong {
+            color: var(--gold);
+        }
+
+        /* Responsive */
 
         @media(max-width: 900px) {
-            .content-grid { grid-template-columns: 1fr; }
-            .sidebar-card { position: static; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .cover-image { height: 350px; }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-card {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cover-image {
+                height: 350px;
+            }
         }
 
         @media(max-width: 600px) {
-            .project-hero h1 { font-size: 30px; }
-            .project-hero { padding: 45px 0 70px; }
-            .details-card { padding: 22px; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .gallery-image { height: 240px; }
-            .cover-image { height: 250px; }
+            .project-hero h1 {
+                font-size: 30px;
+            }
+
+            .project-hero {
+                padding: 45px 0 70px;
+            }
+
+            .details-card {
+                padding: 22px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-image {
+                height: 240px;
+            }
+
+            .cover-image {
+                height: 250px;
+            }
 
             .nav-content {
                 flex-direction: column;
@@ -423,7 +498,9 @@
                 font-size: 16px;
             }
 
-            .section-heading h2 { font-size: 25px; }
+            .section-heading h2 {
+                font-size: 25px;
+            }
         }
     </style>
 </head>
@@ -460,7 +537,6 @@
 
         </div>
     </header>
-
 
     <!-- Project Hero -->
 
@@ -532,7 +608,6 @@
         </div>
     </section>
 
-
     <!-- Cover Image -->
 
     <div class="container cover-wrapper">
@@ -562,7 +637,6 @@
 
     </div>
 
-
     <!-- Project Details -->
 
     <section class="project-content">
@@ -583,14 +657,12 @@
                     </div>
                 @endif
 
-
                 @if($project->objectives)
                     <div class="details-card">
                         <h2>Project Objectives</h2>
                         <p>{{ $project->objectives }}</p>
                     </div>
                 @endif
-
 
                 @if($project->scope_of_work)
                     <div class="details-card">
@@ -599,14 +671,12 @@
                     </div>
                 @endif
 
-
                 @if($project->engineering_solutions)
                     <div class="details-card">
                         <h2>Engineering Solutions</h2>
                         <p>{{ $project->engineering_solutions }}</p>
                     </div>
                 @endif
-
 
                 @if($project->challenges)
                     <div class="details-card">
@@ -615,14 +685,12 @@
                     </div>
                 @endif
 
-
                 @if($project->outcomes)
                     <div class="details-card">
                         <h2>Project Outcomes</h2>
                         <p>{{ $project->outcomes }}</p>
                     </div>
                 @endif
-
 
                 @if($project->technologies)
                     <div class="details-card">
@@ -632,7 +700,6 @@
                 @endif
 
             </div>
-
 
             <!-- Project Information Sidebar -->
 
@@ -689,7 +756,6 @@
 
     </section>
 
-
     <!-- Project Gallery -->
 
     @if($project->images->isNotEmpty())
@@ -723,7 +789,6 @@
         </section>
 
     @endif
-
 
     <!-- Footer -->
 
