@@ -45,6 +45,8 @@ class WebsiteSetting extends Model
 
         // Hero Background Settings
         'hero_background_image',
+        'hero_background_video',
+        'hero_background_type',
         'hero_background_blur',
 
         // Why Choose Us Section

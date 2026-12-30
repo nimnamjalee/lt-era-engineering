@@ -1,8 +1,25 @@
 
 @php
+    $settings = $settings ?? \App\Models\WebsiteSetting::first();
+
     $siteName = $settings?->site_name ?: 'LT ERA ENGINEERING GROUP';
     $siteTagline = $settings?->tagline ?: 'ENGINEERING GROUP';
     $logoInitials = strtoupper(substr($siteName, 0, 2));
+
+    $totalVisitors = $totalVisitors ?? 0;
+    $totalPageViews = $totalPageViews ?? 0;
+    $todayVisitors = $todayVisitors ?? 0;
+    $monthlyVisitors = $monthlyVisitors ?? 0;
+    $todayPageViews = $todayPageViews ?? 0;
+
+    $visitorChart = $visitorChart ?? collect();
+    $monthlyVisitorChart = $monthlyVisitorChart ?? collect();
+    $thisYearMonthlyChart = $thisYearMonthlyChart ?? collect();
+    $popularPages = $popularPages ?? collect();
+
+    $maxVisitors = $visitorChart->max('visitors') ?: 1;
+    $maxMonthlyViews = $monthlyVisitorChart->max('views') ?: 1;
+    $maxYearlyViews = $thisYearMonthlyChart->max('views') ?: 1;
 @endphp
 
 <!DOCTYPE html>
@@ -289,6 +306,294 @@
             margin-bottom: 5px;
         }
 
+        /* VISITOR ANALYTICS */
+
+        .analytics-section {
+            margin-top: 35px;
+        }
+
+        .analytics-description {
+            color: var(--dashboard-muted);
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .visitor-card {
+            border-left-color: #278A9B;
+        }
+
+        .visitor-card .message-number {
+            color: #278A9B !important;
+        }
+
+        .analytics-panels {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .analytics-panel {
+            background: var(--dashboard-card);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            min-width: 0;
+        }
+
+        .analytics-panel h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--dashboard-text);
+        }
+
+        .panel-description {
+            color: var(--dashboard-muted);
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* LAST 7 DAYS VISITOR CHART */
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+            height: 210px;
+            padding: 15px 5px 0;
+            border-bottom: 1px solid var(--dashboard-border);
+        }
+
+        .chart-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            min-width: 0;
+        }
+
+        .chart-number {
+            font-size: 12px;
+            color: var(--dashboard-muted);
+            margin-bottom: 7px;
+        }
+
+        .chart-bar {
+            width: 100%;
+            max-width: 42px;
+            min-height: 3px;
+            background: var(--dashboard-primary);
+            border-radius: 5px 5px 0 0;
+            transition: 0.3s;
+        }
+
+        .chart-bar:hover {
+            background: var(--dashboard-hover);
+        }
+
+        .chart-date {
+            font-size: 11px;
+            color: var(--dashboard-muted);
+            margin-top: 10px;
+            white-space: nowrap;
+        }
+
+        .empty-chart {
+            width: 100%;
+            text-align: center;
+            color: var(--dashboard-muted);
+            font-size: 13px;
+            align-self: center;
+        }
+
+        /* POPULAR PAGES */
+
+        .popular-list {
+            list-style: none;
+        }
+
+        .popular-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--dashboard-border);
+            font-size: 13px;
+        }
+
+        .popular-list li:last-child {
+            border-bottom: none;
+        }
+
+        .popular-page-name {
+            color: var(--dashboard-text);
+            overflow-wrap: anywhere;
+        }
+
+        .popular-page-views {
+            color: var(--dashboard-primary);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .empty-pages {
+            color: var(--dashboard-muted);
+            font-size: 13px;
+            padding: 15px 0;
+        }
+
+        /* MONTHLY ANALYTICS */
+
+        .monthly-analytics {
+            margin-top: 25px;
+        }
+
+        .monthly-chart-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .monthly-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            min-width: 650px;
+            height: 250px;
+            padding: 15px 10px 0;
+            border-bottom: 1px solid var(--dashboard-border);
+        }
+
+        .monthly-column {
+            flex: 1;
+            height: 100%;
+            min-width: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .monthly-number {
+            font-size: 11px;
+            color: var(--dashboard-muted);
+            margin-bottom: 7px;
+        }
+
+        .monthly-bar {
+            width: 100%;
+            max-width: 42px;
+            background: #278A9B;
+            border-radius: 5px 5px 0 0;
+            min-height: 0;
+            transition: 0.3s;
+        }
+
+        .monthly-bar:hover {
+            background: var(--dashboard-primary);
+        }
+
+        .monthly-label {
+            font-size: 11px;
+            color: var(--dashboard-muted);
+            margin-top: 10px;
+            white-space: nowrap;
+        }
+
+        .monthly-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .monthly-summary-item {
+            background: var(--dashboard-background);
+            padding: 15px;
+            border-radius: 7px;
+        }
+
+        .monthly-summary-item span {
+            display: block;
+            color: var(--dashboard-muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .monthly-summary-item strong {
+            color: var(--dashboard-text);
+            font-size: 21px;
+        }
+
+        /* YEARLY MONTHLY TABLE */
+
+        .yearly-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .yearly-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .yearly-table th {
+            background: var(--dashboard-header);
+            color: #fff;
+            text-align: left;
+            padding: 14px 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .yearly-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid var(--dashboard-border);
+            font-size: 13px;
+            color: var(--dashboard-text);
+        }
+
+        .yearly-table tr:hover td {
+            background: var(--dashboard-background);
+        }
+
+        .yearly-table th:last-child,
+        .yearly-table th:nth-child(2),
+        .yearly-table td:last-child,
+        .yearly-table td:nth-child(2) {
+            text-align: right;
+        }
+
+        .yearly-visitors {
+            color: #278A9B;
+            font-weight: bold;
+        }
+
+        .yearly-views {
+            color: var(--dashboard-primary);
+            font-weight: bold;
+        }
+
+        .yearly-table tfoot td {
+            background: var(--dashboard-background);
+            font-weight: bold;
+            border-bottom: none;
+        }
+
+        .yearly-note {
+            color: var(--dashboard-muted);
+            font-size: 11px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
         /* QUICK ACTIONS */
 
         .quick-actions {
@@ -325,11 +630,6 @@
             transform: translateY(-4px);
             border-color: var(--dashboard-primary);
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-
-        .coming-soon {
-            opacity: 0.65;
-            cursor: not-allowed;
         }
 
         /* LOGOUT */
@@ -369,6 +669,12 @@
 
         /* RESPONSIVE */
 
+        @media(max-width: 1100px) {
+            .analytics-panels {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media(max-width: 900px) {
             .sidebar {
                 width: 200px;
@@ -398,6 +704,22 @@
 
             .cards,
             .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart {
+                gap: 5px;
+            }
+
+            .chart-date {
+                font-size: 9px;
+            }
+
+            .analytics-panel {
+                padding: 18px;
+            }
+
+            .monthly-summary {
                 grid-template-columns: 1fr;
             }
         }
@@ -460,7 +782,7 @@
         </a>
 
         <a href="{{ route('admin.careers.index') }}">
-            Employees
+            Careers & Vacancies
         </a>
 
         <a href="{{ route('admin.blogs.index') }}">
@@ -471,7 +793,7 @@
             Videos
         </a>
 
-        <a href="#" class="coming-soon" onclick="return false;">
+        <a href="{{ route('admin.media-library') }}">
             Media Library
         </a>
 
@@ -598,6 +920,331 @@
 
     </section>
 
+    {{-- VISITOR ANALYTICS --}}
+
+    <section class="analytics-section">
+
+        <h2 class="section-title">
+            Website Visitor Analytics
+        </h2>
+
+        <p class="analytics-description">
+            Website traffic statistics collected from public website visits.
+        </p>
+
+        <section class="cards">
+
+            <div class="card visitor-card">
+
+                <h3>Total Unique Visitors</h3>
+
+                <p class="message-number">
+                    {{ number_format($totalVisitors) }}
+                </p>
+
+                <p>All-time visitors</p>
+
+            </div>
+
+            <div class="card visitor-card">
+
+                <h3>Total Page Views</h3>
+
+                <p class="message-number">
+                    {{ number_format($totalPageViews) }}
+                </p>
+
+                <p>All-time page views</p>
+
+            </div>
+
+            <div class="card visitor-card">
+
+                <h3>Today's Visitors</h3>
+
+                <p class="message-number">
+                    {{ number_format($todayVisitors) }}
+                </p>
+
+                <p>{{ number_format($todayPageViews) }} page views today</p>
+
+            </div>
+
+            <div class="card visitor-card">
+
+                <h3>This Month's Visitors</h3>
+
+                <p class="message-number">
+                    {{ number_format($monthlyVisitors) }}
+                </p>
+
+                <p>Unique visitors this month</p>
+
+            </div>
+
+        </section>
+
+        {{-- LAST 7 DAYS AND POPULAR PAGES --}}
+
+        <div class="analytics-panels">
+
+            <div class="analytics-panel">
+
+                <h3>Visitors - Last 7 Days</h3>
+
+                <p class="panel-description">
+                    Daily unique visitor count
+                </p>
+
+                <div class="chart">
+
+                    @forelse($visitorChart as $day)
+
+                        <div class="chart-column">
+
+                            <span class="chart-number">
+                                {{ $day['visitors'] }}
+                            </span>
+
+                            <div
+                                class="chart-bar"
+                                title="{{ $day['visitors'] }} visitors"
+                                style="height: {{ max(3, ($day['visitors'] / $maxVisitors) * 150) }}px;">
+                            </div>
+
+                            <span class="chart-date">
+                                {{ $day['date'] }}
+                            </span>
+
+                        </div>
+
+                    @empty
+
+                        <div class="empty-chart">
+                            No visitor data available yet.
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+
+            <div class="analytics-panel">
+
+                <h3>Most Visited Pages</h3>
+
+                <p class="panel-description">
+                    Pages with the highest number of views
+                </p>
+
+                @if($popularPages->count() > 0)
+
+                    <ul class="popular-list">
+
+                        @foreach($popularPages as $page)
+
+                            <li>
+
+                                <span class="popular-page-name">
+                                    {{ $page->page }}
+                                </span>
+
+                                <span class="popular-page-views">
+                                    {{ number_format($page->views) }} views
+                                </span>
+
+                            </li>
+
+                        @endforeach
+
+                    </ul>
+
+                @else
+
+                    <p class="empty-pages">
+                        No page view data available yet.
+                    </p>
+
+                @endif
+
+            </div>
+
+        </div>
+
+        {{-- LAST 12 MONTHS ANALYTICS --}}
+
+        <section class="analytics-panel monthly-analytics">
+
+            <h3>Website Analytics - Last 12 Months</h3>
+
+            <p class="panel-description">
+                Monthly page views during the last 12 calendar months.
+            </p>
+
+            <div class="monthly-chart-wrapper">
+
+                <div class="monthly-chart">
+
+                    @forelse($monthlyVisitorChart as $month)
+
+                        <div class="monthly-column">
+
+                            <span class="monthly-number">
+                                {{ number_format($month['views']) }}
+                            </span>
+
+                            <div
+                                class="monthly-bar"
+                                title="{{ $month['month'] }}: {{ $month['views'] }} page views"
+                                style="height: {{ $month['views'] > 0 ? max(3, ($month['views'] / $maxMonthlyViews) * 160) : 0 }}px;">
+                            </div>
+
+                            <span class="monthly-label">
+                                {{ $month['month'] }}
+                            </span>
+
+                        </div>
+
+                    @empty
+
+                        <div class="empty-chart">
+                            No monthly analytics available yet.
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+
+            <div class="monthly-summary">
+
+                <div class="monthly-summary-item">
+
+                    <span>Total Visitors Across Displayed Months</span>
+
+                    <strong>
+                        {{ number_format($monthlyVisitorChart->sum('visitors')) }}
+                    </strong>
+
+                </div>
+
+                <div class="monthly-summary-item">
+
+                    <span>Total Page Views Across Displayed Months</span>
+
+                    <strong>
+                        {{ number_format($monthlyVisitorChart->sum('views')) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="yearly-note">
+                Visitors are counted uniquely within each month.
+                The same visitor may be counted again in another month.
+            </p>
+
+        </section>
+
+        {{-- THIS YEAR MONTHLY ANALYTICS TABLE --}}
+
+        <section class="analytics-panel monthly-analytics">
+
+            <h3>
+                {{ date('Y') }} - Monthly Website Analytics
+            </h3>
+
+            <p class="panel-description">
+                Number of unique visitors and total page views for each month of this year.
+            </p>
+
+            <div class="yearly-table-wrapper">
+
+                <table class="yearly-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Month</th>
+                            <th>Unique Visitors</th>
+                            <th>Page Views</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($thisYearMonthlyChart as $month)
+
+                            <tr>
+
+                                <td>
+                                    {{ $month['month'] }}
+                                </td>
+
+                                <td class="yearly-visitors">
+                                    {{ number_format($month['visitors']) }}
+                                </td>
+
+                                <td class="yearly-views">
+                                    {{ number_format($month['views']) }}
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="3" style="text-align:center;">
+                                    No monthly analytics available yet.
+                                </td>
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                    @if($thisYearMonthlyChart->count() > 0)
+
+                        <tfoot>
+
+                            <tr>
+
+                                <td>
+                                    Total
+                                </td>
+
+                                <td class="yearly-visitors">
+                                    {{ number_format($thisYearMonthlyChart->sum('visitors')) }}
+                                </td>
+
+                                <td class="yearly-views">
+                                    {{ number_format($thisYearMonthlyChart->sum('views')) }}
+                                </td>
+
+                            </tr>
+
+                        </tfoot>
+
+                    @endif
+
+                </table>
+
+            </div>
+
+            <p class="yearly-note">
+                Note: Monthly visitor totals count unique visitors separately
+                for each month. A visitor who visits in multiple months is
+                counted once in each of those months.
+            </p>
+
+        </section>
+
+    </section>
+
     {{-- WEBSITE MANAGEMENT --}}
 
     <h2 class="section-title" style="margin-top:35px;">
@@ -622,7 +1269,7 @@
         </a>
 
         <a href="{{ route('admin.careers.index') }}" class="card">
-            <h3>Our Employees</h3>
+            <h3>Careers & Team</h3>
             <p>Manage Team & Careers →</p>
         </a>
 
@@ -636,10 +1283,10 @@
             <p>Manage Videos →</p>
         </a>
 
-        <div class="card">
+        <a href="{{ route('admin.media-library') }}" class="card">
             <h3>Media Library</h3>
-            <p>Manage Images</p>
-        </div>
+            <p>Manage Uploaded Images →</p>
+        </a>
 
         <a href="{{ route('admin.branding') }}" class="card">
             <h3>Website Branding</h3>
@@ -695,12 +1342,12 @@
 
             <a href="{{ route('admin.careers.index') }}" class="action">
                 <span>＋</span>
-                Manage Employees & Careers
+                Manage Careers & Vacancies
             </a>
 
-            <a href="#" class="action coming-soon" onclick="return false;">
-                <span>＋</span>
-                Upload Images
+            <a href="{{ route('admin.media-library') }}" class="action">
+                <span>▧</span>
+                Open Media Library
             </a>
 
             <a href="{{ route('admin.branding') }}" class="action">

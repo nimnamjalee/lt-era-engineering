@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\WhyChooseUsFeatureController;
 use App\Http\Controllers\Admin\CareerController;
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\MediaLibraryController;
 
 use App\Http\Controllers\CareerApplicationController;
 
@@ -128,10 +129,8 @@ Route::get('/careers', function () {
 
     $settings = WebsiteSetting::first();
 
-    // TEAM DETAILS
     $careerSettings = CareerSetting::first();
 
-    // ACTIVE JOB VACANCIES
     $vacancies = JobVacancy::where('is_active', true)
         ->latest()
         ->get();
@@ -201,6 +200,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::put('/account', [AccountController::class, 'update'])
             ->name('account.update');
+
+
+        // ==================================
+        // MEDIA LIBRARY
+        // ==================================
+
+        Route::get('/media-library', [MediaLibraryController::class, 'index'])
+            ->name('media-library');
+
+        Route::delete('/media-library/{media}', [MediaLibraryController::class, 'destroy'])
+            ->name('media-library.destroy');
 
 
         // ==================================
@@ -327,15 +337,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/careers/applications', [CareerController::class, 'applications'])
             ->name('careers.applications');
 
-        // DOWNLOAD APPLICANT CV
         Route::get('/careers/applications/{application}/cv', [CareerController::class, 'downloadCv'])
             ->name('careers.applications.cv');
 
-        // UPDATE APPLICATION STATUS
         Route::patch('/careers/applications/{application}/status', [CareerController::class, 'updateApplicationStatus'])
             ->name('careers.applications.status');
 
-        // DELETE APPLICATION
         Route::delete('/careers/applications/{application}', [CareerController::class, 'destroyApplication'])
             ->name('careers.applications.destroy');
 

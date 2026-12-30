@@ -157,13 +157,15 @@
             line-height: 1.6;
         }
 
-        .hero-current-image {
+        .hero-current-image,
+        .hero-current-video {
             width: 100%;
-            max-height: 220px;
+            max-height: 240px;
             object-fit: cover;
             border-radius: 8px;
             margin-top: 15px;
             border: 1px solid #E1E5EB;
+            background: #07182E;
         }
 
         .blur-control {
@@ -407,7 +409,7 @@
             <h2>Customize Website Appearance</h2>
 
             <p class="card-description">
-                Change website colors, upload a Hero background photo
+                Change website colors, upload a Hero background photo or video
                 and adjust its blur effect.
             </p>
 
@@ -500,6 +502,45 @@
                     Hero Section Background Settings
                 </h3>
 
+                <!-- SELECT HERO BACKGROUND TYPE -->
+
+                <div class="hero-field">
+
+                    <label for="hero_background_type">
+                        Choose Home Page Hero Background
+                    </label>
+
+                    <select
+                        id="hero_background_type"
+                        name="hero_background_type"
+                        class="hero-file"
+                        required
+                    >
+                        <option
+                            value="image"
+                            {{ old('hero_background_type', $settings?->hero_background_type ?? 'image') === 'image' ? 'selected' : '' }}
+                        >
+                            Display Photo
+                        </option>
+
+                        <option
+                            value="video"
+                            {{ old('hero_background_type', $settings?->hero_background_type ?? 'image') === 'video' ? 'selected' : '' }}
+                        >
+                            Display Video
+                        </option>
+                    </select>
+
+                    <small class="hero-help">
+                        Select whether the Home page should display the uploaded
+                        photo or video. Only the selected background type will
+                        appear on the Home page.
+                    </small>
+
+                </div>
+
+                <!-- HERO IMAGE -->
+
                 <div class="hero-field">
 
                     <label for="hero_background_image">
@@ -520,6 +561,7 @@
                     </small>
 
                     @if($settings?->hero_background_image)
+
                         <p style="margin-top: 15px; font-size: 13px; font-weight: bold;">
                             Current Hero Background Image:
                         </p>
@@ -529,13 +571,89 @@
                             alt="Current Hero Background"
                             class="hero-current-image"
                         >
+
                     @else
+
                         <p class="hero-help">
                             No Hero background photo uploaded yet.
                         </p>
+
                     @endif
 
+                    <img
+                        id="newImagePreview"
+                        class="hero-current-image"
+                        style="display:none;"
+                        alt="New image preview"
+                    >
+
                 </div>
+
+                <!-- HERO VIDEO -->
+
+                <div class="hero-field">
+
+                    <label for="hero_background_video">
+                        Hero Background Video
+                    </label>
+
+                    <input
+                        type="file"
+                        id="hero_background_video"
+                        name="hero_background_video"
+                        class="hero-file"
+                        accept=".mp4,.webm,video/mp4,video/webm"
+                    >
+
+                    <small class="hero-help">
+                        Upload MP4 or WEBM video.
+                        Maximum file size: 50 MB.
+                        Recommended: Short landscape video.
+                    </small>
+
+                    @if($settings?->hero_background_video)
+
+                        <p style="margin-top: 15px; font-size: 13px; font-weight: bold;">
+                            Current Hero Background Video:
+                        </p>
+
+                        <video
+                            class="hero-current-video"
+                            controls
+                            muted
+                            playsinline
+                        >
+                            <source
+                                src="{{ asset('storage/' . $settings->hero_background_video) }}"
+                            >
+                            Your browser does not support video playback.
+                        </video>
+
+                    @else
+
+                        <p class="hero-help">
+                            No Hero background video uploaded yet.
+                        </p>
+
+                    @endif
+
+                    <video
+                        id="newVideoPreview"
+                        class="hero-current-video"
+                        controls
+                        muted
+                        playsinline
+                        style="display:none;"
+                    ></video>
+
+                    <small class="hero-help">
+                        Both photo and video can be uploaded and saved.
+                        The Home page will display only the type selected above.
+                    </small>
+
+                </div>
+
+                <!-- HERO BLUR -->
 
                 <div class="hero-field">
 
@@ -563,7 +681,8 @@
 
                     <small class="hero-help">
                         0px = No blur. 20px = Maximum blur.
-                        Only the Hero background photo will be blurred.
+                        Blur will be applied to whichever background type
+                        is selected for the Home page.
                     </small>
 
                 </div>
@@ -831,8 +950,6 @@
 
     function updatePreview() {
 
-        // Main website colors
-
         const background = getColor('background_color', '#F3F5F8');
         const header = getColor('header_color', '#07182E');
         const footer = getColor('footer_color', '#07182E');
@@ -928,6 +1045,56 @@
 
     blurSlider.addEventListener('input', function () {
         blurValue.textContent = this.value + 'px';
+    });
+
+    // New image preview
+
+    const imageInput = document.getElementById('hero_background_image');
+    const imagePreview = document.getElementById('newImagePreview');
+
+    imageInput.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            imagePreview.style.display = 'none';
+            imagePreview.removeAttribute('src');
+            return;
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = 'block';
+    });
+
+    // New video preview
+
+    const videoInput = document.getElementById('hero_background_video');
+    const videoPreview = document.getElementById('newVideoPreview');
+
+    videoInput.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            videoPreview.pause();
+            videoPreview.style.display = 'none';
+            videoPreview.removeAttribute('src');
+            videoPreview.load();
+            return;
+        }
+
+        const oldUrl = videoPreview.dataset.objectUrl;
+
+        if (oldUrl) {
+            URL.revokeObjectURL(oldUrl);
+        }
+
+        const videoUrl = URL.createObjectURL(file);
+
+        videoPreview.dataset.objectUrl = videoUrl;
+        videoPreview.src = videoUrl;
+        videoPreview.style.display = 'block';
+        videoPreview.load();
     });
 
     document.addEventListener('DOMContentLoaded', function () {

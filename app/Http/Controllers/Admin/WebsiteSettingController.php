@@ -40,6 +40,7 @@ class WebsiteSettingController extends Controller
                 'why_card_hover_background_color' => '#203653',
 
                 // Hero Background Settings
+                'hero_background_type' => 'image',
                 'hero_background_blur' => 0,
 
                 // Why Choose Us Defaults
@@ -261,9 +262,17 @@ class WebsiteSettingController extends Controller
             ];
         }
 
+        // Hero background type selection
+        $rules['hero_background_type'] =
+            'required|in:image,video';
+
         // Hero background image validation
         $rules['hero_background_image'] =
             'nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
+
+        // Hero background video validation
+        $rules['hero_background_video'] =
+            'nullable|file|mimes:mp4,webm|max:51200';
 
         // Hero background blur validation
         $rules['hero_background_blur'] =
@@ -276,6 +285,7 @@ class WebsiteSettingController extends Controller
         // Prepare data
         $data = $request->only([
             ...$colorFields,
+            'hero_background_type',
             'hero_background_blur',
         ]);
 
@@ -293,6 +303,22 @@ class WebsiteSettingController extends Controller
             }
 
             $data['hero_background_image'] = $newImage;
+        }
+
+        // Upload Hero Background Video
+        if ($request->hasFile('hero_background_video')) {
+
+            $newVideo = $request->file('hero_background_video')
+                ->store('hero-background-videos', 'public');
+
+            // Delete old video after successful upload
+            if ($settings->hero_background_video) {
+                Storage::disk('public')->delete(
+                    $settings->hero_background_video
+                );
+            }
+
+            $data['hero_background_video'] = $newVideo;
         }
 
         // Update settings

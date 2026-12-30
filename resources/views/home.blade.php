@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,12 +114,25 @@
             position: absolute;
             inset: -25px;
             z-index: 0;
+            overflow: hidden;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             filter: blur(var(--hero-background-blur, 0px));
             transform: scale(1.05);
             pointer-events: none;
+        }
+
+        /* HERO BACKGROUND VIDEO */
+
+        .hero-background video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         .hero-overlay {
@@ -816,16 +828,80 @@
 
     <!-- HERO SECTION -->
 
+    @php
+        $heroImageUrl = $settings?->hero_background_image
+            ? asset('storage/' . $settings->hero_background_image)
+            : null;
+
+        $heroVideoUrl = $settings?->hero_background_video
+            ? asset('storage/' . $settings->hero_background_video)
+            : null;
+
+        $heroVideoExtension = $settings?->hero_background_video
+            ? strtolower(pathinfo($settings->hero_background_video, PATHINFO_EXTENSION))
+            : null;
+
+        $heroVideoMimeType = $heroVideoExtension === 'webm'
+            ? 'video/webm'
+            : 'video/mp4';
+
+        // Admin selected background type
+        $heroBackgroundType = $settings?->hero_background_type ?? 'image';
+    @endphp
+
     <section
         class="hero"
         id="home"
         style="--hero-background-blur: {{ (int) ($settings?->hero_background_blur ?? 0) }}px;"
     >
 
-        <div
-            class="hero-background"
-            style="background-image: {{ $settings?->hero_background_image ? "url('" . asset('storage/' . $settings->hero_background_image) . "')" : 'none' }};"
-        ></div>
+        {{-- DISPLAY ONLY THE SELECTED BACKGROUND TYPE --}}
+
+        @if($heroBackgroundType === 'video')
+
+            {{-- VIDEO BACKGROUND --}}
+
+            @if($heroVideoUrl)
+
+                <div class="hero-background">
+
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="auto"
+                        @if($heroImageUrl)
+                            poster="{{ $heroImageUrl }}"
+                        @endif
+                        aria-hidden="true"
+                    >
+                        <source
+                            src="{{ $heroVideoUrl }}"
+                            type="{{ $heroVideoMimeType }}"
+                        >
+
+                        Your browser does not support HTML5 video.
+                    </video>
+
+                </div>
+
+            @endif
+
+        @else
+
+            {{-- IMAGE BACKGROUND --}}
+
+            @if($heroImageUrl)
+
+                <div
+                    class="hero-background"
+                    style="background-image: url('{{ $heroImageUrl }}');"
+                ></div>
+
+            @endif
+
+        @endif
 
         <div class="hero-overlay"></div>
 
